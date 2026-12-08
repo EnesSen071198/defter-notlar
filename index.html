@@ -417,6 +417,8 @@ h1{font-size:30px;margin-top:6px}
 .shrow{margin-top:8px;background:linear-gradient(135deg,#dff4e6,#dcf3f3)}
 :root[data-theme=dark] .shrow{background:linear-gradient(135deg,color-mix(in srgb,#7cc49a 26%,#232634),color-mix(in srgb,#78c2e2 20%,#232634))}
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .shrow{background:linear-gradient(135deg,color-mix(in srgb,#7cc49a 26%,#232634),color-mix(in srgb,#78c2e2 20%,#232634))}}
+.fcols{display:flex;gap:10px;flex-wrap:wrap;padding:4px 10px 10px}.fcols button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}.fcols button.on{border-color:var(--ink)}
+.sheet .hint .i{width:14px;height:14px;vertical-align:-2px}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -602,7 +604,7 @@ function renderHome(){
  const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
  const chips=`<div class="chips" id="chips">${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
  const sc=fbState==='out'&&V.f==='all'&&!q?`<div class="signcard" id="signcard"><div class="stx"><b>Ailenle ve arkadaşlarınla ortak not</b><span>Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.</span></div><button class="gbtn" data-signin>${GLOGO}Google ile devam et</button></div>`:'';
- $('#home').innerHTML=`${chips}<h1>${esc(title)}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}Üyeler ve davet</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
+ $('#home').innerHTML=`${chips}<h1>${esc(title)}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?'Ad, üyeler ve davet':'Üyeler ve davet'}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span><button class="pill" data-cedit="${V.f}">${I('pen')}Düzenle ya da sil</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
  $('#chips .on')?.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 /* ---------- takvim ---------- */
@@ -714,6 +716,9 @@ function renderMainShell(){
   grids.forEach(g=>[...g.querySelectorAll('.card[data-open]')].forEach(c=>{const n=note(c.dataset.open);if(!n)return;const np=base-(i++)*1000;
    const pin=g.dataset.sec==='pin'?true:g.dataset.sec==='rest'?false:n.pinned;if(n.pos!==np||n.pinned!==pin){n.pos=np;n.pinned=pin;if(n.spaceId)shWrite(n,true)}}));
   save();renderAll()}
+ let clp=null;home.addEventListener('pointerdown',e=>{const ch=e.target.closest('#chips [data-f^="f:"],#chips [data-f^="t:"]');if(!ch)return;lpFired=false;clp=setTimeout(()=>{lpFired=true;navigator.vibrate?.(12);catSheet(ch.dataset.f)},520)});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>home.addEventListener(t,()=>clearTimeout(clp)));home.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(clp)});
+ home.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY},true);
  home.addEventListener('pointerdown',e=>{if(e.button>0)return;const c=e.target.closest('[data-open]');if(!c)return;lpFired=false;sx=px=e.clientX;sy=py=e.clientY;c.classList.add('press');const pid=e.pointerId;
   lp=setTimeout(()=>{if(canDrag(c))lift(c,pid);else{lpFired=true;c.classList.remove('press');navigator.vibrate?.(12);menuFor(c.dataset.open)}},480)});
  const cancel=()=>{clearTimeout(lp);home.querySelectorAll('.press').forEach(x=>x.classList.remove('press'))};
@@ -725,8 +730,8 @@ function renderMainShell(){
  let swx=0,swy=0;home.addEventListener('touchstart',e=>{swx=e.touches[0].clientX;swy=e.touches[0].clientY},{passive:true});
  home.addEventListener('touchend',e=>{if(V.f!=='cal')return;const dx=e.changedTouches[0].clientX-swx,dy=e.changedTouches[0].clientY-swy;if(Math.abs(dx)>70&&Math.abs(dy)<50)calNav(dx<0?1:-1)},{passive:true});
  home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open)}});
- home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
-  const f=e.target.closest('[data-f]');if(f){V.f=f.dataset.f;renderAll();return}
+ home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;const ce=e.target.closest('[data-cedit]');if(ce)return catSheet(ce.dataset.cedit);const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
+  const f=e.target.closest('[data-f]');if(f){if(lpFired){lpFired=false;return}V.f=f.dataset.f;renderAll();return}
   const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}if(V.f==='trash')return trashSheet(note(c.dataset.open));openNote(c.dataset.open)});
 }
 /* ---------- sheets ---------- */
@@ -1323,6 +1328,16 @@ function sharedHint(){
  if(fbState==='out')return`<button class="gbtn" data-signin style="margin:4px 6px">${GLOGO}Google ile devam et</button><div class="hint">Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.</div>`;
  return'';
 }
+function catSheet(key){const[k,id]=key.split(':'),o=(k==='f'?folder:tag)(id);if(!o)return;const list=k==='f'?S.folders:S.tags,nm=k==='f'?'Klasör':'Etiket';
+ const used=S.notes.filter(n=>k==='f'?n.folderId===id:n.tagIds.includes(id)).length;
+ sheet(`<h4>${nm}i düzenle</h4><div class="hint">Ad</div><form class="shf" id="catf"><input id="catn" value="${esc(o.name)}" maxlength="40" required><button class="pbtn">Kaydet</button></form>
+ <div class="hint">Renk</div><div class="fcols">${FCOL.map(c=>`<button data-fc="${c}" class="${o.color===c?'on':''}" style="background:${c}" aria-label="Renk"></button>`).join('')}</div>
+ <button class="srow red" data-catdel>${I('trash')}${nm}i sil<span class="chk">${used} not</span></button><div class="hint">Silince içindeki notlar silinmez, sadece ${k==='f'?'klasörsüz':'etiketsiz'} kalır.</div>`,
+ b=>{if(b.dataset.fc){o.color=b.dataset.fc;save();renderAll();document.querySelectorAll('.fcols button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if('catdel'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent=`Emin misin? ${nm} silinsin`;return}
+   if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
+   V.f='all';save();closeSheet();renderAll();toast(nm+' silindi')}});
+ $('#catf').onsubmit=e=>{e.preventDefault();const v=$('#catn').value.trim();if(!v)return;o.name=v;save();closeSheet();renderAll();toast('Kaydedildi')}}
 function spaceNewSheet(){if(!me){closeSheet();return signIn()}
  sheet(`<h4>Yeni ortak alan</h4><div class="hint">Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.</div>
  <form class="shf" id="spf"><input id="spn" placeholder="Alan adı (ör. Ev, Tatil planı)" maxlength="40" autocomplete="off" required><button class="pbtn">Oluştur</button></form>
@@ -1345,7 +1360,7 @@ async function shareInvite(sp,email){
 }
 function membersSheet(sid){
  const sp=space(sid);if(!sp||!me)return;const own=sp.owner===me.uid,rl={owner:'Sahip',edit:'Düzenler',view:'Görür'},roles=sp.roles||{};
- const sh=sheet(`${own?`<input class="spname" id="spname" value="${esc(sp.name)}" aria-label="Alan adı">`:`<h4>${esc(sp.name)}</h4>`}
+ const sh=sheet(`${own?`<div class="hint">${I('pen')} Alanın adı (değiştirmek için dokun)</div><input class="spname" id="spname" value="${esc(sp.name)}" maxlength="40" aria-label="Alan adı">`:`<h4>${esc(sp.name)}</h4>`}
   <div class="hint">Üyeler (${sp.members.length})</div>
   ${sp.members.map(e=>`<div class="mrow">${av(e)}<span class="em">${esc(memberName(e))}${memberName(e).replace(' (sen)','')!==e?`<small>${esc(e)}</small>`:''}</span>${own&&roles[e]!=='owner'
    ?`<select data-role="${esc(e)}" aria-label="Yetki"><option value="edit" ${roles[e]!=='view'?'selected':''}>Düzenler</option><option value="view" ${roles[e]==='view'?'selected':''}>Görür</option></select><button class="ib" data-rm="${esc(e)}" aria-label="Çıkar">${I('clear')}</button>`
@@ -1367,7 +1382,7 @@ function membersSheet(sid){
  });
  $('#sheetbg').dataset.members=sid;
  sh.querySelectorAll('[data-role]').forEach(s=>s.onchange=()=>fs.doc('spaces/'+sid).update({roles:{...roles,[s.dataset.role]:s.value}}).catch(x=>toast('Olmadı: '+x.code)));
- const nm=$('#spname');if(nm)nm.onchange=()=>{const v=nm.value.trim();if(v)fs.doc('spaces/'+sid).update({name:v})};
+ const nm=$('#spname');if(nm){let t=null;const put=()=>{clearTimeout(t);const v=nm.value.trim();if(v&&v!==space(sid)?.name)fs.doc('spaces/'+sid).update({name:v}).then(()=>toast('Alan adı kaydedildi')).catch(x=>toast('Kaydedilemedi: '+(x.code||'')))};nm.oninput=()=>{clearTimeout(t);t=setTimeout(put,900)};nm.onchange=put;nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}};$('#sheetbg')._close=put}
  const f=$('#addm');if(f)f.onsubmit=async e=>{e.preventDefault();const em=$('#inv').value.trim().toLowerCase(),role=$('#invr').value;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast('Geçerli bir e-posta yaz');
   if(sp.members.includes(em))return toast('Bu kişi zaten üye');if(sp.members.length>=20)return toast('Bir alana en fazla 20 kişi eklenebilir');
@@ -1587,7 +1602,7 @@ async function loadState(key){
 }
 function startApp(){
  if(started){renderMainShell();renderAll();route();return}started=true;
- setInterval(checkRem,20000);setTimeout(checkRem,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
+ setInterval(checkRem,20000);setTimeout(checkRem,1500);const chkVer=()=>{if(!FB_OK||location.protocol!=='https:')return;fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v)return;const o=ls.get('ver');ls.set('ver',v);if(o&&o!==v&&!cur&&!$('#sheetbg'))location.reload()}).catch(()=>{})};setTimeout(chkVer,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
  renderMainShell();renderAll();route();
 
  if(document.referrer.startsWith('android-app://com.enessen.defter'))ls.set('twa','1');

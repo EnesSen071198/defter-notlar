@@ -11,3 +11,4 @@ cd "$(dirname "$0")"
   cat app.html
   printf '\n</body>\n</html>\n'
 } > index.html
+date +%s > version.txt
