@@ -345,6 +345,69 @@ h1{font-size:30px;margin-top:6px}
 .ck input[type=checkbox]{width:22px;height:22px}
 }
 @media(prefers-reduced-motion:reduce){.card,aside,.sheet,.sheetbg{transition:none;animation:none}}
+
+/* takvim */
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 16px}
+.calh h1{font-size:clamp(24px,3.4vw,36px);margin:6px 0 4px;text-transform:capitalize}
+.calnav{display:flex;align-items:center;gap:4px}.calnav .nxt svg{transform:scaleX(-1)}
+.tbtn{padding:7px 12px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--soft);border-radius:12px;padding:3px;margin:8px 16px 12px;max-width:420px}
+.seg button{padding:8px 0;border-radius:9px;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 4px 12px -6px var(--hot)}
+.calb{margin:0 10px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wh{font-size:11.5px;font-weight:700;color:var(--mute);text-align:center;padding:2px 0 4px}
+.mc{min-height:max(86px,calc((100dvh - 330px)/6));background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:10px;padding:3px 1px 4px;display:flex;flex-direction:column;gap:2px;cursor:pointer;overflow:hidden;border:1px solid transparent;transition:background .12s}
+.mc:active{background:var(--soft)}
+.mc.out{opacity:.45}
+.mc .dn{font-size:12.5px;font-weight:700;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;margin:0 auto 1px}
+.mc.today{border-color:color-mix(in srgb,var(--hot) 45%,transparent)}
+.mc.today .dn,.ymd button.today{background:var(--grad);color:#fff}
+.cchip{display:block;width:100%;text-align:left;font-size:10.5px;line-height:1.25;font-weight:600;padding:2px 3px;border-radius:5px;background:linear-gradient(120deg,var(--pas),var(--pas2));border-left:2px solid var(--tint);white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.01em;color:var(--ink)}
+.cchip i{font-style:normal;opacity:.7;margin-right:4px}
+.cchip.ok,.tev.ok,.dti.ok b{text-decoration:line-through;opacity:.6}
+.mc .more{font-size:10.5px;font-weight:700;color:var(--mute);padding-left:4px}
+.calhint{text-align:center;color:var(--mute);font-size:13px;margin:12px 0}
+.wlist{display:flex;flex-direction:column;gap:6px}
+.wrow{display:flex;gap:8px;align-items:flex-start;background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:14px;padding:8px;border:1px solid transparent}
+.wrow.today{border-color:color-mix(in srgb,var(--hot) 45%,transparent)}
+.wd{width:46px;flex:none;display:flex;flex-direction:column;align-items:center;padding:2px 0}
+.wd b{font-size:12px;color:var(--mute)}.wd span{font:800 20px/1.2 Manrope,sans-serif}
+.wrow.today .wd span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wev{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:4px}
+.wev .cchip{font-size:13.5px;padding:7px 9px;border-radius:9px;border-left-width:3px;text-overflow:ellipsis}
+.wev .none{color:var(--mute);font-size:13px;padding:6px 2px}
+.wadd{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--mute)}
+.dayadd{margin:0 0 8px;background:var(--soft)}
+.tlw{height:calc(100dvh - 330px);min-height:320px;overflow-y:auto;border-radius:14px;background:color-mix(in srgb,var(--card) 60%,transparent);padding:10px 4px 0}
+.tl{position:relative;margin:0 2px}
+.hr{position:absolute;left:0;right:0;border-top:1px solid var(--line);cursor:pointer}
+.hr span{font-size:11px;color:var(--mute);position:absolute;top:-8px;left:0;background:var(--bg);padding-right:6px}
+.hr:active{background:var(--soft)}
+.tev{position:absolute;min-height:48px;text-align:left;border-radius:10px;padding:5px 8px;background:linear-gradient(130deg,var(--pas),var(--pas2));border-left:4px solid var(--tint);display:flex;flex-direction:column;gap:1px;overflow:hidden;box-shadow:0 4px 14px -10px rgb(0 0 0/.4);color:var(--ink)}
+.tev b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tev span{font-size:11.5px;opacity:.75}
+.nowl{position:absolute;left:46px;right:0;height:2px;background:var(--hot);z-index:2}
+.nowl::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--hot)}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ym{background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:14px;padding:8px}
+.ymh{font-weight:800;font-size:14px;text-transform:capitalize;padding:2px 4px 6px;color:var(--hot)}
+.ymd{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
+.ymd i{font-style:normal;font-size:9.5px;color:var(--mute);font-weight:700}
+.ymd button{font-size:11px;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center}
+.ymd button.has::after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--hot)}
+.ymd button.today.has::after{background:#fff}
+.dlist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.drow{display:flex;gap:8px;align-items:center}
+.dck{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.dck.on{background:var(--grad);border-color:transparent;color:#fff}
+.dti{flex:1;min-width:0;text-align:left;padding:9px 11px;border-radius:11px;background:linear-gradient(120deg,var(--pas),var(--pas2));border-left:4px solid var(--tint);display:flex;flex-direction:column;color:var(--ink)}
+.dti b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dti span{font-size:12.5px;opacity:.7}
+.cadd{display:flex;gap:8px;padding:4px 2px 6px}
+.cadd input{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:12px;font-size:16px;color:var(--ink)}
+.cadd #ctitle{flex:1;min-width:0}.cadd #ctime{width:104px}
+#ctyp button{display:flex;align-items:center;gap:6px}#ctyp .i{width:16px;height:16px}
+.pbtn.wide{width:calc(100% - 4px);margin:6px 2px 4px;padding:13px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px}
+@media(min-width:781px){.calh,.seg{margin-left:0}.calb{margin:0}.mc{min-height:110px}.cchip{font-size:12px;padding:3px 6px}}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -357,7 +420,7 @@ h1{font-size:30px;margin-top:6px}
   <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Notlar</button>
   <button data-tab="folders"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Menü</button>
   <button data-tab="new" class="fab" aria-label="Yeni not"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button data-tab="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ara</button>
+  <button data-tab="cal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Takvim</button>
   <button data-tab="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Ayarlar</button>
 </nav>
 <div id="edroot"></div>
@@ -455,7 +518,7 @@ function renderSide(){
  const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="Renk değiştir"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="Sil">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
  const th=ls.get('theme')||'auto';
  $('#side').innerHTML=`<div class="brand"><b></b>Notiko</div>
-  ${item('all',I('all'),'Tüm notlar',live().length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
+  ${item('all',I('all'),'Tüm notlar',live().length)}${item('cal',I('cal'),'Takvim',calEvents(+d0(Date.now()),Date.now()+7*DAY).length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
   <div class="navh">Klasörler<button data-edit>${V.edit?'Bitti':'Düzenle'}</button></div>${fl}
   <form class="addf" data-add="f"><input placeholder="+ Yeni klasör" aria-label="Yeni klasör adı"></form>
   ${S.tags.length?`<div class="navh">Etiketler</div>${tl}`:''}
@@ -507,6 +570,8 @@ function cardHTML(n){
   <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}${rem(n.id)&&!n.deletedAt?`<span class="chip ${rem(n.id).done?'':'remc'}">${I('bell')}${fmtWhen(rem(n.id).at)}</span>`:''}${n.blocks.some(b=>b.type==='file')?`<span class="chip">${I('clip')}${n.blocks.filter(b=>b.type==='file').length} ek</span>`:''}<span>${n.deletedAt?'silindi '+ago(n.deletedAt):ago(n.updated)}</span></span></button>`;
 }
 function renderHome(){
+ document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(V.f==='cal'?'cal':'home')));
+ if(V.f==='cal')return renderCal();
  const q=V.q.trim().toLocaleLowerCase('tr');
  let list=live().sort((a,b)=>b.updated-a.updated);
  let title='Tüm notlar',sub='',bar='',sp=null;
@@ -530,20 +595,103 @@ function renderHome(){
  $('#home').innerHTML=`${chips}<h1>${esc(title)}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}Üyeler ve davet</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
  $('#chips .on')?.scrollIntoView({inline:'nearest',block:'nearest'});
 }
+/* ---------- takvim ---------- */
+const CV={v:ls.get('calv')||'m',d:new Date()};CV.d.setHours(0,0,0,0);
+const TRM=i=>new Date(2026,i,1).toLocaleDateString('tr-TR',{month:'long'}),TRW=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d};
+const dk=t=>{const d=new Date(t);return d.getFullYear()*1e4+d.getMonth()*100+d.getDate()};
+const wkStart=t=>{const d=d0(t);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
+const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const isToday=t=>dk(t)===dk(Date.now());
+function calEvents(from,to){const out=[];
+ for(const id in S.rem||{}){const r=S.rem[id],n=note(id);if(!n||n.deletedAt)continue;let t=r.at,i=0;
+  if(r.rep){while(t<from&&i++<3000)t=nextAt(t,r.rep);while(t<to&&i++<3400){out.push({n,t,r});t=nextAt(t,r.rep)}}
+  else if(t>=from&&t<to)out.push({n,t,r})}
+ return out.sort((a,b)=>a.t-b.t)}
+const byDay=ev=>{const m={};ev.forEach(e=>(m[dk(e.t)]=m[dk(e.t)]||[]).push(e));return m};
+const cst=n=>colVars(n.color)||'--tint:var(--hot);--pas:var(--soft);--pas2:var(--soft)';
+const cchip=(e,time)=>`<button class="cchip${e.r.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}${esc(e.n.title||'Başlıksız')}</button>`;
+function renderCal(){
+ const keep=CV.v==='d'&&CV.scrolled?$('.tlw')?.scrollTop:null;
+ const v=CV.v,d=CV.d,y=d.getFullYear(),m=d.getMonth();let label='',body='';
+ if(v==='m'){label=TRM(m)+' '+y;const st=new Date(y,m,1);st.setDate(1-(st.getDay()+6)%7);const en=new Date(st);en.setDate(st.getDate()+42);
+  const bd=byDay(calEvents(+st,+en));let cells='';
+  for(let i=0;i<42;i++){const c=new Date(st);c.setDate(st.getDate()+i);const ev=bd[dk(c)]||[];
+   cells+=`<div class="mc${c.getMonth()!==m?' out':''}${isToday(c)?' today':''}" data-day="${+c}"><span class="dn">${c.getDate()}</span>${ev.slice(0,3).map(e=>cchip(e)).join('')}${ev.length>3?`<span class="more">+${ev.length-3}</span>`:''}</div>`}
+  body=`<div class="mgrid">${TRW.map(w=>`<b class="wh">${w}</b>`).join('')}${cells}</div><p class="calhint">Bir güne dokun, görev ekle.</p>`}
+ else if(v==='w'){const st=wkStart(d),en=new Date(st);en.setDate(st.getDate()+7);const l=new Date(en-DAY);
+  label=st.getMonth()===l.getMonth()?`${st.getDate()} – ${l.getDate()} ${TRM(l.getMonth())}`:`${st.getDate()} ${TRM(st.getMonth()).slice(0,3)} – ${l.getDate()} ${TRM(l.getMonth()).slice(0,3)}`;
+  const bd=byDay(calEvents(+st,+en));
+  body=`<div class="wlist">${[0,1,2,3,4,5,6].map(i=>{const c=new Date(st);c.setDate(st.getDate()+i);const ev=bd[dk(c)]||[];
+   return`<div class="wrow${isToday(c)?' today':''}"><button class="wd" data-goday="${+c}"><b>${TRW[i]}</b><span>${c.getDate()}</span></button><div class="wev">${ev.map(e=>cchip(e,1)).join('')||'<span class="none">Boş</span>'}</div><button class="wadd" data-day="${+c}" aria-label="Görev ekle">${I('plus')}</button></div>`}).join('')}</div>`}
+ else if(v==='d'){label=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});const en=new Date(d);en.setDate(d.getDate()+1);
+  const ev=calEvents(+d,+en),H=56,grp={};ev.forEach(e=>(grp[new Date(e.t).getHours()]=grp[new Date(e.t).getHours()]||[]).push(e));
+  let ev2='';for(const h in grp)grp[h].forEach((e,i,a)=>{const x=new Date(e.t);ev2+=`<button class="tev${e.r.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)};top:${(x.getHours()+x.getMinutes()/60)*H+2}px;left:calc(52px + (100% - 56px) * ${i}/${a.length});width:calc((100% - 56px) / ${a.length} - 4px)"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}</span></button>`});
+  const now=new Date();
+  body=`<button class="srow dayadd" data-day="${+d}">${I('plus')}Bu güne görev ekle<span class="chk">${ev.length} görev</span></button>
+  <div class="tlw"><div class="tl" style="height:${24*H}px">${Array.from({length:24},(_,h)=>`<div class="hr" data-hr="${h}" style="top:${h*H}px;height:${H}px"><span>${String(h).padStart(2,'0')}:00</span></div>`).join('')}
+  ${isToday(d)?`<div class="nowl" style="top:${(now.getHours()+now.getMinutes()/60)*H}px"></div>`:''}${ev2}</div></div>`}
+ else{label=String(y);const st=new Date(y,0,1),en=new Date(y+1,0,1),bd=byDay(calEvents(+st,+en));
+  body=`<div class="ygrid">${Array.from({length:12},(_,mi)=>{const f=new Date(y,mi,1),off=(f.getDay()+6)%7,nd=new Date(y,mi+1,0).getDate();
+   return`<div class="ym"><button class="ymh" data-mon="${mi}">${TRM(mi)}</button><div class="ymd">${TRW.map(w=>`<i>${w[0]}</i>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:nd},(_,k)=>{const c=new Date(y,mi,k+1);return`<button data-goday="${+c}" class="${bd[dk(c)]?'has':''}${isToday(c)?' today':''}">${k+1}</button>`}).join('')}</div></div>`}).join('')}</div>`}
+ $('#home').innerHTML=`<div class="calh"><h1>${esc(label)}</h1><div class="calnav"><button class="ib" data-nav="-1" aria-label="Önceki">${I('back')}</button><button class="tbtn" data-nav="0">Bugün</button><button class="ib nxt" data-nav="1" aria-label="Sonraki">${I('back')}</button></div></div>
+ <div class="seg">${[['d','Gün'],['w','Hafta'],['m','Ay'],['y','Yıl']].map(([k,l])=>`<button data-cv="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}</div><div class="calb cv-${v}">${body}</div>`;
+ if(keep!=null&&$('.tlw'))$('.tlw').scrollTop=keep;
+ if(v==='d'&&!CV.scrolled){CV.scrolled=1;const h=isToday(d)?Math.max(0,new Date().getHours()-1):8;requestAnimationFrame(()=>{const t=$('.tlw');if(t)t.scrollTop=h*56-10})}
+}
+function calNav(k){const d=CV.d,v=CV.v;CV.scrolled=0;
+ if(!k){CV.d=d0(Date.now())}else if(v==='m'){CV.d=new Date(d.getFullYear(),d.getMonth()+k,1)}else if(v==='w'){d.setDate(d.getDate()+7*k)}else if(v==='d'){d.setDate(d.getDate()+k)}else CV.d=new Date(d.getFullYear()+k,d.getMonth(),1);
+ renderCal()}
+function calClick(e){const b=e.target.closest('[data-cv],[data-nav],[data-goday],[data-mon],[data-day],[data-hr]');if(!b||e.target.closest('[data-open]'))return false;
+ if(b.dataset.cv){CV.v=b.dataset.cv;ls.set('calv',CV.v);CV.scrolled=0;renderCal()}
+ else if(b.dataset.nav)calNav(+b.dataset.nav);
+ else if(b.dataset.goday){CV.d=d0(+b.dataset.goday);CV.v='d';ls.set('calv','d');CV.scrolled=0;renderCal();$('#main').scrollTo({top:0})}
+ else if(b.dataset.mon){CV.d=new Date(CV.d.getFullYear(),+b.dataset.mon,1);CV.v='m';ls.set('calv','m');renderCal();$('#main').scrollTo({top:0})}
+ else if(b.dataset.hr)daySheet(+CV.d,+b.dataset.hr);
+ else daySheet(+b.dataset.day);
+ return true}
+function daySheet(ts,hour){
+ const day=d0(ts),en=new Date(day);en.setDate(day.getDate()+1);const ev=calEvents(+day,+en);let typ='text',rep='';
+ const p=x=>String(x).padStart(2,'0'),tm=hour!=null?p(hour)+':00':(isToday(day)&&new Date().getHours()>=8?p(Math.min(23,new Date().getHours()+1))+':00':'09:00');
+ sheet(`<h4>${day.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}</h4>
+ <div class="dlist">${ev.map(e=>`<div class="drow"><button class="dck${e.r.ok?' on':''}" data-ok="${e.n.id}" aria-label="Tamamlandı">${I('check')}</button><button class="dti${e.r.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}${e.n.blocks.some(x=>x.type==='check')?' · liste':''}</span></button></div>`).join('')||'<div class="hint">Bu gün için görev yok.</div>'}</div>
+ <form class="cadd" id="caddf"><input id="ctitle" placeholder="Yeni görev, plan, not…" enterkeyhint="done" autocomplete="off"><input type="time" id="ctime" value="${tm}" aria-label="Saat"></form>
+ <div class="repc" id="ctyp"><button data-ty="text" class="on">${I('text')}Görev</button><button data-ty="check">${I('list')}Yapılacaklar listesi</button></div>
+ <div class="repc" id="crep">${REPS.map(([k,l])=>`<button data-rp="${k}" class="${k?'':'on'}">${l}</button>`).join('')}</div>
+ <button class="pbtn wide" data-cadd>${I('plus')}Ekle</button>
+ ${CV.v!=='d'||V.f!=='cal'?`<button class="srow" data-goday="${+day}">${I('cal')}Gün görünümünde aç</button>`:''}`,
+ b=>{if(b.dataset.ty){typ=b.dataset.ty;$('#ctyp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.rp!==undefined){rep=b.dataset.rp;$('#crep').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.ok){const r=rem(b.dataset.ok);if(r){r.ok=!r.ok;save()}daySheet(ts,hour);renderHome();return}
+  if(b.dataset.open){closeSheet();openNote(b.dataset.open);return}
+  if(b.dataset.goday){closeSheet();V.f='cal';CV.v='d';ls.set('calv','d');CV.d=day;CV.scrolled=0;renderAll();$('#main').scrollTo({top:0});return}
+  if('cadd'in b.dataset)add()});
+ $('#caddf').onsubmit=e=>{e.preventDefault();add()};
+ if(hour!=null||!ev.length)setTimeout(()=>$('#ctitle')?.focus(),120);
+ function add(){const ti=$('#ctitle').value.trim();if(!ti){$('#ctitle').focus();return toast('Önce bir başlık yaz')}
+  const[h,mi]=($('#ctime').value||'09:00').split(':').map(Number),at=new Date(day);at.setHours(h,mi,0,0);const t=+at;
+  const n={id:uid(),title:ti,folderId:'',tagIds:[],pinned:false,color:rcol(),created:Date.now(),updated:Date.now(),blocks:[{id:uid(),...(typ==='check'?{type:'check',items:[{t:'',d:false}]}:{type:'text',text:''})}]};
+  S.notes.push(n);setRem(n,t,rep);if(t<=Date.now()&&!rep)S.rem[n.id].done=true;save();
+  if(ls.get('gcal')==='1')openGcal(n,t,rep);askNotify();toast(`Eklendi: ${hm(t)}${rep?' · '+repL(rep):''}`);
+  if(typ==='check'){closeSheet();openNote(n.id);setTimeout(()=>$('.ck input[type=text]')?.focus(),300);return}
+  daySheet(ts,hour);renderAll()}
+}
 function renderMainShell(){
  $('#main').innerHTML=`<div class="top">
   <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Notlarda ara" value="${esc(V.q)}"></label>
   <button class="new" id="newBtn">${I('plus')}<span>Yeni not</span></button>${me?`<button class="meav" id="meBtn" title="${esc(me.email)}">${av(me.email,me.name)}</button>`:''}</div><div class="home" id="home"></div>`;
- $('#q').oninput=e=>{V.q=e.target.value;renderHome()};
+ $('#q').oninput=e=>{V.q=e.target.value;if(V.f==='cal'){V.f='all';renderSide()}renderHome()};
  $('#newBtn').onclick=quickSheet;$('#meBtn')&&($('#meBtn').onclick=settingsSheet);
  const home=$('#home');let lp=null,lpFired=false,sx=0,sy=0;
  home.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-open]');if(!c)return;lpFired=false;sx=e.clientX;sy=e.clientY;c.classList.add('press');
   lp=setTimeout(()=>{lpFired=true;c.classList.remove('press');navigator.vibrate?.(12);(V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open))},480)});
  const cancel=()=>{clearTimeout(lp);home.querySelectorAll('.press').forEach(x=>x.classList.remove('press'))};
  home.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel()});
+ let swx=0,swy=0;home.addEventListener('touchstart',e=>{swx=e.touches[0].clientX;swy=e.touches[0].clientY},{passive:true});
+ home.addEventListener('touchend',e=>{if(V.f!=='cal')return;const dx=e.changedTouches[0].clientX-swx,dy=e.changedTouches[0].clientY-swy;if(Math.abs(dx)>70&&Math.abs(dy)<50)calNav(dx<0?1:-1)},{passive:true});
  home.addEventListener('pointerup',cancel);home.addEventListener('pointercancel',cancel);home.addEventListener('pointerleave',cancel);
  home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open)}});
- home.addEventListener('click',e=>{const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
+ home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
   const f=e.target.closest('[data-f]');if(f){V.f=f.dataset.f;renderAll();return}
   const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}if(V.f==='trash')return trashSheet(note(c.dataset.open));openNote(c.dataset.open)});
 }
@@ -641,8 +789,8 @@ function settingsSheet(){
  });
 }
 $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
- if(t==='new')quickSheet();else if(t==='folders')foldersSheet();else if(t==='settings')settingsSheet();
- else if(t==='search'){V.f='all';renderAll();$('#main').scrollTo({top:0});setTimeout(()=>$('#q').focus(),50)}
+ if(t==='new'){if(V.f==='cal')daySheet(CV.v==='d'||CV.d.getMonth()!==new Date().getMonth()?+CV.d:Date.now());else quickSheet()}else if(t==='folders')foldersSheet();else if(t==='settings')settingsSheet();
+ else if(t==='cal'){if(V.f==='cal'){CV.d=d0(Date.now());CV.scrolled=0}V.f='cal';V.q='';$('#q').value='';renderAll();$('#main').scrollTo({top:0})}
  else{V.f='all';V.q='';$('#q').value='';renderAll();$('#main').scrollTo({top:0,behavior:'smooth'})}});
 const renderAll=()=>{renderSide();renderHome()};
 /* ---------- giriş sayfası ---------- */
