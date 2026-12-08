@@ -121,6 +121,9 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .pop .del{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;color:var(--danger);font-weight:500;margin-top:4px}
 .pop .del:hover{background:var(--soft)}
 .scrim{display:none}
+.shbtn{width:auto!important;padding:0 12px;gap:6px;display:flex!important;align-items:center;background:var(--soft);color:var(--ink);font-weight:600;font-size:14px}
+.shf{display:grid;gap:8px;padding:4px 10px}
+.shf input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px;font-size:16px}
 .av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none;line-height:1}
 .chip .av{width:16px;height:16px;font-size:9px;margin-left:-4px}
 .avs{display:flex;padding-left:6px}
@@ -521,6 +524,7 @@ function showEditor(id,focusTitle){
   <div class="edtop"><button class="ib" data-a="close" aria-label="Geri">${I('back')}</button>
    ${sp?`<span class="chip spchip">${I('users')}${esc(sp.name)}</span>`:`<select id="fsel" aria-label="Klasör"><option value="">Klasörsüz</option>${S.folders.map(f=>`<option value="${f.id}" ${f.id===n.folderId?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`}
    <span class="sp"></span><span class="saved" id="saved">${sp?(ro?'Sadece görüntüleme':'Ortak alanda'):'Cihaza kaydedildi'}</span>
+   <button class="ib shbtn" data-a="sharenote" aria-label="Paylaş" title="Paylaş">${I('share')}<span>Paylaş</span></button>
    <button class="ib ${n.pinned?'on':''}" data-a="pin" aria-label="Sabitle" title="Sabitle">${I('pin')}</button>
    <button class="ib" data-a="more" aria-label="Diğer">${I('dots')}</button></div>
   <div class="edbody" id="edbody"><div class="edin">
@@ -547,6 +551,7 @@ function renderTags(){
 function edClick(e){
  const b=e.target.closest('button');if(!b)return;const n=cur,a=b.dataset.a;
  if(a==='close')return closeNote();
+ if(a==='sharenote'){if(n.spaceId)return membersSheet(n.spaceId);return shareNoteSheet(n)}
  if(a==='pin'){n.pinned=!n.pinned;b.classList.toggle('on',n.pinned);touch();return}
  if(a==='more'){const ex=$('#pop');if(ex){ex.remove();return}
   const p=document.createElement('div');p.className='pop';p.id='pop';
@@ -851,6 +856,21 @@ function membersSheet(sid){
 function copyToSpace(n,sid){
  const c=normNote({id:uid()+uid(),spaceId:sid,title:n.title,blocks:JSON.parse(JSON.stringify(n.blocks.filter(b=>b.type!=='audio'))),created:Date.now(),updated:Date.now(),createdBy:meRef(),updatedBy:meRef()});
  (SH.notes[sid]=SH.notes[sid]||[]).push(c);shWrite(c,true);toast('“'+space(sid).name+'” alanına paylaşıldı');
+}
+function shareNoteSheet(n){
+ if(!me){sheet(`<h4>Notu paylaş</h4><div class="hint">Paylaşmak için önce giriş yapmalısın.</div>${sharedHint().replace('class="nav"','class="srow"')}`,b=>{if('signin'in b.dataset){closeSheet();signIn()}});return}
+ const sps=SH.spaces.filter(canEdit);
+ const sh=sheet(`<h4>Notu paylaş</h4>
+  ${sps.length?`<div class="hint">Bir ortak alana gönder</div>${sps.map(x=>`<button class="srow" data-cp="${x.id}">${I('users')}${esc(x.name)}<span class="chk">${x.members.length} kişi</span></button>`).join('')}`:''}
+  <div class="hint">${sps.length?'Ya da yeni biriyle paylaş':'Kiminle paylaşmak istiyorsun?'}</div>
+  <form class="shf" id="shf"><input id="shname" placeholder="Alan adı (ör. Ev, KPSS grubu)" required><input type="email" id="shmail" placeholder="Kişinin Gmail adresi" inputmode="email" autocomplete="off" required><button class="pbtn">Paylaş</button></form>
+  <div class="hint">Yeni bir ortak alan açılır, not oraya kopyalanır ve kişi eklenir. Sonra davet mesajını WhatsApp’tan gönderirsin.</div>`,
+ b=>{if(b.dataset.cp){copyToSpace(n,b.dataset.cp);closeSheet();V.f='s:'+b.dataset.cp;closeNote()}});
+ $('#shf').onsubmit=async e=>{e.preventDefault();const name=$('#shname').value.trim(),em=$('#shmail').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast('Geçerli bir e-posta yaz');
+  const ref=fs.collection('spaces').doc(),sp={name,color:FCOL[SH.spaces.length%FCOL.length],owner:me.uid,ownerName:me.name,members:[me.email,em],roles:{[me.email]:'owner',[em]:'edit'},created:Date.now()};
+  try{await ref.set(sp)}catch(x){return toast('Paylaşılamadı: '+(x.code||''))}
+  SH.spaces.push({id:ref.id,...sp});copyToSpace(n,ref.id);closeSheet();V.f='s:'+ref.id;closeNote();shareInvite({id:ref.id,...sp},em)};
 }
 function renderByline(){
  const el=$('#byline');if(!el||!cur?.spaceId)return;const n=cur,c=n.createdBy||{},u=n.updatedBy||{};
