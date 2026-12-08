@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="dict" android:enabled="true" android:icon="@drawable/sc_mic"
+        android:shortcutShortLabel="@string/sc_dict" android:shortcutLongLabel="@string/sc_dict">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="com.enessen.defter"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="https://enessen071198.github.io/defter-notlar/?new=dict" />
+    </shortcut>
+    <shortcut android:shortcutId="check" android:enabled="true" android:icon="@drawable/sc_list"
+        android:shortcutShortLabel="@string/sc_list" android:shortcutLongLabel="@string/sc_list">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="com.enessen.defter"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="https://enessen071198.github.io/defter-notlar/?new=check" />
+    </shortcut>
+    <shortcut android:shortcutId="text" android:enabled="true" android:icon="@drawable/sc_note"
+        android:shortcutShortLabel="@string/sc_note" android:shortcutLongLabel="@string/sc_note">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="com.enessen.defter"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="https://enessen071198.github.io/defter-notlar/?new=text" />
+    </shortcut>
+</shortcuts>

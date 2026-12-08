@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:background="@drawable/w_bg" android:padding="6dp">
+    <LinearLayout android:id="@+id/w_dict" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/w_pill" android:paddingStart="14dp" android:paddingEnd="14dp">
+        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/sc_mic_w" android:contentDescription="@string/sc_dict" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" android:text="@string/w_dict" android:textColor="#FFFFFFFF"
+            android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
+    </LinearLayout>
+    <ImageView android:id="@+id/w_list" android:layout_width="48dp" android:layout_height="match_parent"
+        android:layout_marginStart="6dp" android:padding="12dp" android:background="@drawable/w_btn"
+        android:src="@drawable/sc_list" android:contentDescription="@string/sc_list" />
+    <ImageView android:id="@+id/w_note" android:layout_width="48dp" android:layout_height="match_parent"
+        android:layout_marginStart="6dp" android:padding="12dp" android:background="@drawable/w_btn"
+        android:src="@drawable/sc_note" android:contentDescription="@string/sc_note" />
+</LinearLayout>
