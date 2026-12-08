@@ -1204,7 +1204,7 @@ async function initFB(){
   const b='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
   await loadScript(b+'firebase-app-compat.js');await Promise.all([loadScript(b+'firebase-auth-compat.js'),loadScript(b+'firebase-firestore-compat.js')]);
   firebase.initializeApp(FB_CFG);fs=firebase.firestore();auth=firebase.auth();
-  if(window.FB_EMU){fs.useEmulator('127.0.0.1',8080);auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true})}
+  if(window.FB_EMU){fs.useEmulator('127.0.0.1',8080);auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true});if(window.FB_PERS)try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
   else{try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
   auth.getRedirectResult().catch(e=>toast('Giriş tamamlanamadı: '+(e.code||'')));
   auth.onAuthStateChanged(async u=>{
@@ -1217,16 +1217,17 @@ async function initFB(){
 function stopShared(){spacesUnsub&&spacesUnsub();spacesUnsub=null;for(const id in SH.subs)SH.subs[id]();SH.subs={};SH.spaces=[];SH.notes={};if(V.f.startsWith('s:'))V.f='all'}
 function listenSpaces(){
  stopShared();
- spacesUnsub=fs.collection('spaces').where('members','array-contains',me.email).onSnapshot(qs=>{
+ spacesUnsub=fs.collection('spaces').where('members','array-contains',me.email).onSnapshot({includeMetadataChanges:true},qs=>{
   SH.spaces=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.created||0)-(b.created||0));
   SH.spaces.forEach(x=>{if((x.names||{})[me.email]!==me.name&&!qs.metadata.fromCache)fs.doc('spaces/'+x.id).update(new firebase.firestore.FieldPath('names',me.email),me.name).catch(()=>{})});
   const ids=new Set(SH.spaces.map(s=>s.id));
   for(const id in SH.subs)if(!ids.has(id)){SH.subs[id]();delete SH.subs[id];delete SH.notes[id];if(V.f==='s:'+id)V.f='all';if(cur&&cur.spaceId===id){cur=null;closeNote()}}
-  SH.spaces.forEach(s=>{if(!SH.subs[s.id])SH.subs[s.id]=fs.collection('spaces/'+s.id+'/notes').onSnapshot(ns=>onNotes(s.id,ns),e=>console.warn(e))});
+  const pend=new Set(qs.docs.filter(d=>d.metadata.hasPendingWrites).map(d=>d.id));SH.spaces.forEach(s=>{if(!SH.subs[s.id]&&!pend.has(s.id))subNotes(s.id)});
   if(!cur)renderAll();else renderSide();
   const sbg=$('#sheetbg');if(sbg?.dataset.members&&!(sbg.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))membersSheet(sbg.dataset.members);
- },e=>{console.warn(e);toast('Ortak alanlar yüklenemedi')});
+ },e=>{console.warn(e);spacesUnsub=null;setTimeout(()=>{if(me&&!spacesUnsub)listenSpaces()},3000)});
 }
+function subNotes(sid){SH.subs[sid]=fs.collection('spaces/'+sid+'/notes').onSnapshot(ns=>onNotes(sid,ns),e=>{console.warn(e);delete SH.subs[sid];setTimeout(()=>{if(me&&!SH.subs[sid]&&SH.spaces.some(x=>x.id===sid))subNotes(sid)},2500)})}
 function onNotes(sid,ns){
  if(SH.ready?.[sid])ns.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites&&d.createdBy?.uid!==me?.uid&&!d.deletedAt&&d.created>Date.now()-6e5)notify((space(sid)?.name||'Ortak alan')+': '+(d.createdBy?.name||'Biri')+' not ekledi',d.title||'','n-'+ch.doc.id)});
  if(!ns.metadata.fromCache)(SH.ready=SH.ready||{})[sid]=true;
