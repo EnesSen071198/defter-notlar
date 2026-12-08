@@ -1,0 +1,48 @@
+name: APK
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+env:
+  KS_PASS: ${{ secrets.KS_PASS || 'defter-apk-imza' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: İmza anahtarını önbellekten al
+        uses: actions/cache@v4
+        with:
+          path: android/defter.keystore
+          key: defter-keystore-v1
+      - name: Anahtar yoksa üret
+        run: |
+          test -f android/defter.keystore || keytool -genkeypair -keystore android/defter.keystore -alias defter \
+            -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=Defter, C=TR"
+          FP=$(keytool -list -v -keystore android/defter.keystore -alias defter -storepass "$KS_PASS" | grep 'SHA256:' | awk '{print $2}')
+          printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.enessen.defter","sha256_cert_fingerprints":["%s"]}}]\n' "$FP" > assetlinks.json
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      - name: APK derle
+        working-directory: android
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - run: cp android/app/build/outputs/apk/release/app-release.apk Defter.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Defter APK ${{ github.run_number }}
+          make_latest: true
+          files: |
+            Defter.apk
+            assetlinks.json
+          body: |
+            Telefona indirip kur. Kurulumda "bilinmeyen kaynaklara izin ver" demen gerekebilir.
+            Her zaman en son sürüm: https://github.com/${{ github.repository }}/releases/latest/download/Defter.apk
