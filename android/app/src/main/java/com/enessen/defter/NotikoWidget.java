@@ -15,7 +15,7 @@ public class NotikoWidget extends AppWidgetProvider {
 
     private static PendingIntent open(Context c, String what, int code) {
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(BASE + what));
-        i.setClassName(c, "com.google.androidbrowserhelper.trusted.LauncherActivity");
+        i.setClassName(c, "com.enessen.defter.Launcher");
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;
         if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;

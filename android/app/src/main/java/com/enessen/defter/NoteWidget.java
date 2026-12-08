@@ -72,7 +72,7 @@ public class NoteWidget extends AppWidgetProvider {
             url = BASE + "?note=" + Uri.encode(note);
         }
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-        i.setClassName(c, "com.google.androidbrowserhelper.trusted.LauncherActivity");
+        i.setClassName(c, "com.enessen.defter.Launcher");
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
         v.setOnClickPendingIntent(R.id.nw_root, PendingIntent.getActivity(c, 1000 + wid, i, flags));
