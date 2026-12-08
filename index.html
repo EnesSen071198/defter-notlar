@@ -25,7 +25,7 @@
    COLOUR white / near-black ground, graphite ink, marker yellow accent, folder colours
    TYPE Manrope 800 + Inter
    LAYOUT sidebar of folders and tags + card grid; phone: drawer + single column */
-:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#1f2230);--side:light-dark(#fff6ea,#262a3a);--card:light-dark(#ffffff,#2a2e40);--ink:light-dark(#1d1f2b,#f1f1f5);--mute:light-dark(#6b6e7a,#a9adbd);--line:light-dark(#efe7da,#3a3f55);--soft:light-dark(#f6f0e6,#32374b);--acc:#ffc93c;--accink:#1d1f2b;--hot:#ff6b4a;--hot2:#ff9f43;--grad:linear-gradient(135deg,#ff6b4a,#ffb02e);--blue:#4a7dff;--danger:light-dark(#c4302b,#ff6b5f)}
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#23262f);--side:light-dark(#f4f0e9,#282b35);--card:light-dark(#ffffff,#2c303b);--ink:light-dark(#2b2d36,#ecedf1);--mute:light-dark(#7a7d88,#a3a7b4);--line:light-dark(#ebe5db,#3a3e4b);--soft:light-dark(#f1ece4,#343844);--acc:#f6d06b;--accink:#2b2d36;--hot:#ec8a6d;--grad:#ec8a6d;--danger:light-dark(#c4473d,#ff8a7f)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -65,7 +65,7 @@ main{overflow-y:auto;height:100%;position:relative}
 .menu{display:none}
 .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:11px;padding:0 12px;max-width:560px}
 .search input{border:0;background:transparent;outline:0;padding:10px 0;width:100%;font-size:16px}
-.new{display:flex;align-items:center;gap:8px;background:var(--grad);color:#fff;box-shadow:0 6px 16px -8px var(--hot);font-weight:600;padding:10px 16px;border-radius:11px;white-space:nowrap}
+.new{display:flex;align-items:center;gap:8px;background:var(--grad);color:#fff;font-weight:600;padding:10px 16px;border-radius:11px;white-space:nowrap}
 .new:hover{opacity:.9}
 .home{padding:6px max(4vw,16px) 60px;max-width:1320px}
 h1{font:800 clamp(30px,4vw,44px)/1.05 Manrope,sans-serif;letter-spacing:-.025em;margin:10px 0 4px}
@@ -83,11 +83,11 @@ h2{font:600 14px/1 Inter,sans-serif;color:var(--mute);margin:26px 0 12px;display
 .chip i{width:7px;height:7px;border-radius:50%}
 .aud{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
 .empty{padding:60px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
-.c-y{--tint:#ffc93c}.c-g{--tint:#3ec27f}.c-b{--tint:#4a8bff}.c-p{--tint:#ff6fa5}.c-v{--tint:#9b6cff}.c-o{--tint:#ff8a4c}
-.card[class*=" c-"]{background:color-mix(in srgb,var(--tint) 22%,var(--card));border-color:color-mix(in srgb,var(--tint) 45%,var(--line))}
+.c-y{--tint:#e8c04f;--pas:light-dark(#fff5d1,#3a3829)}.c-o{--tint:#eaa07c;--pas:light-dark(#ffe9dc,#3d322d)}.c-g{--tint:#7cc49a;--pas:light-dark(#e1f4e8,#2b3830)}.c-b{--tint:#86aee6;--pas:light-dark(#e3edfb,#2b3241)}.c-p{--tint:#e79ab5;--pas:light-dark(#fce6ee,#3b2e35)}.c-v{--tint:#a993e3;--pas:light-dark(#ece6fb,#322e42)}
+.card[class*=" c-"]{background:var(--pas);border-color:color-mix(in srgb,var(--tint) 35%,var(--line))}
 /* editor */
 .ed{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
-.ed[class*=" c-"]{background:color-mix(in srgb,var(--tint) 10%,var(--bg))}
+.ed[class*=" c-"]{background:var(--pas)}
 .edtop{display:flex;align-items:center;gap:4px;padding:calc(10px + env(safe-area-inset-top,0px)) max(3vw,12px) 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .edtop .sp{flex:1}
 .edtop select{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 8px;font-size:14px;max-width:160px}
@@ -204,7 +204,10 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .qbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 6px;border-radius:14px;background:var(--soft);font-weight:600;font-size:14px;min-height:92px}
 .qbtn svg.i{width:26px;height:26px}
 .qbtn:active{transform:scale(.96)}
-.qbtn.hot{background:var(--grad);color:#fff}.qbtn[data-q=text]{background:color-mix(in srgb,#4a8bff 18%,var(--card))}.qbtn[data-q=check]{background:color-mix(in srgb,#3ec27f 20%,var(--card))}.qbtn[data-q=draw]{background:color-mix(in srgb,#9b6cff 18%,var(--card))}.qbtn[data-q=rec]{background:color-mix(in srgb,#ff6fa5 18%,var(--card))}.qbtn[data-q=blank]{background:color-mix(in srgb,#ffc93c 24%,var(--card))}
+.qbtn[data-q=text]{background:#e3edfb}.qbtn[data-q=check]{background:#e1f4e8}.qbtn[data-q=draw]{background:#ece6fb}.qbtn[data-q=rec]{background:#fce6ee}.qbtn[data-q=dict]{background:#ffe9dc}.qbtn[data-q=blank]{background:#fff5d1}
+:root[data-theme=dark] .qbtn{background:var(--soft)!important}
+.qbtn svg.i{color:#555a6a}
+
 .srow{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border-radius:11px;font-size:16px;font-weight:500;text-align:left}
 .srow:hover,.srow:active{background:var(--soft)}
 .srow.red{color:var(--danger)}
@@ -219,14 +222,14 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .draw.fs .dtb{position:sticky;top:0;background:var(--card);z-index:2}
 .dpanel{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
 .dpanel[hidden]{display:none}
-.signcard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;margin:0 0 20px;background:linear-gradient(135deg,color-mix(in srgb,#4a8bff 20%,var(--card)),color-mix(in srgb,#ff6fa5 16%,var(--card)));border:1px solid color-mix(in srgb,#4a8bff 30%,var(--line))}
+.signcard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;margin:0 0 20px;background:light-dark(#e3edfb,#2b3241);border:1px solid light-dark(#d2e0f5,#38425a)}
 .signcard .stx{flex:1 1 220px;display:flex;flex-direction:column;gap:2px}
 .signcard .stx b{font:800 17px/1.25 Manrope,sans-serif}
 .signcard .stx span{color:var(--mute);font-size:14px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:99px;padding:12px 20px;font-weight:700;font-size:15px;box-shadow:0 4px 14px -8px rgb(0 0 0/.4)}
 .gbtn:active{transform:scale(.97)}
 .gbtn svg{width:20px;height:20px}
-.done{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;margin-left:4px;box-shadow:0 6px 14px -8px var(--hot)}
+.done{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border-radius:99px;background:var(--grad);color:#fff;font-weight:700;margin-left:4px;}
 .done svg.i{stroke-width:2.6}
 .pop .prow{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-weight:500;margin-top:4px}
 .pop .prow:hover{background:var(--soft)}
@@ -240,6 +243,10 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .tnav button{padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px}
 .tnav [data-tk=skip]{color:var(--mute)}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.dline{margin:-2px 0 12px}
+.rchip{padding:6px 12px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px dashed var(--line)}
+.rchip.on{color:var(--ink);border-style:solid;background:light-dark(#fff5d1,#3a3829);border-color:#e8c04f}
+.rchip svg.i{width:15px;height:15px}
 @media(max-width:780px){
 body{font-size:16px}
 .app{grid-template-columns:minmax(0,1fr)}
@@ -263,7 +270,7 @@ h1{font-size:30px;margin-top:6px}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);padding:6px 0;min-height:52px;justify-content:center}
 .tabbar button.on{color:var(--hot)}
 .tabbar svg.i{width:22px;height:22px}
-.tabbar .fab{width:58px;height:58px;min-height:0;border-radius:18px;background:var(--grad);color:#fff;margin:-22px auto 0;box-shadow:0 10px 22px -8px var(--hot)}
+.tabbar .fab{width:58px;height:58px;min-height:0;border-radius:18px;background:var(--grad);color:#fff;margin:-22px auto 0;box-shadow:0 6px 14px -8px rgb(0 0 0/.35)}
 .tabbar .fab svg.i{width:28px;height:28px;stroke-width:2.2}
 .sheetbg{align-items:flex-end}
 .sheet{width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));animation:up .2s ease-out}
@@ -618,12 +625,12 @@ function showEditor(id,focusTitle){
    <button class="ib" data-a="more" aria-label="Diğer">${I('dots')}</button><button class="done" data-a="close" aria-label="Bitti">${I('check')}<span>Bitti</span></button></div>
   <div class="edbody" id="edbody"><div class="edin">
    <input class="ttl" id="ttl" placeholder="Başlık" value="${esc(n.title)}"${ro?' readonly':''}>
-   ${sp?'<div class="byline" id="byline"></div>':''}<div class="tags" id="tags"${sp?' hidden':''}></div><div id="blocks"></div><div class="partial" id="partial" hidden></div>${sp?'<div id="social" class="social"></div>':''}</div></div>
+   <div class="dline" id="dline"></div>${sp?'<div class="byline" id="byline"></div>':''}<div class="tags" id="tags"${sp?' hidden':''}></div><div id="blocks"></div><div class="partial" id="partial" hidden></div>${sp?'<div id="social" class="social"></div>':''}</div></div>
   <div class="dock" id="dock">
    <button data-add="text">${I('text')}<span>Metin</span></button><button data-add="check">${I('list')}<span>Liste</span></button>
    <button data-add="draw">${I('pen')}<span>Çizim</span></button><button data-a="attach">${I('clip')}<span>Ekle</span></button>${sp?'':`<button data-a="rec" id="recBtn">${I('rec')}<span>Ses kaydı</span></button>`}
    <button data-a="dict" id="dictBtn">${I('mic')}<span>Dikte</span></button></div></div>`;
- if(!sp)renderTags();renderBlocks();renderByline();openSocial(n);if(!ro)setTimeout(edTour,700);
+ renderDline();if(!sp)renderTags();renderBlocks();renderByline();openSocial(n);if(!ro)setTimeout(edTour,700);
  $('#ttl').oninput=e=>{n.title=e.target.value;touch()};
  const fsel=$('#fsel');if(fsel)fsel.onchange=e=>{n.folderId=e.target.value;touch()};
  $('#ed').addEventListener('click',edClick);
@@ -702,7 +709,7 @@ function wireCheck(b,el){
 }
 
 /* ---------- drawing ---------- */
-let pen={tool:'pen',color:'auto',size:4,op:1,penOnly:false};
+let pen={tool:'pen',color:'#2a6fdb',size:5,op:1,penOnly:false};
 try{Object.assign(pen,JSON.parse(ls.get('pen')||'{}'))}catch(e){}
 const tmp=document.createElement('canvas');
 function widthAt(s,p,k){const base=s.size*k*1.6;if(s.tool==='brush')return base*(.35+1.5*p);if(s.tool==='pen'&&s.pr)return base*(.55+.9*p);return base}
@@ -893,8 +900,18 @@ function shWrite(n,now){
 }
 function flushW(n){if(n&&pendingW[n.id]){clearTimeout(pendingW[n.id]);delete pendingW[n.id];shWrite(n,true)}}
 function delShared(n){SH.notes[n.spaceId]=(SH.notes[n.spaceId]||[]).filter(x=>x!==n);clearTimeout(pendingW[n.id]);delete pendingW[n.id];fs.doc(`spaces/${n.spaceId}/notes/${n.id}`).delete().catch(e=>toast('Silinemedi: '+(e.code||'')))}
+/* Google'ın tek dokunuşla giriş penceresi (GIS). GIS_ID boşsa ya da açılamazsa Firebase penceresine düşer. */
+const GIS_ID='';
+let gisReady=null;
+function gisInit(){if(!GIS_ID||!/github\.io$/.test(location.hostname))return Promise.resolve(false);
+ return gisReady=gisReady||loadScript('https://accounts.google.com/gsi/client').then(()=>{google.accounts.id.initialize({client_id:GIS_ID,auto_select:true,use_fedcm_for_prompt:true,context:'signin',
+  callback:r=>auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential)).catch(e=>{toast('Giriş yapılamadı: '+(e.code||''));fbPopup()})});return true}).catch(()=>false)}
 async function signIn(){
  if(!auth)return toast(FB_OK?'Bağlantı kurulamadı, internetini kontrol et':'Ortak alanlar için uygulamayı kendi adresinden aç');
+ if(await gisInit()){let shown=false;google.accounts.id.prompt(n=>{if(n.isDisplayMoment?.())shown=true;if(n.isNotDisplayed?.()||(n.isSkippedMoment?.()&&!shown&&n.getSkippedReason?.()!=='user_cancel'))fbPopup()});return}
+ fbPopup();
+}
+async function fbPopup(){
  const p=new firebase.auth.GoogleAuthProvider();
  try{await auth.signInWithPopup(p)}catch(e){
   if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);
@@ -1013,14 +1030,16 @@ const fmtWhen=t=>{const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString('tr
  const day=new Date(d.getFullYear(),d.getMonth(),d.getDate()),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),diff=Math.round((day-td)/DAY);
  return diff===0?'Bugün '+tm:diff===1?'Yarın '+tm:diff===-1?'Dün '+tm:d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+tm};
 const localInput=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
-function setRem(n,t){S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false};else delete S.rem[n.id];save();const b=$('[data-a=remind]');if(b)b.classList.toggle('on',!!t)}
+function setRem(n,t){S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false};else delete S.rem[n.id];save();const b=$('.edtop [data-a=remind]');if(b)b.classList.toggle('on',!!t);renderDline()}
+function renderDline(){const d=$('#dline');if(!d||!cur)return;const r=rem(cur.id),late=r&&!r.done&&r.at<Date.now();
+ d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?'Tarih: '+fmtWhen(r.at):'Tarih ya da hatırlatıcı ekle'}</button>`}
 function remindSheet(n){
  const r=rem(n.id),d=new Date();const at=(h,m,plus)=>{const x=new Date();x.setDate(x.getDate()+(plus||0));x.setHours(h,m,0,0);return x.getTime()};
  const opts=[['1 saat sonra',Date.now()+36e5],...(d.getHours()<19?[['Bu akşam 20:00',at(20,0)]]:[]),['Yarın 09:00',at(9,0,1)],['Hafta sonu 10:00',at(10,0,(6-d.getDay()+7)%7||7)]];
  const sh=sheet(`<h4>Hatırlatıcı</h4>${r?`<div class="hint">Şu an: <b>${fmtWhen(r.at)}</b></div>`:''}
   ${opts.map(([l,t])=>`<button class="srow" data-rt="${t}">${I('bell')}${l}<span class="chk">${fmtWhen(t)}</span></button>`).join('')}
   <div class="hint">Ya da tarih ve saat seç</div><form class="shf" id="remf"><input type="datetime-local" id="remin" value="${localInput(r?.at||at(9,0,1))}" required><button class="pbtn">Kur</button></form>
-  <button class="srow" data-gcal>${I('cal')}Kur ve Google Takvime ekle</button>
+  ${ls.get('gcal')==='1'?`<div class="hint">${I('cal')} Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).</div>`:`<button class="srow" data-gcal>${I('cal')}Kur ve Google Takvime de ekle</button>`}
   ${r?`<button class="srow red" data-rt="0">${I('clear')}Hatırlatıcıyı kaldır</button>`:''}
   <div class="hint">Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.</div>`,
  async b=>{if('gcal'in b.dataset){const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t);closeSheet();openGcal(n,t);return}
@@ -1030,7 +1049,7 @@ function remindSheet(n){
 function gcalURL(n,t){const f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
  const u=new URLSearchParams({action:'TEMPLATE',text:n.title||'Not',dates:f(t)+'/'+f(t+30*60e3),details:plain(n).slice(0,900)});if(me?.email)u.set('authuser',me.email);
  return'https://calendar.google.com/calendar/render?'+u}
-function openGcal(n,t){const url=gcalURL(n,t);let w=null;try{w=window.open(url,'_blank','noopener')}catch(e){}
+function openGcal(n,t){const url=gcalURL(n,t);let w=null;try{w=window.open(url,'_blank');if(w)try{w.opener=null}catch(e){}}catch(e){}
  if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
  toast('Google Takvim açıldı, Kaydet’e basman yeterli')}
 function checkRem(){if(!S?.rem)return;const now=Date.now();let ch=false;
