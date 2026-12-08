@@ -56,6 +56,24 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
         </receiver>
+        <receiver android:name="com.enessen.defter.ToolsWidget" android:exported="false" android:label="@string/tw_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tools_widget_info" />
+        </receiver>
+        <receiver android:name="com.enessen.defter.CalendarWidget" android:exported="false" android:label="@string/cw_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cal_widget_info" />
+        </receiver>
+        <receiver android:name="com.enessen.defter.MicWidget" android:exported="false" android:label="@string/mw_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mic_widget_info" />
+        </receiver>
         <activity
             android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
             android:configChanges="orientation|screenSize"

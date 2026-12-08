@@ -13,4 +13,10 @@
     <string name="nw_empty_t">Not seç</string>
     <string name="nw_empty_b">Notova’da bir nota basılı tut ve “Ana ekrana widget olarak ekle”yi seç.</string>
     <string name="nw_hint">Ana ekranda boş yere basılı tut, Widget’lar, Notova notu</string>
+    <string name="tw_label">Notova araçları</string>
+    <string name="tw_desc">Yazı, liste, çizim, sesle yaz, fotoğraftan yazı ve şablon</string>
+    <string name="cw_label">Notova takvim</string>
+    <string name="cw_desc">Bugünün tarihi ve tek dokunuşla görev ekleme</string>
+    <string name="mw_label">Sesle not</string>
+    <string name="mw_desc">Tek dokunuşla sesle not al</string>
 </resources>

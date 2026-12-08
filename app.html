@@ -1326,8 +1326,12 @@ function catSheet(key){const[k,id]=key.split(':'),o=(k==='f'?folder:tag)(id);if(
    if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
    V.f='all';save();closeSheet();renderAll();toast(nm+' silindi')}});
  $('#catf').onsubmit=e=>{e.preventDefault();const v=$('#catn').value.trim();if(!v)return;o.name=v;save();closeSheet();renderAll();toast('Kaydedildi')}}
-function spaceRename(sid){const sp=space(sid);if(!sp)return;if(sp.owner!==me?.uid)return toast('Alanın adını sadece kuran kişi ('+(sp.ownerName||'sahibi')+') değiştirebilir');
- sheet(`<h4>Alanın adı</h4><form class="shf" id="srf"><input id="srn" value="${esc(sp.name)}" maxlength="40" required><button class="pbtn">Kaydet</button></form><button class="srow" data-mem>${I('users')}Üyeler ve davet</button>`,b=>{if('mem'in b.dataset)membersSheet(sid)});
+function spaceRename(sid){const sp=space(sid);if(!sp)return;if(sp.owner!==me?.uid)return sheet(`<h4>${esc(sp.name)}</h4><div class="hint">Adı değiştirmek ve alanı silmek sadece kuran kişide (${esc(sp.ownerName||'sahibi')}).</div><button class="srow" data-mem>${I('users')}Üyeler</button><button class="srow red" data-leave>${I('out')}Alandan ayrıl</button>`,async b=>{if('mem'in b.dataset)return membersSheet(sid);
+  if('leave'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent='Emin misin? Alandan ayrıl';return}
+   await fs.doc('spaces/'+sid).update({members:sp.members.filter(x=>x!==me.email)}).catch(x=>toast('Olmadı: '+x.code));closeSheet();V.f='all';renderAll();toast('Alandan ayrıldın')}});
+ sheet(`<h4>Alanın adı</h4><form class="shf" id="srf"><input id="srn" value="${esc(sp.name)}" maxlength="40" required><button class="pbtn">Kaydet</button></form><button class="srow" data-mem>${I('users')}Üyeler ve davet</button><button class="srow red" data-sdel>${I('trash')}Ortak alanı sil</button><div class="hint">Silince alandaki tüm notlar herkes için silinir.</div>`,b=>{if('mem'in b.dataset)return membersSheet(sid);
+  if('sdel'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent='Emin misin? Alan ve notları silinsin';return}
+   closeSheet();V.f='all';const bt=fs.batch();(SH.notes[sid]||[]).forEach(n=>bt.delete(fs.doc(`spaces/${sid}/notes/${n.id}`)));bt.delete(fs.doc('spaces/'+sid));bt.commit().then(()=>toast('Ortak alan silindi')).catch(x=>toast('Silinemedi: '+(x.code||'')));renderAll()}});
  $('#srf').onsubmit=e=>{e.preventDefault();const v=$('#srn').value.trim();if(!v)return;closeSheet();fs.doc('spaces/'+sid).update({name:v}).then(()=>toast('Alan adı kaydedildi')).catch(x=>toast('Kaydedilemedi: '+(x.code||'')))};setTimeout(()=>{const i=$('#srn');i?.focus();i?.select()},150)}
 function spaceNewSheet(){if(!me){closeSheet();return signIn()}
  sheet(`<h4>Yeni ortak alan</h4><div class="hint">Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.</div>
@@ -1599,7 +1603,10 @@ function startApp(){
  if(document.referrer.startsWith('android-app://com.enessen.defter'))ls.set('twa','1');
  const qo=new URLSearchParams(location.search).get('note');if(qo){ls.set('twa','1');history.replaceState(null,'',location.pathname);const tryO=k=>{if(note(qo))openNote(qo);else if(k<6)setTimeout(()=>tryO(k+1),800)};tryO(0)}
  const qn=new URLSearchParams(location.search).get('new');
- if(qn){if(/android/i.test(navigator.userAgent)&&matchMedia('(display-mode: standalone)').matches)ls.set('twa','1');history.replaceState(null,'',location.pathname);V.f='all';newNote(qn==='check'?'check':qn==='draw'?'draw':'text',qn==='text');if(qn==='dict')setTimeout(toggleDict,400)}
+ const qv=new URLSearchParams(location.search).get('view');
+ if(qv==='cal'&&!qn){history.replaceState(null,'',location.pathname);V.f='cal';CV.d=d0(Date.now());renderAll()}
+ else if(qn==='day'||qn==='tpl'||qn==='ocr'){history.replaceState(null,'',location.pathname);V.f=qn==='day'?'cal':'all';if(qn==='day')CV.d=d0(Date.now());renderAll();setTimeout(()=>{if(qn==='day')daySheet(Date.now());else if(qn==='tpl')tplSheet();else{newNote('text',false);ocrInto(cur)}},300)}
+ else if(qn){if(/android/i.test(navigator.userAgent)&&matchMedia('(display-mode: standalone)').matches)ls.set('twa','1');history.replaceState(null,'',location.pathname);V.f='all';newNote(qn==='check'?'check':qn==='draw'?'draw':'text',qn==='text');if(qn==='dict')setTimeout(toggleDict,400)}
  else setTimeout(homeTour,1600);
  if(window.FB_EMU)window.__d={note,setRem,checkRem,trashed,S:()=>S};
  if('serviceWorker'in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
