@@ -212,7 +212,14 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .qbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 6px;border-radius:14px;background:var(--soft);font-weight:600;font-size:14px;min-height:92px}
 .qbtn svg.i{width:26px;height:26px}
 .qbtn:active{transform:scale(.96)}
-.qbtn[data-q=text]{background:linear-gradient(140deg,#e0ebfb,#dcf3f3)}.qbtn[data-q=check]{background:linear-gradient(140deg,#dff4e6,#f6f3d6)}.qbtn[data-q=draw]{background:linear-gradient(140deg,#ebe5fb,#ddebfb)}.qbtn[data-q=rec]{background:linear-gradient(140deg,#fce4ee,#ece3fb)}.qbtn[data-q=dict]{background:linear-gradient(140deg,#ffe8dc,#ffdbe6)}.qbtn[data-q=blank]{background:linear-gradient(140deg,#fff6d6,#ffe1c9)}
+.qbtn[data-q=text]{background:linear-gradient(140deg,#e0ebfb,#dcf3f3)}.qbtn[data-q=check]{background:linear-gradient(140deg,#dff4e6,#f6f3d6)}.qbtn[data-q=draw]{background:linear-gradient(140deg,#ebe5fb,#ddebfb)}.qbtn[data-q=rec]{background:linear-gradient(140deg,#fce4ee,#ece3fb)}.qbtn[data-q=dict]{background:linear-gradient(140deg,#ffe8dc,#ffdbe6)}.qbtn[data-q=ocr]{background:linear-gradient(140deg,#fff6d6,#ffe1c9)}
+.tplrow{margin-top:10px;background:linear-gradient(135deg,#e3e7fd,#fbe1f1);color:#2b2d36}
+.pin6{display:flex;gap:10px;justify-content:center;padding:10px 0}
+.pin6 input{width:200px;text-align:center;font-size:28px;letter-spacing:.5em;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+.repc{display:flex;gap:6px;flex-wrap:wrap;padding:4px 10px 8px}
+.repc button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.repc button.on{background:var(--grad);color:#fff;border-color:transparent}
+.card .lk{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
 :root[data-theme=dark] .qbtn{background:var(--soft)!important}
 .qbtn svg.i{color:#555a6a}
 
@@ -359,6 +366,11 @@ const P={
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
  out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 10h8M8 14h5"/>',
+ tpl:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/>',
+ rep:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+ finger:'<path d="M12 11v3a8 8 0 0 1-1.5 4.7M8 9.5a4 4 0 0 1 8 0V13a12 12 0 0 1-.8 4.3M5 12a7 7 0 0 1 12.6-4.2M19 12v1a16 16 0 0 1-.5 4"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
  doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
@@ -473,7 +485,7 @@ function sketchSVG(b){
 function cardHTML(n){
  const f=folder(n.folderId),txt=plain(n),d=n.blocks.find(b=>b.type==='draw'&&b.strokes.length),a=n.blocks.filter(b=>b.type==='audio');
  const tn=tint(n);return`<button class="card${tn.cls}"${tn.st} data-open="${n.id}">${n.pinned?`<span class="pin">${I('pin')}</span>`:''}
-  <h3>${esc(n.title||'Başlıksız not')}</h3>${d?sketchSVG(d):''}${txt?`<p>${esc(txt.slice(0,260))}</p>`:''}
+  <h3>${esc(n.title||'Başlıksız not')}</h3>${n.locked?`<span class="lk">${I('lock')}Kilitli not</span>`:`${d?sketchSVG(d):''}${txt?`<p>${esc(txt.slice(0,260))}</p>`:''}`}
   ${a.length?`<span class="aud">${I('wave')} ${a.length} ses kaydı · ${fmtDur(a.reduce((s,x)=>s+(x.dur||0),0))}</span>`:''}
   <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}${rem(n.id)&&!n.deletedAt?`<span class="chip ${rem(n.id).done?'':'remc'}">${I('bell')}${fmtWhen(rem(n.id).at)}</span>`:''}${n.blocks.some(b=>b.type==='file')?`<span class="chip">${I('clip')}${n.blocks.filter(b=>b.type==='file').length} ek</span>`:''}<span>${n.deletedAt?'silindi '+ago(n.deletedAt):ago(n.updated)}</span></span></button>`;
 }
@@ -488,7 +500,7 @@ function renderHome(){
  else if(V.f==='trash'){title='Çöp kutusu';list=trashed().sort((a,b)=>b.deletedAt-a.deletedAt)}
  else if(V.f==='rem'){title='Hatırlatıcılar';list=Object.keys(S.rem||{}).map(note).filter(n=>n&&!n.deletedAt).sort((a,b)=>rem(a.id).at-rem(b.id).at)}
  else if(V.f==='mine'){title='Bana atananlar';list=mine()}
- if(q)list=list.filter(n=>(n.title+' '+plain(n)+' '+n.tagIds.map(id=>tag(id)?.name).join(' ')+' '+(folder(n.folderId)?.name||'')).toLocaleLowerCase('tr').includes(q));
+ if(q)list=list.filter(n=>(n.title+' '+(n.locked?'':plain(n))+' '+n.tagIds.map(id=>tag(id)?.name).join(' ')+' '+(folder(n.folderId)?.name||'')).toLocaleLowerCase('tr').includes(q));
  const pinned=(V.f==='all'||sp)&&!q?list.filter(n=>n.pinned):[];
  const rest=(V.f==='all'||sp)&&!q?list.filter(n=>!n.pinned):list;
  sub=q?`“${esc(V.q)}” için ${list.length} sonuç`:`${list.length} not`;
@@ -519,18 +531,25 @@ function renderMainShell(){
   const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}if(V.f==='trash')return trashSheet(note(c.dataset.open));openNote(c.dataset.open)});
 }
 /* ---------- sheets ---------- */
+/* geri tuşu: açık menü/sayfa önce kapanır */
+let ignorePop=null,backP=null;
+function pushLayer(){history.pushState({layer:1},'',location.href)}
+function dropLayer(){if(!history.state?.layer)return;backP=new Promise(r=>{ignorePop=r;setTimeout(()=>{if(ignorePop===r){ignorePop=null;r()}},500)});history.back()}
 function sheet(html,onClick,onClose){
- closeSheet();const bg=document.createElement('div');bg.className='sheetbg';bg.id='sheetbg';
+ const old=$('#sheetbg');let hist=false;if(old){hist=old._hist;old._close&&old._close();old.remove()}
+ const bg=document.createElement('div');bg.className='sheetbg';bg.id='sheetbg';if(!hist)pushLayer();bg._hist=true;
  bg.innerHTML=`<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
  bg.addEventListener('click',e=>{if(e.target===bg)return closeSheet();const b=e.target.closest('button');if(b&&onClick)onClick(b,e)});
  bg._close=onClose;document.body.appendChild(bg);return bg.firstChild;
 }
-function closeSheet(){const bg=$('#sheetbg');if(!bg)return;bg._close&&bg._close();bg.remove()}
+function closeSheet(fromPop){const bg=$('#sheetbg');if(!bg)return;bg._close&&bg._close();bg.remove();if(!fromPop&&bg._hist)dropLayer()}
 function quickSheet(){
  sheet(`<h4>Yeni not</h4><div class="qgrid">
   <button class="qbtn" data-q="text">${I('text')}Yazı</button><button class="qbtn" data-q="check">${I('list')}Liste</button><button class="qbtn" data-q="draw">${I('pen')}Çizim</button>
-  <button class="qbtn" data-q="rec">${I('rec')}Ses kaydı</button><button class="qbtn hot" data-q="dict">${I('mic')}Sesle yaz</button><button class="qbtn" data-q="blank">${I('plus')}Boş not</button></div>`,
- b=>{const t=b.dataset.q;if(!t)return;closeSheet();
+  <button class="qbtn" data-q="rec">${I('rec')}Ses kaydı</button><button class="qbtn hot" data-q="dict">${I('mic')}Sesle yaz</button><button class="qbtn" data-q="ocr">${I('scan')}Fotoğraftan yazı</button></div>
+  <button class="srow tplrow" data-q="tpl">${I('tpl')}Şablondan başla<span class="chk">${TPL.length} şablon ›</span></button>`,
+ b=>{const t=b.dataset.q;if(!t)return;if(t==='tpl')return tplSheet();closeSheet();
+  if(t==='ocr'){newNote('text',false);return ocrInto(cur)}
   newNote(t==='check'||t==='draw'?t:'text',t==='text'||t==='blank');
   if(t==='dict')toggleDict();else if(t==='rec')startRec();});
 }
@@ -546,6 +565,7 @@ function noteMenu(id){
   ${n.spaceId?'':S.folders.map(f=>`<button class="srow" data-mf="${f.id}"><span class="dot" style="background:${f.color}"></span>${esc(f.name)}${n.folderId===f.id?'<span class="chk">✓</span>':''}</button>`).join('')}
   <div class="hint">Renk</div>${swatches(n,'data-mc')}
   ${isTWA()?`<button class="srow" data-m="widget">${I('plus')}Ana ekrana widget olarak ekle</button>`:''}
+  ${n.spaceId?'':`<button class="srow" data-m="lock">${I('lock')}${n.locked?'Kilidi kaldır':'Notu kilitle'}</button>`}
   <button class="srow" data-m="rem">${I('bell')}Hatırlatıcı${rem(n.id)&&!rem(n.id).done?`<span class="chk">${fmtWhen(rem(n.id).at)}</span>`:''}</button>
   <button class="srow red" data-m="del">${I('trash')}Çöp kutusuna taşı</button>`,
  b=>{
@@ -553,7 +573,8 @@ function noteMenu(id){
   else if(b.dataset.cp){copyToSpace(n,b.dataset.cp);closeSheet();return}
   else if(b.dataset.mf!==undefined)n.folderId=b.dataset.mf;
   else if(b.dataset.mc!==undefined)n.color=b.dataset.mc;
-  else if(b.dataset.m==='rem'){closeSheet();return remindSheet(n)}
+  else if(b.dataset.m==='rem'){return remindSheet(n)}
+  else if(b.dataset.m==='lock'){return toggleLock(n)}
   else if(b.dataset.m==='widget'){closeSheet();return sendWidget(n,'pin')}
   else if(b.dataset.m==='del'){trashNote(n);closeSheet();renderAll();return}
   else if(0){
@@ -578,6 +599,9 @@ function settingsSheet(){
   <div class="pals">${PALS.map(([k,l,h,bg])=>`<button data-pal="${k}" class="${(ls.get('pal')||'kum')===k?'on':''}"><i style="background:linear-gradient(135deg,${h},${bg})"></i>${l}</button>`).join('')}</div>
   <div class="hint">Bildirimler</div>
   ${!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div>':Notification.permission==='denied'?'<div class="hint">Tarayıcı ayarlarından kapatılmış. Site ayarlarından izin verebilirsin.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
+  <div class="hint">Not kilidi</div>
+  <button class="srow" data-s="pin">${I('lock')}${S.lock?.pin?'PIN’i değiştir':'Kilit PIN’i belirle'}</button>
+  ${S.lock?.pin&&window.PublicKeyCredential?`<button class="srow" data-s="bio">${I('finger')}Parmak izi ile aç<span class="chk">${S.lock.cred?'Açık':'Kapalı'}</span></button>`:''}
   <div class="hint">Google Takvim</div>
   <button class="srow" data-s="gcal">${I('cal')}Hatırlatıcıları Google Takvime de ekle<span class="chk">${ls.get('gcal')==='1'?'Açık':'Kapalı'}</span></button>
   <div class="hint">Açıkken her hatırlatıcıda takvim dolu açılır, Kaydet’e basarsın. Tek tek eklemek için hatırlatıcı ekranındaki düğmeyi kullan.</div>
@@ -590,6 +614,8 @@ function settingsSheet(){
  async b=>{
   if('signin'in b.dataset){closeSheet();return signIn()}
   if(b.dataset.s==='notify'){closeSheet();const ok=await askNotify();toast(ok?'Bildirimler açıldı':'Bildirim izni verilmedi');return}
+  if(b.dataset.s==='pin'){return pinSetup()}
+  if(b.dataset.s==='bio'){if(S.lock.cred){delete S.lock.cred;save();b.querySelector('.chk').textContent='Kapalı';return}const ok=await bioSetup();b.querySelector('.chk').textContent=ok?'Açık':'Kapalı';return}
   if(b.dataset.s==='gcal'){const on=ls.get('gcal')!=='1';ls.set('gcal',on?'1':'0');b.querySelector('.chk').textContent=on?'Açık':'Kapalı';toast(on?'Hatırlatıcılar Google Takvime de eklenecek':'Google Takvim kapatıldı');return}
   if(b.dataset.s==='signout'){closeSheet();try{google.accounts.id.disableAutoSelect()}catch(e){}auth?.signOut();return}
   if(b.dataset.pal){applyPal(b.dataset.pal);document.querySelectorAll('.pals button').forEach(x=>x.classList.toggle('on',x===b));return}
@@ -612,6 +638,59 @@ function gate(state){const g=$('#gate');if(state==='hide'){g.hidden=true;return}
  ${state==='error'?'<p class="gsub" style="margin:-10px 0 16px">Bağlanılamadı. İnternetini kontrol edip tekrar dene.</p><button class="gbtn" data-retry>Tekrar dene</button>':`<button class="gbtn" data-signin>${GLOGO}Google ile devam et</button>`}
  <p class="gnote">Notlarını sadece giriş yaptığın hesapta görürsün. Çıkış yapınca bu cihazda kimse göremez.</p>`;
  g.onclick=e=>{if(e.target.closest('[data-signin]'))signIn();else if(e.target.closest('[data-retry]'))location.reload()}}
+/* ---------- not kilidi ---------- */
+const unlocked=new Set();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')setTimeout(()=>{if(document.visibilityState==='hidden'){unlocked.clear();if(cur?.locked)closeNote()}},60000)});
+const isLocked=n=>!!(n&&n.locked&&!n.spaceId&&!unlocked.has(n.id));
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('notiko:'+t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function pinSheet(title,hint){return new Promise(res=>{let done=false;
+ sheet(`<h4>${title}</h4><div class="hint">${hint}</div><form id="pinf"><div class="pin6"><input id="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" required></div><button class="pbtn" style="width:100%">Tamam</button></form>`,null,()=>{if(!done)res(null)});
+ setTimeout(()=>$('#pinin')?.focus(),80);
+ $('#pinf').onsubmit=e=>{e.preventDefault();const v=$('#pinin').value.trim();if(!/^\d{4,6}$/.test(v))return toast('4 ile 6 haneli bir sayı gir');done=true;closeSheet();res(v)}})}
+async function pinSetup(){const a=await pinSheet('Kilit PIN’i','4-6 haneli bir PIN seç. Kilitli notları açmak için kullanacaksın.');if(!a)return false;
+ const b=await pinSheet('PIN’i tekrar gir','Aynı PIN’i bir kez daha yaz.');if(!b)return false;if(a!==b){toast('PIN’ler aynı değil, tekrar dene');return false}
+ S.lock=S.lock||{};S.lock.pin=await sha(a);save();toast('PIN kaydedildi');if(window.PublicKeyCredential&&!S.lock.cred)setTimeout(()=>bioSetup(true),300);return true}
+async function bioSetup(ask){try{
+  if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.()))return ask?false:(toast('Bu cihazda parmak izi kullanılamıyor'),false);
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Notiko'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:me?.email||'notiko',displayName:me?.name||'Notiko'},
+   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+  S.lock.cred=b64u(c.rawId);save();toast('Parmak izi ile açma hazır');return true}catch(e){if(!ask)toast('Parmak izi ayarlanamadı');return false}}
+async function askUnlock(n){
+ if(S.lock?.cred&&window.PublicKeyCredential){try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub64(S.lock.cred)}],userVerification:'required',timeout:60000}});unlocked.add(n.id);return true}catch(e){}}
+ if(!S.lock?.pin){unlocked.add(n.id);return true}
+ const v=await pinSheet('Kilitli not','Açmak için PIN’ini gir.');if(!v)return false;
+ if(await sha(v)===S.lock.pin){unlocked.add(n.id);return true}toast('PIN yanlış');return false}
+async function toggleLock(n){closeSheet();
+ if(n.locked){if(!(await askUnlock(n)))return;n.locked=false;n.updated=Date.now();save();renderAll();toast('Kilit kaldırıldı');return}
+ if(!S.lock?.pin&&!(await pinSetup()))return;
+ n.locked=true;unlocked.delete(n.id);n.updated=Date.now();save();if(cur===n)closeNote();else renderAll();toast('Not kilitlendi')}
+/* ---------- fotoğraftan yazı (Tesseract) ---------- */
+let ocrW=null;
+async function ocrInto(n){if(!n)return;
+ const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+ inp.onchange=async()=>{const f=inp.files[0];if(!f)return;toast('Yazı okunuyor… ilk seferde biraz sürebilir');
+  try{if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+   ocrW=ocrW||await Tesseract.createWorker('tur',1,{logger:m=>{if(m.status==='recognizing text')toast('Yazı okunuyor… %'+Math.round(m.progress*100))}});
+   const {data}=await ocrW.recognize(f);const t=(data.text||'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+   if(!t)return toast('Resimde okunabilir yazı bulunamadı');
+   if(cur!==n)openNote(n.id);const b=addBlock('text');b.text=t;touch();renderBlocks();toast('Yazı eklendi, düzenleyebilirsin')}
+  catch(e){console.warn(e);toast('Yazı okunamadı. İnternet bağlantını kontrol et.')}};
+ inp.click()}
+/* ---------- şablonlar ---------- */
+const ck=a=>({type:'check',items:a.map(t=>({t,d:false}))}),txb=t=>({type:'text',text:t});
+const TPL=[
+ {k:'shop',name:'Alışveriş listesi',color:'g',title:'Alışveriş',blocks:[ck(['Süt','Ekmek','Yumurta','Meyve','Sebze'])]},
+ {k:'todo',name:'Yapılacaklar',color:'b',title:'Bugün yapılacaklar',blocks:[ck(['','',''])]},
+ {k:'week',name:'Haftalık plan',color:'v',title:'Bu hafta',blocks:['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Hafta sonu'].flatMap(d=>[txb(d+':'),ck([''])])},
+ {k:'meet',name:'Toplantı notu',color:'a',title:'Toplantı',blocks:[txb('Tarih: \nKatılanlar: \nGündem:'),txb('Konuşulanlar:'),txb('Kararlar:'),ck(['Görev (@kişi)'])]},
+ {k:'lesson',name:'Ders notu',color:'u',title:'Ders: ',blocks:[txb('Konu:'),txb('Önemli noktalar:'),ck(['Tekrar et','Soru çöz']),txb('Sorular:')]},
+ {k:'travel',name:'Seyahat çantası',color:'o',title:'Çanta listesi',blocks:[ck(['Kimlik / pasaport','Şarj aleti','Kıyafet','Diş fırçası','İlaçlar','Kulaklık'])]},
+ {k:'recipe',name:'Tarif',color:'y',title:'Tarif: ',blocks:[txb('Kaç kişilik:  · Süre: '),txb('Malzemeler:'),ck(['']),txb('Yapılışı:\n1. ')]},
+ {k:'goal',name:'Hedef takibi',color:'m',title:'Hedefim',blocks:[txb('Neden önemli:'),ck(['1. adım','2. adım','3. adım']),txb('Son tarih:')]}];
+const tplBlocks=t=>JSON.parse(JSON.stringify(t.blocks)).map(b=>({id:uid(),...b}));
+function tplSheet(){sheet(`<h4>Şablonlar</h4>${TPL.map(t=>`<button class="srow" data-tp="${t.k}"><span class="dot" style="${colVars(t.color)};background:linear-gradient(135deg,var(--pas),var(--tint))"></span>${t.name}</button>`).join('')}`,
+ b=>{const t=TPL.find(x=>x.k===b.dataset.tp);if(!t)return;closeSheet();newNote('text',false,t)})}
 /* ---------- Android widget köprüsü ---------- */
 const isTWA=()=>ls.get('twa')==='1';
 const wList=()=>{try{return JSON.parse(ls.get('wnotes')||'[]')}catch(e){return[]}};
@@ -652,18 +731,19 @@ const edTour=()=>tour('editor',[
 
 /* ---------- editor ---------- */
 let cur=null,ctrls={},rec=null,dictTarget=null;
-function newNote(type='text',focusTitle=true){
+function newNote(type='text',focusTitle=true,tpl){
  const fid=V.f.startsWith('f:')?V.f.slice(2):'',tid=V.f.startsWith('t:')?[V.f.slice(2)]:[];
  const blk=type==='check'?{type,items:[{t:'',d:false}]}:type==='draw'?{type,h:1000,strokes:[]}:{type:'text',text:''};
  if(V.f.startsWith('s:')){const sid=V.f.slice(2);if(!canEdit(space(sid)))return toast('Bu alanda sadece görüntüleme yetkin var');
   if(blk.items)blk.items[0].by=me.name;
-  const n=normNote({id:uid()+uid(),spaceId:sid,color:rcol(),blocks:[{id:uid(),...blk}],createdBy:meRef(),updatedBy:meRef()});
+  const n=normNote({id:uid()+uid(),spaceId:sid,color:tpl?.color||rcol(),title:tpl?.title||'',blocks:tpl?tplBlocks(tpl):[{id:uid(),...blk}],createdBy:meRef(),updatedBy:meRef()});
   (SH.notes[sid]=SH.notes[sid]||[]).push(n);shWrite(n,true);openNote(n.id,focusTitle);if(type==='check')$('.ck input[type=text]')?.focus();return}
- const n={id:uid(),title:'',folderId:fid,tagIds:tid,pinned:V.f==='pinned',color:rcol(),created:Date.now(),updated:Date.now(),blocks:[{id:uid(),...blk}]};
+ const n={id:uid(),title:tpl?.title||'',folderId:fid,tagIds:tid,pinned:V.f==='pinned',color:tpl?.color||rcol(),created:Date.now(),updated:Date.now(),blocks:tpl?tplBlocks(tpl):[{id:uid(),...blk}]};
  S.notes.push(n);save();openNote(n.id,focusTitle);
  if(type==='check')$('.ck input[type=text]')?.focus();
 }
-function openNote(id,focusTitle){if(location.hash!=='#not-'+id)history.pushState(null,'','#not-'+id);showEditor(id,focusTitle)}
+function openNote(id,focusTitle){const n=note(id);if(n&&isLocked(n))return askUnlock(n).then(ok=>ok&&openNote(id,focusTitle));
+ const push=()=>{if(location.hash!=='#not-'+id)history.pushState(null,'','#not-'+id)};showEditor(id,focusTitle);if(backP){const p=backP;backP=null;p.then(push)}else push()}
 function closeNote(){
  if(rec)stopRec();stopDict();
  if(cur&&cur.spaceId){if(isEmpty(cur)&&cur.createdBy?.uid===me?.uid)delShared(cur);else flushW(cur)}
@@ -677,6 +757,7 @@ const touch=()=>{if(!cur)return;cur.updated=Date.now();if(cur.spaceId)shWrite(cu
 const isRO=()=>!!(cur?.spaceId&&!canEdit(space(cur.spaceId)));
 function showEditor(id,focusTitle){
  cur=note(id);if(!cur){closeNote();return}
+ if(isLocked(cur)){const n=cur;cur=null;history.replaceState(null,'',location.pathname+location.search);askUnlock(n).then(ok=>ok&&openNote(n.id));return}
  cur._wsig=widgetBody(cur)+cur.title+cur.color;
  const n=cur;ctrls={};const sp=n.spaceId?space(n.spaceId):null,ro=isRO();
  const tn=tint(n);$('#edroot').innerHTML=`<div class="ed${tn.cls}${ro?' ro':''}"${tn.st} id="ed">
@@ -709,14 +790,16 @@ function renderTags(){
 }
 function edClick(e){
  const b=e.target.closest('button');if(!b)return;const n=cur,a=b.dataset.a;
- if(a==='close')return closeNote();
+ if(a==='close'){if($('#pop')){$('#pop').remove();dropLayer()}return closeNote()}
  if(a==='sharenote'){if(n.spaceId)return membersSheet(n.spaceId);return shareNoteSheet(n)}
- if(a==='pin'){n.pinned=!n.pinned;$('.edtop [data-a=pin]')?.classList.toggle('on',n.pinned);$('#pop')?.remove();touch();return}
- if(a==='more'){const ex=$('#pop');if(ex){ex.remove();return}
+ if(a==='pin'){n.pinned=!n.pinned;$('.edtop [data-a=pin]')?.classList.toggle('on',n.pinned);if($('#pop')){$('#pop').remove();dropLayer()}touch();return}
+ if(a==='more'){const ex=$('#pop');if(ex){ex.remove();dropLayer();return}pushLayer();
   const p=document.createElement('div');p.className='pop';p.id='pop';
-  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">Not rengi</div>${swatches(n,'data-col')}<button class="prow" data-a="pin">${n.pinned?'Sabitlemeyi kaldır':'Sabitle'}</button><button class="del" data-a="delnote">Çöp kutusuna taşı</button>`;
+  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">Not rengi</div>${swatches(n,'data-col')}<button class="prow" data-a="pin">${n.pinned?'Sabitlemeyi kaldır':'Sabitle'}</button><button class="prow" data-a="ocr">Fotoğraftan yazı ekle</button>${n.spaceId?'':`<button class="prow" data-a="lock">${n.locked?'Kilidi kaldır':'Notu kilitle'}</button>`}<button class="del" data-a="delnote">Çöp kutusuna taşı</button>`;
   $('#ed').appendChild(p);p.querySelector('[data-ccol]').oninput=e=>{n.color=e.target.value;touch();setEdCol(n)};return}
- if(b.dataset.col!==undefined){n.color=b.dataset.col;touch();setEdCol(n);$('#pop')?.remove();return}
+ if(b.dataset.col!==undefined){n.color=b.dataset.col;touch();setEdCol(n);$('#pop')?.remove();dropLayer();return}
+ if(a==='ocr'){$('#pop')?.remove();dropLayer();return ocrInto(n)}
+ if(a==='lock'){$('#pop')?.remove();dropLayer();return toggleLock(n)}
  if(a==='delnote'){trashNote(n);cur=null;closeNote();return}
  if(a==='remind')return remindSheet(n);
  if(a==='attach')return pickFiles();
@@ -1093,30 +1176,34 @@ const fmtWhen=t=>{const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString('tr
  const day=new Date(d.getFullYear(),d.getMonth(),d.getDate()),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),diff=Math.round((day-td)/DAY);
  return diff===0?'Bugün '+tm:diff===1?'Yarın '+tm:diff===-1?'Dün '+tm:d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+tm};
 const localInput=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
-function setRem(n,t){S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false};else delete S.rem[n.id];save();const b=$('.edtop [data-a=remind]');if(b)b.classList.toggle('on',!!t);renderDline()}
+const REPS=[['','Tekrar yok'],['d','Her gün'],['w','Her hafta'],['m','Her ay']],repL=r=>({d:'her gün',w:'her hafta',m:'her ay'})[r]||'';
+const nextAt=(t,r)=>{const d=new Date(t);if(r==='d')d.setDate(d.getDate()+1);else if(r==='w')d.setDate(d.getDate()+7);else if(r==='m')d.setMonth(d.getMonth()+1);return d.getTime()};
+function setRem(n,t,rep){S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false,...(rep?{rep}:{})};else delete S.rem[n.id];save();const b=$('.edtop [data-a=remind]');if(b)b.classList.toggle('on',!!t);renderDline()}
 function renderDline(){const d=$('#dline');if(!d||!cur)return;const r=rem(cur.id),late=r&&!r.done&&r.at<Date.now();
- d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?'Tarih: '+fmtWhen(r.at):'Tarih ya da hatırlatıcı ekle'}</button>`}
+ d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?'Tarih: '+fmtWhen(r.at)+(r.rep?' · '+repL(r.rep):''):'Tarih ya da hatırlatıcı ekle'}</button>`}
 function remindSheet(n){
- const r=rem(n.id),d=new Date();const at=(h,m,plus)=>{const x=new Date();x.setDate(x.getDate()+(plus||0));x.setHours(h,m,0,0);return x.getTime()};
+ const r=rem(n.id),d=new Date();let rep=r?.rep||'';const at=(h,m,plus)=>{const x=new Date();x.setDate(x.getDate()+(plus||0));x.setHours(h,m,0,0);return x.getTime()};
  const opts=[['1 saat sonra',Date.now()+36e5],...(d.getHours()<19?[['Bu akşam 20:00',at(20,0)]]:[]),['Yarın 09:00',at(9,0,1)],['Hafta sonu 10:00',at(10,0,(6-d.getDay()+7)%7||7)]];
  const sh=sheet(`<h4>Hatırlatıcı</h4>${r?`<div class="hint">Şu an: <b>${fmtWhen(r.at)}</b></div>`:''}
   ${opts.map(([l,t])=>`<button class="srow" data-rt="${t}">${I('bell')}${l}<span class="chk">${fmtWhen(t)}</span></button>`).join('')}
+  <div class="hint">Tekrar</div><div class="repc">${REPS.map(([k,l])=>`<button data-rp="${k}" class="${(r?.rep||'')===k?'on':''}">${l}</button>`).join('')}</div>
   <div class="hint">Ya da tarih ve saat seç</div><form class="shf" id="remf"><input type="datetime-local" id="remin" value="${localInput(r?.at||at(9,0,1))}" required><button class="pbtn">Kur</button></form>
   ${ls.get('gcal')==='1'?`<div class="hint">${I('cal')} Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).</div>`:`<button class="srow" data-gcal>${I('cal')}Kur ve Google Takvime de ekle</button>`}
   ${r?`<button class="srow red" data-rt="0">${I('clear')}Hatırlatıcıyı kaldır</button>`:''}
   <div class="hint">Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.</div>`,
- async b=>{if('gcal'in b.dataset){const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t);closeSheet();openGcal(n,t);return}
-  if(b.dataset.rt===undefined)return;const t=+b.dataset.rt;setRem(n,t);closeSheet();if(t){if(ls.get('gcal')==='1')openGcal(n,t);await askNotify();toast('Hatırlatıcı: '+fmtWhen(t))}});
- $('#remf').onsubmit=async e=>{e.preventDefault();const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t);closeSheet();if(ls.get('gcal')==='1')openGcal(n,t);await askNotify();toast('Hatırlatıcı: '+fmtWhen(t))};
+ async b=>{if(b.dataset.rp!==undefined){rep=b.dataset.rp;document.querySelectorAll('.repc button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if('gcal'in b.dataset){const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t,rep);closeSheet();openGcal(n,t,rep);return}
+  if(b.dataset.rt===undefined)return;const t=+b.dataset.rt;setRem(n,t,rep);closeSheet();if(t){if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast('Hatırlatıcı: '+fmtWhen(t)+(rep?' · '+repL(rep):''))}});
+ $('#remf').onsubmit=async e=>{e.preventDefault();const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t,rep);closeSheet();if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast('Hatırlatıcı: '+fmtWhen(t)+(rep?' · '+repL(rep):''))};
 }
-function gcalURL(n,t){const f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
- const u=new URLSearchParams({action:'TEMPLATE',text:n.title||'Not',dates:f(t)+'/'+f(t+30*60e3),details:plain(n).slice(0,900)});if(me?.email)u.set('authuser',me.email);
+function gcalURL(n,t,rep){const f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const u=new URLSearchParams({action:'TEMPLATE',text:n.title||'Not',dates:f(t)+'/'+f(t+30*60e3),details:plain(n).slice(0,900)});if(rep)u.set('recur','RRULE:FREQ='+({d:'DAILY',w:'WEEKLY',m:'MONTHLY'})[rep]);if(me?.email)u.set('authuser',me.email);
  return'https://calendar.google.com/calendar/render?'+u}
-function openGcal(n,t){const url=gcalURL(n,t);let w=null;try{w=window.open(url,'_blank');if(w)try{w.opener=null}catch(e){}}catch(e){}
+function openGcal(n,t,rep){const url=gcalURL(n,t,rep);let w=null;try{w=window.open(url,'_blank');if(w)try{w.opener=null}catch(e){}}catch(e){}
  if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
  toast('Google Takvim açıldı, Kaydet’e basman yeterli')}
 function checkRem(){if(!S?.rem)return;const now=Date.now();let ch=false;
- for(const id in S.rem){const r=S.rem[id];if(r.done||r.at>now)continue;const n=note(id);r.done=true;ch=true;if(n&&!n.deletedAt)notify('Hatırlatıcı: '+(n.title||'Not'),plain(n).slice(0,120),'rem-'+id)}
+ for(const id in S.rem){const r=S.rem[id];if(r.done||r.at>now)continue;const n=note(id);ch=true;if(r.rep){while(r.at<=now)r.at=nextAt(r.at,r.rep)}else r.done=true;if(n&&!n.deletedAt)notify('Hatırlatıcı: '+(n.title||'Not'),plain(n).slice(0,120),'rem-'+id)}
  if(ch){save();if(!cur)renderHome()}}
 
 /* ---------- görev atama ---------- */
@@ -1211,12 +1298,14 @@ function wireFile(b,el,n){fileURL(n,b.fid).then(u=>{if(!u){const c=el.querySelec
 /* ---------- misc ---------- */
 let tt;function toast(m){$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3800)}
 const route=()=>{if(!S)return;const m=location.hash.match(/^#not-([a-z0-9]+)$/);if(m&&note(m[1])){if(!cur||cur.id!==m[1])showEditor(m[1])}else if(cur)closeNote()};
-window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+window.addEventListener('hashchange',()=>{if(!ignorePop)route()});
+window.addEventListener('popstate',()=>{if(ignorePop){const r=ignorePop;ignorePop=null;r();return}
+ if($('#sheetbg')){closeSheet(true);return}if($('#pop')){$('#pop').remove();return}const fs=$('.draw.fs');if(fs){fs.querySelector('[data-d=fs]')?.click();return}route()});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if($('#sheetbg'))return closeSheet();const fs=$('.draw.fs');if(fs){fs.querySelector('[data-d=fs]').click();return}if(cur&&!$('#pop'))closeNote()}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&cur&&document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT'){const d=Object.values(ctrls)[0];if(d){e.preventDefault();d.click({dataset:{d:e.shiftKey?'redo':'undo'}})}}
 });
-document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.target)&&!e.target.closest('[data-a=more]'))p.remove()});
+document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.target)&&!e.target.closest('[data-a=more]')){p.remove();dropLayer()}});
 
 (async()=>{
  if(ls.get('themeV')!=='3'){ls.set('themeV','3');ls.set('theme','auto')}
