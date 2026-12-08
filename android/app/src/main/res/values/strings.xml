@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Notla</string>
+    <string name="app_name">Notiko</string>
     <string name="launch_url">https://enessen071198.github.io/defter-notlar/</string>
     <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://enessen071198.github.io\" } }]</string>
     <string name="sc_dict">Sesle yaz</string>
@@ -9,8 +9,8 @@
     <string name="w_dict">Sesle not al</string>
     <string name="widget_desc">Tek dokunuşla sesle not, liste ya da yeni not</string>
     <string name="nw_desc">Seçtiğin bir notu ya da listeyi ana ekranda gösterir</string>
-    <string name="nw_label">Notla notu</string>
+    <string name="nw_label">Notiko notu</string>
     <string name="nw_empty_t">Not seç</string>
-    <string name="nw_empty_b">Notla’da bir nota basılı tut ve “Ana ekrana widget olarak ekle”yi seç.</string>
-    <string name="nw_hint">Ana ekranda boş yere basılı tut, Widget’lar, Notla notu</string>
+    <string name="nw_empty_b">Notiko’da bir nota basılı tut ve “Ana ekrana widget olarak ekle”yi seç.</string>
+    <string name="nw_hint">Ana ekranda boş yere basılı tut, Widget’lar, Notiko notu</string>
 </resources>

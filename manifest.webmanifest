@@ -1,7 +1,7 @@
 {
-  "name": "Notla",
-  "short_name": "Notla",
-  "description": "Notla: yazı, liste, çizim, ses ve ortak listeler.",
+  "name": "Notiko",
+  "short_name": "Notiko",
+  "description": "Notiko: yazı, liste, çizim, ses ve ortak listeler.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

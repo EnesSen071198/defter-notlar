@@ -1,4 +1,4 @@
-<title>Notla</title>
+<title>Notiko</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,8 +41,8 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .app{display:grid;grid-template-columns:264px minmax(0,1fr);height:100%}
 aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding:18px 12px calc(18px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .brand{display:flex;align-items:center;gap:10px;font:800 20px/1 Manrope,sans-serif;letter-spacing:-.02em;padding:4px 10px 18px}
-.brand b{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center}
-.brand b::after{content:"";width:12px;height:4px;background:#fff;border-radius:2px;transform:rotate(-20deg)}
+.brand b{width:26px;height:26px;border-radius:8px;background:url("icons/icon.svg") center/cover,var(--grad);display:grid;place-items:center}
+.brand b::after{content:none;width:12px;height:4px;background:#fff;border-radius:2px;transform:rotate(-20deg)}
 .navh{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px;font-weight:600;padding:16px 10px 6px}
 .navh button{font-size:13px;color:var(--mute);padding:2px 6px;border-radius:6px}
 .navh button:hover{background:var(--soft);color:var(--ink)}
@@ -310,7 +310,7 @@ h1{font-size:30px;margin-top:6px}
   <main id="main"></main>
 </div>
 <nav class="tabbar" id="tabbar">
-  <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Notlar</button>
+  <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Notikor</button>
   <button data-tab="folders"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Menü</button>
   <button data-tab="new" class="fab" aria-label="Yeni not"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-tab="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ara</button>
@@ -374,8 +374,8 @@ function seed(){
  const now=Date.now(),H=3600e3;
  const line=(a,b,c,d)=>Array.from({length:12},(_,i)=>[a+(c-a)*i/11,b+(d-b)*i/11,.5]);
  const circ=(cx,cy,r)=>Array.from({length:40},(_,i)=>{const a=i/39*Math.PI*2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r,.5]});
- return{seedV:3,rem:{},folders:[],tags:[],notes:[
-  {id:'w1',title:'Notla’ya hoş geldin',folderId:'',tagIds:[],pinned:true,color:'y',created:now-H,updated:now-H,blocks:[
+ return{seedV:4,rem:{},folders:[],tags:[],notes:[
+  {id:'w1',title:'Notiko’ya hoş geldin',folderId:'',tagIds:[],pinned:true,color:'y',created:now-H,updated:now-H,blocks:[
    {id:uid(),type:'text',text:'Birkaç ipucu, bitince bu notu silebilirsin:'},
    {id:uid(),type:'check',items:[{t:'+ ile yazı, liste, çizim ya da sesli not ekle',d:false},{t:'Bir nota uzun bas: sabitle, taşı, sil',d:false},{t:'Not ekranındaki Paylaş ile aileni ya da grubunu ekle',d:false},{t:'Zil simgesiyle hatırlatıcı kur, istersen Google Takvime ekle',d:false},{t:'Yazmayı bitirince sağ üstteki Bitti’ye bas',d:false}]}]},
   {id:'w2',title:'Alışveriş',folderId:'',tagIds:[],pinned:false,color:'g',created:now-3*H,updated:now-3*H,blocks:[
@@ -405,7 +405,7 @@ function renderSide(){
  const fl=S.folders.map(f=>V.edit?`<div class="edrow"><button class="dot" style="background:${f.color}" data-cyc="f:${f.id}" aria-label="Renk değiştir"></button><input value="${esc(f.name)}" data-ren="f:${f.id}"><button class="ib" data-del="f:${f.id}" aria-label="Sil">${I('trash')}</button></div>`:item('f:'+f.id,`<span class="dot" style="background:${f.color}"></span>`,f.name,cnt(n=>n.folderId===f.id))).join('');
  const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="Renk değiştir"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="Sil">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
  const th=ls.get('theme')||'auto';
- $('#side').innerHTML=`<div class="brand"><b></b>Notla</div>
+ $('#side').innerHTML=`<div class="brand"><b></b>Notiko</div>
   ${item('all',I('all'),'Tüm notlar',live().length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
   <div class="navh">Klasörler<button data-edit>${V.edit?'Bitti':'Düzenle'}</button></div>${fl}
   <form class="addf" data-add="f"><input placeholder="+ Yeni klasör" aria-label="Yeni klasör adı"></form>
@@ -424,7 +424,7 @@ $('#side').addEventListener('click',e=>{
  else if(b.dataset.del){const[k,id]=b.dataset.del.split(':');
   if(b.dataset.sure){if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
    if(V.f===k+':'+id)V.f='all';save();renderAll();}
-  else{b.dataset.sure=1;b.style.color='var(--danger)';b.title='Silmek için tekrar bas';toast('Silmek için tekrar bas. Notlar silinmez.');}}
+  else{b.dataset.sure=1;b.style.color='var(--danger)';b.title='Silmek için tekrar bas';toast('Silmek için tekrar bas. Notikor silinmez.');}}
 });
 $('#side').addEventListener('input',e=>{const r=e.target.dataset.ren;if(!r)return;const[k,id]=r.split(':');(k==='f'?folder:tag)(id).name=e.target.value;save();renderHome();});
 $('#side').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f.querySelector('input').value.trim();if(!v)return;
@@ -482,7 +482,7 @@ function renderHome(){
 }
 function renderMainShell(){
  $('#main').innerHTML=`<div class="top">
-  <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Notlarda ara" value="${esc(V.q)}"></label>
+  <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Notikorda ara" value="${esc(V.q)}"></label>
   <button class="new" id="newBtn">${I('plus')}<span>Yeni not</span></button></div><div class="home" id="home"></div>`;
  $('#q').oninput=e=>{V.q=e.target.value;renderHome()};
  $('#newBtn').onclick=quickSheet;
@@ -609,7 +609,7 @@ function tour(key,steps){
 }
 const homeTour=()=>{if(!cur&&!$('#sheetbg'))tour('home',[
  {el:['[data-tab=new]','#newBtn'],t:'Yeni not',d:'Yazı, liste, çizim ya da sesle not için buraya dokun.'},
- {el:'.card',t:'Notların',d:'Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.'},
+ {el:'.card',t:'Notikorın',d:'Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.'},
  {el:'#signcard',t:'Birlikte kullan',d:'Google ile giriş yap, ailenle ya da arkadaşlarınla aynı listeyi kullan.'},
  {el:'[data-tab=folders]',t:'Menü',d:'Klasörler, hatırlatıcılar, çöp kutusu ve ortak alanlar burada.'}])};
 const edTour=()=>tour('editor',[
@@ -963,10 +963,10 @@ async function createSpace(name){
  catch(e){return toast('Alan oluşturulamadı: '+(e.code||''))}
  V.f='s:'+ref.id;renderAll();setTimeout(()=>membersSheet(ref.id),150);
 }
-function inviteText(sp,email){return`${me.name} seni Notla'daki "${sp.name}" ortak alanına ekledi. Uygulamayı aç ve ${email?email+' ':''}Google hesabınla giriş yap: ${APP_URL}`}
+function inviteText(sp,email){return`${me.name} seni Notiko'daki "${sp.name}" ortak alanına ekledi. Uygulamayı aç ve ${email?email+' ':''}Google hesabınla giriş yap: ${APP_URL}`}
 async function shareInvite(sp,email){
  const text=inviteText(sp,email);
- if(navigator.share){try{await navigator.share({title:'Notla',text});return}catch(e){if(e.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({title:'Notiko',text});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);toast('Davet mesajı kopyalandı. WhatsApp’a yapıştırıp gönder.')}
  catch(e){const t=$('#invtext');if(t){t.hidden=false;t.value=text;t.select()}}
 }
@@ -1195,8 +1195,9 @@ document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.targ
  else if(!S.seedV||S.seedV<2){const old=['n1','n2','n3','n4','n5'],sd=seed();S.notes=S.notes.filter(n=>!old.includes(n.id));S.folders=S.folders.filter(f=>!['f1','f2','f3'].includes(f.id)||S.notes.some(n=>n.folderId===f.id));S.tags=S.tags.filter(t=>!['t1','t2','t3'].includes(t.id)||S.notes.some(n=>n.tagIds.includes(t.id)));
   if(!S.notes.length)S.notes=sd.notes;S.seedV=2}
  if(S.seedV===2){const def=f=>(f.id==='g1'&&f.name==='Ev')||(f.id==='g2'&&f.name==='Okul');const gone=S.folders.filter(def).map(f=>f.id);
-  S.folders=S.folders.filter(f=>!def(f));S.notes.forEach(n=>{if(gone.includes(n.folderId))n.folderId='';if(n.id==='w2'&&!n.color)n.color='g';if(n.id==='w3'&&!n.color)n.color='v';if(n.id==='w1'&&n.title==='Defter’e hoş geldin')n.title='Notla’ya hoş geldin'});
+  S.folders=S.folders.filter(f=>!def(f));S.notes.forEach(n=>{if(gone.includes(n.folderId))n.folderId='';if(n.id==='w2'&&!n.color)n.color='g';if(n.id==='w3'&&!n.color)n.color='v'});
   if(V.f.startsWith('f:')&&gone.includes(V.f.slice(2)))V.f='all';S.seedV=3;save()}
+ if(S.seedV===3){S.notes.forEach(n=>{if(n.id==='w1'&&/^(Defter’e|Notla’ya) hoş geldin$/.test(n.title))n.title='Notiko’ya hoş geldin'});S.seedV=4;save()}
  S.rem=S.rem||{};purgeOld();setInterval(checkRem,20000);setTimeout(checkRem,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
  renderMainShell();renderAll();route();initFB();
  if(document.referrer.startsWith('android-app://com.enessen.defter'))ls.set('twa','1');

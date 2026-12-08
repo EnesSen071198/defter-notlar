@@ -50,7 +50,7 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name="com.enessen.defter.NotlaWidget" android:exported="false" android:label="@string/app_name">
+        <receiver android:name="com.enessen.defter.NotikoWidget" android:exported="false" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

@@ -10,7 +10,7 @@ import android.os.Build;
 import android.widget.RemoteViews;
 
 /** Ana ekran widget'ı: Sesle not, Yeni liste, Yeni not. Her düğme uygulamayı ?new=... adresiyle açar. */
-public class NotlaWidget extends AppWidgetProvider {
+public class NotikoWidget extends AppWidgetProvider {
     private static final String BASE = "https://enessen071198.github.io/defter-notlar/?new=";
 
     private static PendingIntent open(Context c, String what, int code) {
