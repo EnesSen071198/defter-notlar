@@ -420,6 +420,12 @@ h1{font-size:30px;margin-top:6px}
 .fcols{display:flex;gap:10px;flex-wrap:wrap;padding:4px 10px 10px}.fcols button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}.fcols button.on{border-color:var(--ink)}
 .sheet .hint .i{width:14px;height:14px;vertical-align:-2px}
 .rnh{cursor:pointer;display:flex;align-items:center;gap:10px}.rnh .i{width:20px;height:20px;color:var(--mute);flex:none}
+.tday h2{margin:20px 0 10px}.tday .dlist{margin:0}.home>.tday{margin:0 16px}
+.tprog{height:8px;border-radius:99px;background:var(--soft);margin:-10px 16px 8px;overflow:hidden;max-width:420px}.tprog i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .3s}
+.habs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.hab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;background:linear-gradient(135deg,var(--pas),var(--pas2));border-left:4px solid var(--tint);text-align:left;color:var(--ink)}
+.hab b{font:800 28px/1 Manrope,sans-serif}.hab b::after{content:" 🔥";font-size:18px}.hab span{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hab small{font-size:11.5px;opacity:.7}
+@media(min-width:781px){.home>.tday{margin:0}.tprog{margin-left:0}}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -531,7 +537,7 @@ function renderSide(){
  const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="Renk değiştir"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="Sil">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
  const th=ls.get('theme')||'auto';
  $('#side').innerHTML=`<div class="brand"><b></b>Notova</div>
-  ${item('all',I('all'),'Tüm notlar',live().length)}${item('cal',I('cal'),'Takvim',calEvents(+d0(Date.now()),Date.now()+7*DAY).length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
+  ${item('today',I('bell'),'Bugün',calEvents(+d0(Date.now()),+d0(Date.now())+DAY).filter(e=>!e.ok).length)}${item('all',I('all'),'Tüm notlar',live().length)}${item('cal',I('cal'),'Takvim',calEvents(+d0(Date.now()),Date.now()+7*DAY).length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
   <div class="navh">Klasörler<button data-edit>${V.edit?'Bitti':'Düzenle'}</button></div>${fl}
   <form class="addf" data-add="f"><input placeholder="+ Yeni klasör" aria-label="Yeni klasör adı"></form>
   ${S.tags.length?`<div class="navh">Etiketler</div>${tl}`:''}
@@ -585,6 +591,7 @@ function cardHTML(n){
 function renderHome(){
  document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(V.f==='cal'?'cal':'home')));
  if(V.f==='cal')return renderCal();
+ if(V.f==='today')return renderToday();
  const q=V.q.trim().toLocaleLowerCase('tr');
  const ord=n=>n.pos??n.updated;let list=live().sort((a,b)=>ord(b)-ord(a));
  let title='Tüm notlar',sub='',bar='',sp=null;
@@ -603,7 +610,7 @@ function renderHome(){
  const body=list.length?sec(pinned.length?I('pin')+'Sabitlenmiş':'',pinned,'pin')+sec(pinned.length?'Diğer notlar':'',rest,'rest')
   :`<div class="empty">${q?'Eşleşen not yok. Başka bir kelime dene.':(V.f==='trash'?'Çöp kutusu boş. Silinen notlar 30 gün burada kalır.':V.f==='rem'?'Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.':V.f==='mine'?'Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.':sp?'Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.':'Burada henüz not yok. + ile hemen bir not oluştur.')}</div>`;
  const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
- const chips=`<div class="chips" id="chips">${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
+ const chips=`<div class="chips" id="chips">${chip('today','Bugün','☀️ ')}${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
  const sc=fbState==='out'&&V.f==='all'&&!q?`<div class="signcard" id="signcard"><div class="stx"><b>Ailenle ve arkadaşlarınla ortak not</b><span>Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.</span></div><button class="gbtn" data-signin>${GLOGO}Google ile devam et</button></div>`:'';
  const rn=sp?'s:'+sp.id:/^[ft]:/.test(V.f)?V.f:'';
  $('#home').innerHTML=`${chips}<h1${rn?` class="rnh" data-rn="${rn}"`:''}>${esc(title)}${rn?I('pen'):''}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?'Ad, üyeler ve davet':'Üyeler ve davet'}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span><button class="pill" data-cedit="${V.f}">${I('pen')}Düzenle ya da sil</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
@@ -617,14 +624,24 @@ const dk=t=>{const d=new Date(t);return d.getFullYear()*1e4+d.getMonth()*100+d.g
 const wkStart=t=>{const d=d0(t);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
 const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
 const isToday=t=>dk(t)===dk(Date.now());
-function calEvents(from,to){const out=[];
- for(const id in S.rem||{}){const r=S.rem[id],n=note(id);if(!n||n.deletedAt)continue;let t=r.at,i=0;
-  if(r.rep){while(t<from&&i++<3000)t=nextAt(t,r.rep);while(t<to&&i++<3400){out.push({n,t,r});t=nextAt(t,r.rep)}}
-  else if(t>=from&&t<to)out.push({n,t,r})}
+const prevAt=(t,r)=>{const d=new Date(t);if(r==='d')d.setDate(d.getDate()-1);else if(r==='w')d.setDate(d.getDate()-7);else if(r==='m')d.setMonth(d.getMonth()-1);return d.getTime()};
+/* görev kaydı: ortak notta n.due (herkes görür), kişiselde S.rem */
+function remOf(n){if(n.spaceId&&n.due)return{at:n.due,rep:n.dueRep||'',ok:!!n.ok,log:n.log||[],sh:true};return rem(n.id)||null}
+const occOk=(r,t)=>r.rep?(r.log||[]).includes(dk(t)):!!r.ok;
+function streak(r){if(!r?.rep)return 0;const lg=new Set(r.log||[]);let t=r.at,i=0;while(t>Date.now()&&i++<500)t=prevAt(t,r.rep);if(!lg.has(dk(t)))t=prevAt(t,r.rep);let n=0;while(lg.has(dk(t))&&n<999){n++;t=prevAt(t,r.rep)}return n}
+function toggleOcc(n,t){const r=remOf(n);if(!r)return;const k=dk(t);let done;
+ if(r.sh){if(r.rep){const lg=new Set(n.log||[]);done=!lg.has(k);done?lg.add(k):lg.delete(k);n.log=[...lg].slice(-400)}else{n.ok=done=!n.ok}n.okBy=done?me?.name:'';shWrite(n,true)}
+ else{const x=S.rem[n.id];if(x.rep){const lg=new Set(x.log||[]);done=!lg.has(k);done?lg.add(k):lg.delete(k);x.log=[...lg].slice(-400)}else x.ok=done=!x.ok;save()}
+ if(done){const st=streak(remOf(n));navigator.vibrate?.(15);toast(st>1?`🔥 ${st} ${({d:'gün',w:'hafta',m:'ay'})[r.rep]} üst üste!`:'Tamamlandı ✓')}}
+function calEvents(from,to){const out=[],seen=new Set();
+ const add=(n,r)=>{let t=r.at,i=0;if(r.rep){while(t<from&&i++<3000)t=nextAt(t,r.rep);while(t<to&&i++<3400){out.push({n,t,r,ok:occOk(r,t)});t=nextAt(t,r.rep)}}else if(t>=from&&t<to)out.push({n,t,r,ok:!!r.ok})};
+ if(me)SH.spaces.forEach(sp=>liveSp(sp.id).forEach(n=>{if(n.due){seen.add(n.id);add(n,remOf(n))}}));
+ for(const id in S.rem||{}){if(seen.has(id))continue;const n=note(id);if(!n||n.deletedAt)continue;add(n,S.rem[id])}
  return out.sort((a,b)=>a.t-b.t)}
 const byDay=ev=>{const m={};ev.forEach(e=>(m[dk(e.t)]=m[dk(e.t)]||[]).push(e));return m};
 const cst=n=>colVars(n.color)||'--tint:var(--hot);--pas:var(--soft);--pas2:var(--soft)';
-const cchip=(e,time)=>`<button class="cchip${e.r.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}${esc(e.n.title||'Başlıksız')}</button>`;
+const cchip=(e,time)=>`<button class="cchip${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}${e.n.spaceId?'👥 ':''}${esc(e.n.title||'Başlıksız')}</button>`;
+const evRow=e=>{const st=e.r.rep?streak(e.r):0,sp=e.n.spaceId&&space(e.n.spaceId);return`<div class="drow"><button class="dck${e.ok?' on':''}" data-ok="${e.n.id}" data-t="${e.t}" aria-label="Tamamlandı">${I('check')}</button><button class="dti${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}${st?` · 🔥 ${st}`:''}${sp?' · 👥 '+esc(sp.name):''}${e.ok&&e.n.okBy&&e.r.sh?' · ✓ '+esc(e.n.okBy):''}</span></button></div>`};
 function renderCal(){
  const keep=CV.v==='d'&&CV.scrolled?$('.tlw')?.scrollTop:null;
  const v=CV.v,d=CV.d,y=d.getFullYear(),m=d.getMonth();let label='',body='';
@@ -640,7 +657,7 @@ function renderCal(){
    return`<div class="wrow${isToday(c)?' today':''}"><button class="wd" data-goday="${+c}"><b>${TRW[i]}</b><span>${c.getDate()}</span></button><div class="wev">${ev.map(e=>cchip(e,1)).join('')||'<span class="none">Boş</span>'}</div><button class="wadd" data-day="${+c}" aria-label="Görev ekle">${I('plus')}</button></div>`}).join('')}</div>`}
  else if(v==='d'){label=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});const en=new Date(d);en.setDate(d.getDate()+1);
   const ev=calEvents(+d,+en),H=56,grp={};ev.forEach(e=>(grp[new Date(e.t).getHours()]=grp[new Date(e.t).getHours()]||[]).push(e));
-  let ev2='';for(const h in grp)grp[h].forEach((e,i,a)=>{const x=new Date(e.t);ev2+=`<button class="tev${e.r.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)};top:${(x.getHours()+x.getMinutes()/60)*H+2}px;left:calc(52px + (100% - 56px) * ${i}/${a.length});width:calc((100% - 56px) / ${a.length} - 4px)"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}</span></button>`});
+  let ev2='';for(const h in grp)grp[h].forEach((e,i,a)=>{const x=new Date(e.t);ev2+=`<button class="tev${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)};top:${(x.getHours()+x.getMinutes()/60)*H+2}px;left:calc(52px + (100% - 56px) * ${i}/${a.length});width:calc((100% - 56px) / ${a.length} - 4px)"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}</span></button>`});
   const now=new Date();
   body=`<button class="srow dayadd" data-day="${+d}">${I('plus')}Bu güne görev ekle<span class="chk">${ev.length} görev</span></button>
   <div class="tlw"><div class="tl" style="height:${24*H}px">${Array.from({length:24},(_,h)=>`<div class="hr" data-hr="${h}" style="top:${h*H}px;height:${H}px"><span>${String(h).padStart(2,'0')}:00</span></div>`).join('')}
@@ -665,18 +682,20 @@ function calClick(e){const b=e.target.closest('[data-cv],[data-nav],[data-goday]
  else daySheet(+b.dataset.day);
  return true}
 function daySheet(ts,hour){
- const day=d0(ts),en=new Date(day);en.setDate(day.getDate()+1);const ev=calEvents(+day,+en);let typ='text',rep='';
+ const day=d0(ts),en=new Date(day);en.setDate(day.getDate()+1);const ev=calEvents(+day,+en);let typ='text',rep='',dest=daySheet.dest||'';if(dest&&!space(dest))dest='';const sps=me?SH.spaces.filter(canEdit):[];
  const p=x=>String(x).padStart(2,'0'),tm=hour!=null?p(hour)+':00':(isToday(day)&&new Date().getHours()>=8?p(Math.min(23,new Date().getHours()+1))+':00':'09:00');
  sheet(`<h4>${day.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}</h4>
- <div class="dlist">${ev.map(e=>`<div class="drow"><button class="dck${e.r.ok?' on':''}" data-ok="${e.n.id}" aria-label="Tamamlandı">${I('check')}</button><button class="dti${e.r.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}${e.n.blocks.some(x=>x.type==='check')?' · liste':''}</span></button></div>`).join('')||'<div class="hint">Bu gün için görev yok.</div>'}</div>
+ <div class="dlist">${ev.map(evRow).join('')||'<div class="hint">Bu gün için görev yok.</div>'}</div>
  <form class="cadd" id="caddf"><input id="ctitle" placeholder="Yeni görev, plan, not…" enterkeyhint="done" autocomplete="off"><input type="time" id="ctime" value="${tm}" aria-label="Saat"></form>
  <div class="repc" id="ctyp"><button data-ty="text" class="on">${I('text')}Görev</button><button data-ty="check">${I('list')}Yapılacaklar listesi</button></div>
  <div class="repc" id="crep">${REPS.map(([k,l])=>`<button data-rp="${k}" class="${k?'':'on'}">${l}</button>`).join('')}</div>
+ ${sps.length?`<div class="hint">Kimin takvimine</div><div class="repc" id="cdst"><button data-ds="" class="${dest?'':'on'}">Sadece ben</button>${sps.map(x=>`<button data-ds="${x.id}" class="${dest===x.id?'on':''}">👥 ${esc(x.name)}</button>`).join('')}</div>`:''}
  <button class="pbtn wide" data-cadd>${I('plus')}Ekle</button>
  ${CV.v!=='d'||V.f!=='cal'?`<button class="srow" data-goday="${+day}">${I('cal')}Gün görünümünde aç</button>`:''}`,
  b=>{if(b.dataset.ty){typ=b.dataset.ty;$('#ctyp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.rp!==undefined){rep=b.dataset.rp;$('#crep').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
-  if(b.dataset.ok){const r=rem(b.dataset.ok);if(r){r.ok=!r.ok;save()}daySheet(ts,hour);renderHome();return}
+  if(b.dataset.ds!==undefined){dest=daySheet.dest=b.dataset.ds;$('#cdst').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.ok){const n=note(b.dataset.ok);if(n)toggleOcc(n,+b.dataset.t);daySheet(ts,hour);renderAll();return}
   if(b.dataset.open){closeSheet();openNote(b.dataset.open);return}
   if(b.dataset.goday){closeSheet();V.f='cal';CV.v='d';ls.set('calv','d');CV.d=day;CV.scrolled=0;renderAll();$('#main').scrollTo({top:0});return}
   if('cadd'in b.dataset)add()});
@@ -684,12 +703,28 @@ function daySheet(ts,hour){
  if(hour!=null||!ev.length)setTimeout(()=>$('#ctitle')?.focus(),120);
  function add(){const ti=$('#ctitle').value.trim();if(!ti){$('#ctitle').focus();return toast('Önce bir başlık yaz')}
   const[h,mi]=($('#ctime').value||'09:00').split(':').map(Number),at=new Date(day);at.setHours(h,mi,0,0);const t=+at;
-  const n={id:uid(),title:ti,folderId:'',tagIds:[],pinned:false,color:rcol(),created:Date.now(),updated:Date.now(),blocks:[{id:uid(),...(typ==='check'?{type:'check',items:[{t:'',d:false}]}:{type:'text',text:''})}]};
-  S.notes.push(n);setRem(n,t,rep);if(t<=Date.now()&&!rep)S.rem[n.id].done=true;save();
+  const blk={id:uid(),...(typ==='check'?{type:'check',items:[{t:'',d:false}]}:{type:'text',text:''})};let n;
+  if(dest){n=normNote({id:uid()+uid(),pos:Date.now(),spaceId:dest,color:rcol(),title:ti,blocks:[blk],due:t,dueRep:rep,createdBy:meRef(),updatedBy:meRef()});(SH.notes[dest]=SH.notes[dest]||[]).push(n);shWrite(n,true);(S.dn=S.dn||{})[n.id+':'+t]=1;save()}
+  else{n={id:uid(),title:ti,folderId:'',tagIds:[],pinned:false,color:rcol(),created:Date.now(),updated:Date.now(),blocks:[blk]};S.notes.push(n);setRem(n,t,rep);if(t<=Date.now()&&!rep)S.rem[n.id].done=true;save()}
   if(ls.get('gcal')==='1')openGcal(n,t,rep);askNotify();toast(`Eklendi: ${hm(t)}${rep?' · '+repL(rep):''}`);
   if(typ==='check'){closeSheet();openNote(n.id);setTimeout(()=>$('.ck input[type=text]')?.focus(),300);return}
   daySheet(ts,hour);renderAll()}
 }
+function todayChips(){const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
+ return`<div class="chips" id="chips">${chip('today','Bugün','☀️ ')}${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`}
+function renderToday(){const t0=+d0(Date.now()),t1=t0+DAY,now=new Date();
+ const today=calEvents(t0,t1),late=calEvents(t0-14*DAY,t0).filter(e=>!e.ok&&!e.r.rep),habits=[];const hs=new Set();
+ calEvents(t0,t0+7*DAY).forEach(e=>{if(e.r.rep&&!hs.has(e.n.id)){hs.add(e.n.id);habits.push(e)}});
+ const asg=mine(),pins=live().filter(n=>n.pinned).slice(0,6),done=today.filter(e=>e.ok).length;
+ const greet=now.getHours()<6?'İyi geceler':now.getHours()<12?'Günaydın':now.getHours()<18?'İyi günler':'İyi akşamlar';
+ const sec=(h,html)=>html?`<h2>${h}</h2>${html}`:'';
+ $('#home').innerHTML=`${todayChips()}<h1>${greet}${me?', '+esc(me.name.split(' ')[0]):''}</h1><p class="sub">${now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}${today.length?` · ${done}/${today.length} görev bitti`:''}</p>
+ ${today.length?`<div class="tprog"><i style="width:${Math.round(done/today.length*100)}%"></i></div>`:''}
+ <div class="tday">${sec('⏰ Geciken',late.length?`<div class="dlist">${late.map(evRow).join('')}</div>`:'')}
+ ${sec('📅 Bugün',`<div class="dlist">${today.map(evRow).join('')||'<div class="hint">Bugün için görev yok.</div>'}</div><button class="srow dayadd" data-tadd>${I('plus')}Bugüne görev ekle</button>`)}
+ ${sec('🔥 Alışkanlıklar',habits.length?`<div class="habs">${habits.map(e=>{const st=streak(e.r);return`<button class="hab" data-open="${e.n.id}" style="${cst(e.n)}"><b>${st}</b><span>${esc(e.n.title||'Alışkanlık')}</span><small>${repL(e.r.rep)} · seri</small></button>`}).join('')}</div>`:'')}
+ ${sec('📌 Sana atananlar',asg.length?`<div class="grid">${asg.map(cardHTML).join('')}</div>`:'')}
+ ${sec(I('pin')+' Sabitli notlar',pins.length?`<div class="grid">${pins.map(cardHTML).join('')}</div>`:'')}</div>`}
 function renderMainShell(){
  $('#main').innerHTML=`<div class="top">
   <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Notlarda ara" value="${esc(V.q)}"></label>
@@ -732,7 +767,7 @@ function renderMainShell(){
  let swx=0,swy=0;home.addEventListener('touchstart',e=>{swx=e.touches[0].clientX;swy=e.touches[0].clientY},{passive:true});
  home.addEventListener('touchend',e=>{if(V.f!=='cal')return;const dx=e.changedTouches[0].clientX-swx,dy=e.changedTouches[0].clientY-swy;if(Math.abs(dx)>70&&Math.abs(dy)<50)calNav(dx<0?1:-1)},{passive:true});
  home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open)}});
- home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;const ce=e.target.closest('[data-cedit]');if(ce)return catSheet(ce.dataset.cedit);const rn=e.target.closest('[data-rn]');if(rn)return rn.dataset.rn[0]==='s'?spaceRename(rn.dataset.rn.slice(2)):catSheet(rn.dataset.rn);const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
+ home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;if(V.f==='today'){const ok=e.target.closest('[data-ok]');if(ok){const n=note(ok.dataset.ok);if(n)toggleOcc(n,+ok.dataset.t);return renderAll()}if(e.target.closest('[data-tadd]'))return daySheet(Date.now())}const ce=e.target.closest('[data-cedit]');if(ce)return catSheet(ce.dataset.cedit);const rn=e.target.closest('[data-rn]');if(rn)return rn.dataset.rn[0]==='s'?spaceRename(rn.dataset.rn.slice(2)):catSheet(rn.dataset.rn);const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
   const f=e.target.closest('[data-f]');if(f){if(lpFired){lpFired=false;return}V.f=f.dataset.f;renderAll();return}
   const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}if(V.f==='trash')return trashSheet(note(c.dataset.open));openNote(c.dataset.open)});
 }
@@ -1057,7 +1092,7 @@ function renderBlocks(){
 function wireCheck(b,el){
  el.addEventListener('change',e=>{const j=+e.target.dataset.j;if(e.target.type==='checkbox'){b.items[j].d=e.target.checked;if(cur?.spaceId&&me)b.items[j].dBy=e.target.checked?me.name:'';e.target.parentNode.classList.toggle('done',e.target.checked);touch();setTimeout(()=>{const ae=document.activeElement;if(cur&&$(`[data-bid="${b.id}"]`)&&!(ae&&(ae.type==='text'||ae.tagName==='TEXTAREA')))renderBlocks()},350)}});
  el.addEventListener('input',e=>{if(e.target.type==='text'){b.items[+e.target.dataset.j].t=e.target.value;touch()}});
- el.addEventListener('change',e=>{if(e.target.type!=='text'||!cur?.spaceId)return;const it=b.items[+e.target.dataset.j],before=it.as;assignFrom(it,cur);if(it.as!==before){touch();if(it.as)toast('Atandı: '+memberName(it.as));setTimeout(()=>{const ae=document.activeElement;if(cur&&!(ae&&ae.type==='text'))renderBlocks()},50)}});
+ el.addEventListener('change',e=>{if(e.target.type!=='text'||!cur?.spaceId)return;const it=b.items[+e.target.dataset.j],before=it.as;assignFrom(it,cur);if(it.as!==before){if(it.as)it.asBy=me?.email;else delete it.asBy;touch();if(it.as)toast('Atandı: '+memberName(it.as));setTimeout(()=>{const ae=document.activeElement;if(cur&&!(ae&&ae.type==='text'))renderBlocks()},50)}});
  el.addEventListener('keydown',e=>{if(e.target.type!=='text')return;const j=+e.target.dataset.j;
   if(e.key==='Enter'){e.preventDefault();b.items.splice(j+1,0,newItem());touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${j+1}"]`)?.focus()}
   else if(e.key==='Backspace'&&!e.target.value&&b.items.length>1){e.preventDefault();b.items.splice(j,1);touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${Math.max(0,j-1)}"]`)?.focus()}});
@@ -1198,7 +1233,7 @@ function normNote(d){
 }
 function serialize(n){
  const blocks=n.blocks.filter(b=>b.type!=='audio').map(b=>b.type==='draw'?{...b,strokes:b.strokes.map(s=>{const{pts,...r}=s;return{...r,p:pts.flat().map(v=>Math.round(v*10)/10)}})}:b);
- return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy,deletedAt:n.deletedAt||null,pos:n.pos??null}));
+ return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy,deletedAt:n.deletedAt||null,pos:n.pos??null,due:n.due||null,dueRep:n.dueRep||'',ok:!!n.ok,okBy:n.okBy||'',log:n.log||[]}));
 }
 async function initFB(){
  if(!FB_OK)return;
@@ -1232,7 +1267,14 @@ function listenSpaces(){
 function resubAll(){if(!fs||!me)return;for(const id in SH.subs){try{SH.subs[id]()}catch(e){}delete SH.subs[id]}SH.spaces.forEach(x=>subNotes(x.id));if(!spacesUnsub)listenSpaces()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resubAll()});
 function subNotes(sid){SH.subs[sid]=fs.collection('spaces/'+sid+'/notes').onSnapshot(ns=>onNotes(sid,ns),e=>{console.warn(e);delete SH.subs[sid];setTimeout(()=>{if(me&&!SH.subs[sid]&&SH.spaces.some(x=>x.id===sid))subNotes(sid)},2500)})}
-function onNotes(sid,ns){
+function shNotifs(sid,ns){if(!SH.ready?.[sid]||!me)return;const old={};(SH.notes[sid]||[]).forEach(n=>old[n.id]=n);const spn=space(sid)?.name||'Ortak alan';
+ ns.docChanges().forEach(ch=>{if(ch.type!=='modified'||ch.doc.metadata.hasPendingWrites)return;const d=ch.doc.data(),o=old[ch.doc.id];if(!o||d.updatedBy?.uid===me.uid)return;const who=d.updatedBy?.name||'Biri';
+  (d.blocks||[]).forEach((b,bi)=>{if(b.type!=='check')return;const ob=(o.blocks||[])[bi];(b.items||[]).forEach(it=>{const oi=ob?.items?.find(x=>x.t===it.t);
+   if(it.asBy===me.email&&it.d&&oi&&!oi.d)notify('✅ '+(it.dBy||who)+' görevi tamamladı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'done-'+ch.doc.id+it.t);
+   if(it.as===me.email&&!it.d&&(!oi||oi.as!==me.email))notify('📌 '+who+' sana görev atadı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'as-'+ch.doc.id+it.t)})});
+  if(d.createdBy?.uid===me.uid&&d.ok&&!o.ok)notify('✅ '+(d.okBy||who)+' tamamladı',(d.title||'Görev')+' · '+spn,'ok-'+ch.doc.id);
+  if(d.due&&d.due!==o.due)notify('📅 '+who+' takvime ekledi',(d.title||'Görev')+' · '+new Date(d.due).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+spn,'due-'+ch.doc.id)})}
+function onNotes(sid,ns){shNotifs(sid,ns);
  if(SH.ready?.[sid])ns.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites&&d.createdBy?.uid!==me?.uid&&!d.deletedAt&&d.created>Date.now()-6e5)notify((space(sid)?.name||'Ortak alan')+': '+(d.createdBy?.name||'Biri')+' not ekledi',d.title||'','n-'+ch.doc.id)});
  if(!ns.metadata.fromCache)(SH.ready=SH.ready||{})[sid]=true;
  SH.notes[sid]=ns.docs.map(d=>{
@@ -1463,7 +1505,7 @@ const fmtWhen=t=>{const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString('tr
 const localInput=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
 const REPS=[['','Tekrar yok'],['d','Her gün'],['w','Her hafta'],['m','Her ay']],repL=r=>({d:'her gün',w:'her hafta',m:'her ay'})[r]||'';
 const nextAt=(t,r)=>{const d=new Date(t);if(r==='d')d.setDate(d.getDate()+1);else if(r==='w')d.setDate(d.getDate()+7);else if(r==='m')d.setMonth(d.getMonth()+1);return d.getTime()};
-function setRem(n,t,rep){S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false,...(rep?{rep}:{})};else delete S.rem[n.id];save();const b=$('.edtop [data-a=remind]');if(b)b.classList.toggle('on',!!t);renderDline()}
+function setRem(n,t,rep){if(n.spaceId&&canEdit(space(n.spaceId))){n.due=t||null;n.dueRep=t?rep||'':'';if(!t){n.ok=false;n.log=[]}shWrite(n,true)}S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false,...(rep?{rep}:{})};else delete S.rem[n.id];save();const b=$('.edtop [data-a=remind]');if(b)b.classList.toggle('on',!!t);renderDline()}
 function renderDline(){const d=$('#dline');if(!d||!cur)return;const r=rem(cur.id),late=r&&!r.done&&r.at<Date.now();
  d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?'Tarih: '+fmtWhen(r.at)+(r.rep?' · '+repL(r.rep):''):'Tarih ya da hatırlatıcı ekle'}</button>`}
 function remindSheet(n){
@@ -1488,6 +1530,7 @@ function openGcal(n,t,rep){const url=gcalURL(n,t,rep);let w=null;try{w=window.op
  if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
  toast('Google Takvim açıldı, Kaydet’e basman yeterli')}
 function checkRem(){if(!S?.rem)return;const now=Date.now();let ch=false;
+ if(me)SH.spaces.forEach(sp=>liveSp(sp.id).forEach(n=>{if(!n.due||S.rem[n.id])return;let t=n.due;if(n.dueRep)while(nextAt(t,n.dueRep)<=now)t=nextAt(t,n.dueRep);const k=n.id+':'+t;S.dn=S.dn||{};if(t<=now&&t>now-6*36e5&&!S.dn[k]&&!occOk(remOf(n),t)){S.dn[k]=1;ch=true;notify('👥 '+sp.name+': '+(n.title||'Görev'),'Zamanı geldi','due-'+k)}}));
  for(const id in S.rem){const r=S.rem[id];if(r.done||r.at>now)continue;const n=note(id);ch=true;if(r.rep){while(r.at<=now)r.at=nextAt(r.at,r.rep)}else r.done=true;if(n&&!n.deletedAt)notify('Hatırlatıcı: '+(n.title||'Not'),plain(n).slice(0,120),'rem-'+id)}
  if(ch){save();if(!cur)renderHome()}}
 
