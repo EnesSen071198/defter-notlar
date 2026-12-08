@@ -8,4 +8,9 @@
     <string name="sc_note">Yeni not</string>
     <string name="w_dict">Sesle not al</string>
     <string name="widget_desc">Tek dokunuşla sesle not, liste ya da yeni not</string>
+    <string name="nw_desc">Seçtiğin bir notu ya da listeyi ana ekranda gösterir</string>
+    <string name="nw_label">Notla notu</string>
+    <string name="nw_empty_t">Not seç</string>
+    <string name="nw_empty_b">Notla’da bir nota basılı tut ve “Ana ekrana widget olarak ekle”yi seç.</string>
+    <string name="nw_hint">Ana ekranda boş yere basılı tut, Widget’lar, Notla notu</string>
 </resources>
