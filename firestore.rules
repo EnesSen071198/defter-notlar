@@ -1,7 +1,9 @@
 rules_version = '2';
 // Defter: ortak alan kuralları.
-// spaces/{id}: { name, color, owner (uid), members: [e-posta], roles: {e-posta: 'owner'|'edit'|'view'} }
-// spaces/{id}/notes/{id}: { title, blocks, createdBy {uid,name,email}, updatedBy {...}, created, updated }
+// spaces/{id}: { name, color, owner (uid), members: [e-posta], roles: {e-posta: 'owner'|'edit'|'view'}, names: {e-posta: ad} }
+// spaces/{id}/notes/{id}: { title, blocks, createdBy {uid,name,email}, updatedBy {...}, created, updated, deletedAt? }
+// spaces/{id}/notes/{id}/comments/{id}: { text, by, at }    spaces/{id}/notes/{id}/reacts/{uid}: { e, name, at }
+// spaces/{id}/files/{id}: { data (base64), mime, name, size, by, at }
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -15,6 +17,10 @@ service cloud.firestore {
     match /spaces/{spaceId} {
       function isMember() { return signedIn() && myEmail() in resource.data.members; }
       function isOwner() { return signedIn() && resource.data.owner == request.auth.uid; }
+      // Alt koleksiyonlar için alan belgesine bakar
+      function sp() { return get(/databases/$(database)/documents/spaces/$(spaceId)).data; }
+      function member() { return signedIn() && myEmail() in sp().members; }
+      function canEdit() { return member() && sp().roles.get(myEmail(), 'edit') != 'view'; }
 
       allow read: if isMember();
 
@@ -25,29 +31,54 @@ service cloud.firestore {
         && myEmail() in request.resource.data.members
         && request.resource.data.roles is map;
 
-      // Sahip her şeyi değiştirebilir (sahipliği devretmek hariç)
       allow update: if (isOwner()
           && request.resource.data.owner == resource.data.owner
           && request.resource.data.members.size() <= 20
           && myEmail() in request.resource.data.members)
-        // Üye alandan ayrılabilir: sadece kendini listeden çıkarır
+        // Üye alandan ayrılabilir
         || (isMember()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-          && request.resource.data.members == resource.data.members.removeAll([myEmail()]));
+          && request.resource.data.members == resource.data.members.removeAll([myEmail()]))
+        // Üye sadece kendi görünen adını yazabilir
+        || (isMember()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['names'])
+          && request.resource.data.names.diff(resource.data.get('names', {})).affectedKeys().hasOnly([myEmail()]));
 
       allow delete: if isOwner();
 
       match /notes/{noteId} {
-        function space() { return get(/databases/$(database)/documents/spaces/$(spaceId)).data; }
-        function member() { return signedIn() && myEmail() in space().members; }
-        function canEdit() { return member() && space().roles.get(myEmail(), 'edit') != 'view'; }
-
         allow read: if member();
         allow create: if canEdit()
           && request.resource.data.createdBy.uid == request.auth.uid;
         allow update: if canEdit()
           && request.resource.data.createdBy == resource.data.createdBy
           && request.resource.data.updatedBy.uid == request.auth.uid;
+        allow delete: if canEdit();
+
+        // Yorumlar: "Görür" yetkisindekiler de yorum yazabilir
+        match /comments/{commentId} {
+          allow read: if member();
+          allow create: if member()
+            && request.resource.data.by.uid == request.auth.uid
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 1000;
+          allow delete: if member()
+            && (resource.data.by.uid == request.auth.uid || sp().owner == request.auth.uid);
+        }
+        // Tepkiler: her üye kendi belgesini (uid) yazar
+        match /reacts/{userId} {
+          allow read: if member();
+          allow write: if member() && userId == request.auth.uid;
+        }
+      }
+
+      // Ekler (resim, PDF): belge başına en fazla ~1 MB
+      match /files/{fileId} {
+        allow read: if member();
+        allow create: if canEdit()
+          && request.resource.data.by.uid == request.auth.uid
+          && request.resource.data.data is string
+          && request.resource.data.data.size() < 1000000;
         allow delete: if canEdit();
       }
     }

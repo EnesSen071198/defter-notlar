@@ -121,6 +121,30 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .pop .del{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;color:var(--danger);font-weight:500;margin-top:4px}
 .pop .del:hover{background:var(--soft)}
 .scrim{display:none}
+.chip svg.i{width:13px;height:13px}
+.chip.remc{background:color-mix(in srgb,var(--acc) 45%,var(--soft))}
+.asg{display:inline-flex}
+.att{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.att img{display:block;width:100%;max-height:520px;object-fit:contain;cursor:zoom-in;min-height:60px}
+.attcap{display:block;font-size:12px;color:var(--mute);padding:6px 10px}
+.pdf{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.pdf svg.i{width:30px;height:30px;color:var(--danger)}
+.pdf span{display:flex;flex-direction:column;min-width:0}
+.pdf b{overflow-wrap:anywhere}
+.pdf small{color:var(--mute);font-size:12px}
+.social{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.reacts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.rx{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);font-size:16px;background:var(--card)}
+.rx b{font-size:13px}
+.rx.on{border-color:var(--ink);background:var(--soft)}
+.cmts{display:flex;flex-direction:column;gap:12px}
+.cmt{display:flex;gap:10px;align-items:flex-start}
+.cmeta{font-size:12px;color:var(--mute)}
+.cmeta b{color:var(--ink);font-size:13px}
+.ctext{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.cdel{font-size:12px;color:var(--mute);margin-left:6px;text-decoration:underline}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cform input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px}
 .shbtn{width:auto!important;padding:0 12px;gap:6px;display:flex!important;align-items:center;background:var(--soft);color:var(--ink);font-weight:600;font-size:14px}
 .shf{display:grid;gap:8px;padding:4px 10px}
 .shf input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px;font-size:16px}
@@ -214,7 +238,7 @@ h1{font-size:30px;margin-top:6px}
 .edbody{padding:18px 16px calc(120px + env(safe-area-inset-bottom,0px))}
 .tags input,.edrow input,.addf input{font-size:16px}
 .tags button.chip{padding:5px 10px;font-size:13px}
-.dock{left:0;right:0;transform:none;bottom:0;border-radius:0;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);border-top:1px solid var(--line);box-shadow:none}
+.dock{left:0;right:0;transform:none;bottom:0;border-radius:0;max-width:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);border-top:1px solid var(--line);box-shadow:none}
 .dock button{flex-direction:column;gap:3px;font-size:11px;padding:6px 0;min-height:52px;justify-content:center}
 .dock button:hover{background:none}
 .dock svg.i{width:22px;height:22px}
@@ -237,7 +261,7 @@ h1{font-size:30px;margin-top:6px}
 </div>
 <nav class="tabbar" id="tabbar">
   <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Notlar</button>
-  <button data-tab="folders"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Klasörler</button>
+  <button data-tab="folders"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Menü</button>
   <button data-tab="new" class="fab" aria-label="Yeni not"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-tab="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ara</button>
   <button data-tab="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Ayarlar</button>
@@ -265,6 +289,10 @@ const P={
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
  out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+ clip:'<path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7"/>',
+ check:'<path d="m5 12 4 4 10-10"/>',
  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
  clear:'<path d="M6 6l12 12M18 6 6 18"/>',palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16" cy="10" r="1.2" fill="currentColor"/>'
 };
@@ -291,34 +319,17 @@ const save=()=>{clearTimeout(saveT);const el=$('#saved');if(el)el.textContent='K
 /* ---------- sample data ---------- */
 function seed(){
  const now=Date.now(),H=3600e3;
- const f=[{id:'f1',name:'Fabrika',color:FCOL[2]},{id:'f2',name:'KPSS',color:FCOL[0]},{id:'f3',name:'Kişisel',color:FCOL[1]}];
- const t=[{id:'t1',name:'bakım',color:FCOL[3]},{id:'t2',name:'fikir',color:FCOL[4]},{id:'t3',name:'acil',color:FCOL[5]}];
- const circ=(cx,cy,r)=>Array.from({length:40},(_,i)=>{const a=i/39*Math.PI*2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r,.5]});
  const line=(a,b,c,d)=>Array.from({length:12},(_,i)=>[a+(c-a)*i/11,b+(d-b)*i/11,.5]);
- const box=(x,y,w,h)=>[...line(x,y,x+w,y),...line(x+w,y,x+w,y+h),...line(x+w,y+h,x,y+h),...line(x,y+h,x,y)];
- const sk=[
-  {tool:'pen',color:'auto',size:5,op:1,pts:box(90,140,220,300)},
-  {tool:'pen',color:'auto',size:5,op:1,pts:line(310,290,560,290)},
-  {tool:'pen',color:'auto',size:5,op:1,pts:circ(650,290,90)},
-  {tool:'pen',color:'#2a6fdb',size:4,op:1,pts:line(150,210,250,210)},
-  {tool:'pen',color:'#2a6fdb',size:4,op:1,pts:line(150,280,250,280)},
-  {tool:'pen',color:'#2a6fdb',size:4,op:1,pts:line(150,350,250,350)},
-  {tool:'hl',color:'#e9a400',size:26,op:.35,pts:line(330,250,540,250)},
-  {tool:'brush',color:'#e4572e',size:8,op:.9,pts:circ(650,290,40).map(p=>[p[0],p[1],.7])}
- ];
- return{folders:f,tags:t,notes:[
-  {id:'n1',title:'VFD devreye alma kontrol listesi',folderId:'f1',tagIds:['t1'],pinned:true,color:'y',created:now-26*H,updated:now-.4*H,blocks:[
-   {id:uid(),type:'text',text:'Hat 2 sarıcı motoru, ABB ACS880. Pazartesi bakım duruşunda yapılacak.'},
-   {id:uid(),type:'check',items:[{t:'Motor etiket değerleri girildi (P99.xx)',d:true},{t:'ID run yapıldı',d:true},{t:'Rampa süreleri 10 s / 8 s',d:false},{t:'Fren direnci bağlantısı kontrol',d:false}]}]},
-  {id:'n2',title:'Pano şeması taslağı',folderId:'f1',tagIds:['t2'],pinned:true,color:'',created:now-50*H,updated:now-3*H,blocks:[
-   {id:uid(),type:'draw',h:560,strokes:sk},{id:uid(),type:'text',text:'Sol: kontrol panosu (3 klemens grubu). Sağ: motor, sarı alan yeni kablo güzergâhı.'}]},
-  {id:'n3',title:'Bu haftanın çalışma planı',folderId:'f2',tagIds:[],pinned:false,color:'',created:now-30*H,updated:now-20*H,blocks:[
-   {id:uid(),type:'check',items:[{t:'Tarih: Osmanlı kültür ve medeniyeti, 40 soru',d:true},{t:'Matematik: problemler deneme',d:false},{t:'Anayasa: yürütme bölümü tekrar',d:false}]},
-   {id:uid(),type:'text',text:'Akşam bloğu 20:00–22:00. Cumartesi tam deneme.'}]},
-  {id:'n4',title:'Toplantı notu: vardiya devri',folderId:'f1',tagIds:['t3'],pinned:false,color:'b',created:now-52*H,updated:now-48*H,blocks:[
-   {id:uid(),type:'text',text:'Seviye sensörü (VEGAMET) alarm eşiği sahada tekrar kontrol edilecek. SAP bildirimi açıldı, iş emri bekleniyor.'}]},
-  {id:'n5',title:'Okunacaklar',folderId:'f3',tagIds:['t2'],pinned:false,color:'g',created:now-120*H,updated:now-96*H,blocks:[
-   {id:uid(),type:'text',text:'Elektrik makinaları temel kitap, 4. bölüm\nPLC programlama örnekleri'}]}
+ const circ=(cx,cy,r)=>Array.from({length:40},(_,i)=>{const a=i/39*Math.PI*2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r,.5]});
+ return{seedV:2,rem:{},folders:[{id:'g1',name:'Ev',color:FCOL[1]},{id:'g2',name:'Okul',color:FCOL[2]}],tags:[],notes:[
+  {id:'w1',title:'Defter’e hoş geldin',folderId:'',tagIds:[],pinned:true,color:'y',created:now-H,updated:now-H,blocks:[
+   {id:uid(),type:'text',text:'Birkaç ipucu, bitince bu notu silebilirsin:'},
+   {id:uid(),type:'check',items:[{t:'+ ile yazı, liste, çizim ya da sesli not ekle',d:false},{t:'Bir nota uzun bas: sabitle, taşı, sil',d:false},{t:'Not ekranındaki Paylaş ile aileni ya da grubunu ekle',d:false},{t:'Zil simgesiyle hatırlatıcı kur',d:false}]}]},
+  {id:'w2',title:'Alışveriş',folderId:'g1',tagIds:[],pinned:false,color:'',created:now-3*H,updated:now-3*H,blocks:[
+   {id:uid(),type:'check',items:[{t:'Süt',d:false},{t:'Ekmek',d:false},{t:'Meyve',d:true}]}]},
+  {id:'w3',title:'Bir fikir',folderId:'',tagIds:[],pinned:false,color:'',created:now-26*H,updated:now-26*H,blocks:[
+   {id:uid(),type:'draw',h:420,strokes:[{tool:'pen',color:'auto',size:5,op:1,pts:circ(300,210,110)},{tool:'pen',color:'auto',size:5,op:1,pts:line(410,210,640,210)},{tool:'hl',color:'#e9a400',size:26,op:.35,pts:line(660,210,860,210)}]},
+   {id:uid(),type:'text',text:'Kalemle, fırçayla ya da parmağınla çizebilirsin.'}]}
  ]};
 }
 
@@ -327,7 +338,7 @@ let V={f:'all',q:'',edit:false};
 const note=id=>S.notes.find(n=>n.id===id)||allShared().find(n=>n.id===id);
 const folder=id=>S.folders.find(f=>f.id===id);
 const tag=id=>S.tags.find(t=>t.id===id);
-const plain=n=>n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?b.items.map(i=>i.t).join('\n'):b.type==='audio'?(b.transcript||''):'').join('\n').trim();
+const plain=n=>n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?b.items.map(i=>i.t).join('\n'):b.type==='audio'?(b.transcript||''):b.type==='file'?b.name:'').join('\n').trim();
 const isEmpty=n=>!n.title.trim()&&!plain(n)&&!n.blocks.some(b=>(b.type==='draw'&&b.strokes.length)||b.type==='audio');
 const ago=t=>{const d=(Date.now()-t)/1000;if(d<60)return'az önce';if(d<3600)return Math.floor(d/60)+' dk önce';if(d<86400)return Math.floor(d/3600)+' sa önce';if(d<172800)return'dün';return new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})};
 const fmtDur=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -335,19 +346,20 @@ const inkOf=c=>c==='auto'?getComputedStyle(document.body).color:c;
 
 /* ---------- sidebar ---------- */
 function renderSide(){
- const cnt=fn=>S.notes.filter(fn).length;
+ const cnt=fn=>live().filter(fn).length;
+ const nrem=Object.entries(S.rem||{}).filter(([id,r])=>!r.done&&note(id)&&!note(id).deletedAt).length,nmine=mine().length,ntr=trashed().length;
  const item=(key,icon,label,n)=>`<button class="nav ${V.f===key?'on':''}" data-f="${key}">${icon}<span>${esc(label)}</span><span class="n">${n}</span></button>`;
  const fl=S.folders.map(f=>V.edit?`<div class="edrow"><button class="dot" style="background:${f.color}" data-cyc="f:${f.id}" aria-label="Renk değiştir"></button><input value="${esc(f.name)}" data-ren="f:${f.id}"><button class="ib" data-del="f:${f.id}" aria-label="Sil">${I('trash')}</button></div>`:item('f:'+f.id,`<span class="dot" style="background:${f.color}"></span>`,f.name,cnt(n=>n.folderId===f.id))).join('');
  const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="Renk değiştir"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="Sil">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
  const th=ls.get('theme')||'auto';
  $('#side').innerHTML=`<div class="brand"><b></b>Defter</div>
-  ${item('all',I('all'),'Tüm notlar',S.notes.length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}
+  ${item('all',I('all'),'Tüm notlar',live().length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
   <div class="navh">Klasörler<button data-edit>${V.edit?'Bitti':'Düzenle'}</button></div>${fl}
   <form class="addf" data-add="f"><input placeholder="+ Yeni klasör" aria-label="Yeni klasör adı"></form>
-  <div class="navh">Etiketler</div>${tl}
+  ${S.tags.length?`<div class="navh">Etiketler</div>${tl}`:''}
   <form class="addf" data-add="t"><input placeholder="+ Yeni etiket" aria-label="Yeni etiket adı"></form>
-  <div class="navh">Ortak alanlar</div>${me?SH.spaces.map(sp=>item('s:'+sp.id,I('users'),sp.name,(SH.notes[sp.id]||[]).length)).join('')+`<form class="addf" data-add="s"><input placeholder="+ Yeni ortak alan" aria-label="Yeni ortak alan adı"></form>`:''}${sharedHint()}
-  <div class="theme">${[['auto','Otomatik'],['light','Açık'],['dark','Koyu']].map(([k,l])=>`<button data-th="${k}" class="${th===k?'on':''}">${l}</button>`).join('')}</div>`;
+  <div class="navh">Ortak alanlar</div>${me?SH.spaces.map(sp=>item('s:'+sp.id,I('users'),sp.name,liveSp(sp.id).length)).join('')+`<form class="addf" data-add="s"><input placeholder="+ Yeni ortak alan" aria-label="Yeni ortak alan adı"></form>`:''}${sharedHint()}
+  `;
 }
 $('#side').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -379,23 +391,26 @@ function cardHTML(n){
  return`<button class="card ${n.color?'c-'+n.color:''}" data-open="${n.id}">${n.pinned?`<span class="pin">${I('pin')}</span>`:''}
   <h3>${esc(n.title||'Başlıksız not')}</h3>${d?sketchSVG(d):''}${txt?`<p>${esc(txt.slice(0,260))}</p>`:''}
   ${a.length?`<span class="aud">${I('wave')} ${a.length} ses kaydı · ${fmtDur(a.reduce((s,x)=>s+(x.dur||0),0))}</span>`:''}
-  <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}<span>${ago(n.updated)}</span></span></button>`;
+  <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}${rem(n.id)&&!n.deletedAt?`<span class="chip ${rem(n.id).done?'':'remc'}">${I('bell')}${fmtWhen(rem(n.id).at)}</span>`:''}${n.blocks.some(b=>b.type==='file')?`<span class="chip">${I('clip')}${n.blocks.filter(b=>b.type==='file').length} ek</span>`:''}<span>${n.deletedAt?'silindi '+ago(n.deletedAt):ago(n.updated)}</span></span></button>`;
 }
 function renderHome(){
  const q=V.q.trim().toLocaleLowerCase('tr');
- let list=S.notes.slice().sort((a,b)=>b.updated-a.updated);
+ let list=live().sort((a,b)=>b.updated-a.updated);
  let title='Tüm notlar',sub='',bar='',sp=null;
  if(V.f==='pinned'){list=list.filter(n=>n.pinned);title='Sabitlenenler'}
  else if(V.f.startsWith('f:')){const f=folder(V.f.slice(2));title=f?.name||'';list=list.filter(n=>n.folderId===f?.id)}
  else if(V.f.startsWith('t:')){const t=tag(V.f.slice(2));title='#'+(t?.name||'');list=list.filter(n=>n.tagIds.includes(t?.id))}
- else if(V.f.startsWith('s:')){sp=space(V.f.slice(2));if(!sp){V.f='all';return renderHome()}title=sp.name;list=(SH.notes[sp.id]||[]).slice().sort((a,b)=>b.updated-a.updated)}
+ else if(V.f.startsWith('s:')){sp=space(V.f.slice(2));if(!sp){V.f='all';return renderHome()}title=sp.name;list=liveSp(sp.id).sort((a,b)=>b.updated-a.updated)}
+ else if(V.f==='trash'){title='Çöp kutusu';list=trashed().sort((a,b)=>b.deletedAt-a.deletedAt)}
+ else if(V.f==='rem'){title='Hatırlatıcılar';list=Object.keys(S.rem||{}).map(note).filter(n=>n&&!n.deletedAt).sort((a,b)=>rem(a.id).at-rem(b.id).at)}
+ else if(V.f==='mine'){title='Bana atananlar';list=mine()}
  if(q)list=list.filter(n=>(n.title+' '+plain(n)+' '+n.tagIds.map(id=>tag(id)?.name).join(' ')+' '+(folder(n.folderId)?.name||'')).toLocaleLowerCase('tr').includes(q));
  const pinned=(V.f==='all'||sp)&&!q?list.filter(n=>n.pinned):[];
  const rest=(V.f==='all'||sp)&&!q?list.filter(n=>!n.pinned):list;
  sub=q?`“${esc(V.q)}” için ${list.length} sonuç`:`${list.length} not`;
  const sec=(h,arr)=>arr.length?`${h?`<h2>${h}</h2>`:''}<div class="grid">${arr.map(cardHTML).join('')}</div>`:'';
  const body=list.length?sec(pinned.length?I('pin')+'Sabitlenmiş':'',pinned)+sec(pinned.length?'Son notlar':'',rest)
-  :`<div class="empty">${q?'Eşleşen not yok. Başka bir kelime dene.':(sp?'Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.':'Burada henüz not yok. + ile hemen bir not oluştur.')}</div>`;
+  :`<div class="empty">${q?'Eşleşen not yok. Başka bir kelime dene.':(V.f==='trash'?'Çöp kutusu boş. Silinen notlar 30 gün burada kalır.':V.f==='rem'?'Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.':V.f==='mine'?'Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.':sp?'Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.':'Burada henüz not yok. + ile hemen bir not oluştur.')}</div>`;
  const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
  const chips=`<div class="chips" id="chips">${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
  $('#home').innerHTML=`${chips}<h1>${esc(title)}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}Üyeler ve davet</button></div>`:`<p class="sub">${sub}</p>`}${body}`;
@@ -409,14 +424,14 @@ function renderMainShell(){
  $('#newBtn').onclick=quickSheet;
  const home=$('#home');let lp=null,lpFired=false,sx=0,sy=0;
  home.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-open]');if(!c)return;lpFired=false;sx=e.clientX;sy=e.clientY;c.classList.add('press');
-  lp=setTimeout(()=>{lpFired=true;c.classList.remove('press');navigator.vibrate?.(12);noteMenu(c.dataset.open)},480)});
+  lp=setTimeout(()=>{lpFired=true;c.classList.remove('press');navigator.vibrate?.(12);(V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open))},480)});
  const cancel=()=>{clearTimeout(lp);home.querySelectorAll('.press').forEach(x=>x.classList.remove('press'))};
  home.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel()});
  home.addEventListener('pointerup',cancel);home.addEventListener('pointercancel',cancel);home.addEventListener('pointerleave',cancel);
- home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();noteMenu(c.dataset.open)}});
+ home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open)}});
  home.addEventListener('click',e=>{const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
   const f=e.target.closest('[data-f]');if(f){V.f=f.dataset.f;renderAll();return}
-  const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}openNote(c.dataset.open)});
+  const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}if(V.f==='trash')return trashSheet(note(c.dataset.open));openNote(c.dataset.open)});
 }
 /* ---------- sheets ---------- */
 function sheet(html,onClick,onClose){
@@ -445,13 +460,16 @@ function noteMenu(id){
   <button class="srow" data-mf="">${I('folder')}Klasörsüz${!n.folderId?'<span class="chk">✓</span>':''}</button>`}
   ${n.spaceId?'':S.folders.map(f=>`<button class="srow" data-mf="${f.id}"><span class="dot" style="background:${f.color}"></span>${esc(f.name)}${n.folderId===f.id?'<span class="chk">✓</span>':''}</button>`).join('')}
   <div class="hint">Renk</div><div class="cols" style="padding:4px 10px 8px;gap:12px">${NCOL.map(([k,l])=>`<button data-mc="${k}" title="${l}" class="${k?'c-'+k:''}" style="width:34px;height:34px;background:${k?'color-mix(in srgb,var(--tint) 45%,var(--card))':'var(--card)'}${n.color===k?';box-shadow:0 0 0 2px var(--ink)':''}"></button>`).join('')}</div>
-  <button class="srow red" data-m="del">${I('trash')}Notu sil</button>`,
+  <button class="srow" data-m="rem">${I('bell')}Hatırlatıcı${rem(n.id)&&!rem(n.id).done?`<span class="chk">${fmtWhen(rem(n.id).at)}</span>`:''}</button>
+  <button class="srow red" data-m="del">${I('trash')}Çöp kutusuna taşı</button>`,
  b=>{
   if(b.dataset.m==='pin')n.pinned=!n.pinned;
   else if(b.dataset.cp){copyToSpace(n,b.dataset.cp);closeSheet();return}
   else if(b.dataset.mf!==undefined)n.folderId=b.dataset.mf;
   else if(b.dataset.mc!==undefined)n.color=b.dataset.mc;
-  else if(b.dataset.m==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent='Emin misin? Kalıcı olarak sil';return}
+  else if(b.dataset.m==='rem'){closeSheet();return remindSheet(n)}
+  else if(b.dataset.m==='del'){trashNote(n);closeSheet();renderAll();return}
+  else if(0){
    if(n.spaceId)delShared(n);else{n.blocks.filter(x=>x.type==='audio').forEach(x=>blobDel(x.blobId));S.notes=S.notes.filter(x=>x!==n);save()}closeSheet();renderAll();toast('Not silindi');return}
   else return;
   n.updated=Date.now();if(n.spaceId)shWrite(n,true);else save();closeSheet();renderAll();
@@ -468,6 +486,8 @@ function settingsSheet(){
  const th=ls.get('theme')||'auto',ios=/iphone|ipad/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches;
  sheet(`<h4>Ayarlar</h4><div class="hint">Görünüm</div>
   ${[['auto','Otomatik (telefona uyar)'],['light','Açık'],['dark','Koyu']].map(([k,l])=>`<button class="srow" data-th="${k}">${l}${th===k?'<span class="chk">✓</span>':''}</button>`).join('')}
+  <div class="hint">Bildirimler</div>
+  ${!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div>':Notification.permission==='denied'?'<div class="hint">Tarayıcı ayarlarından kapatılmış. Site ayarlarından izin verebilirsin.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
   <div class="hint">Hesap ve ortak alanlar</div>
   ${me?`<div class="hint">${esc(me.name)} · ${esc(me.email)}</div><button class="srow" data-s="signout">${I('out')}Çıkış yap</button>`:sharedHint().replace('class="nav"','class="srow"')}
   <div class="hint">Uygulama</div>
@@ -477,6 +497,7 @@ function settingsSheet(){
   <div class="hint">Kişisel notların yalnızca bu cihazda saklanıyor, telefon değiştirirken yedek al. Ortak alan notları bulutta durur.</div>`,
  async b=>{
   if('signin'in b.dataset){closeSheet();return signIn()}
+  if(b.dataset.s==='notify'){closeSheet();const ok=await askNotify();toast(ok?'Bildirimler açıldı':'Bildirim izni verilmedi');return}
   if(b.dataset.s==='signout'){closeSheet();auth?.signOut();return}
   if(b.dataset.th){applyTheme(b.dataset.th);closeSheet();renderAll();if(cur)renderBlocks()}
   else if(b.dataset.s==='install'&&installEv){installEv.prompt();installEv=null;closeSheet()}
@@ -511,7 +532,7 @@ function closeNote(){
  if(rec)stopRec();stopDict();
  if(cur&&cur.spaceId){if(isEmpty(cur)&&cur.createdBy?.uid===me?.uid)delShared(cur);else flushW(cur)}
  else if(cur&&isEmpty(cur)){S.notes=S.notes.filter(n=>n!==cur);save()}
- cur=null;ctrls={};$('#edroot').innerHTML='';
+ closeSocial();cur=null;ctrls={};$('#edroot').innerHTML='';
  if(location.hash.startsWith('#not-'))history.pushState(null,'',location.pathname+location.search);
  renderAll();
 }
@@ -525,16 +546,16 @@ function showEditor(id,focusTitle){
    ${sp?`<span class="chip spchip">${I('users')}${esc(sp.name)}</span>`:`<select id="fsel" aria-label="Klasör"><option value="">Klasörsüz</option>${S.folders.map(f=>`<option value="${f.id}" ${f.id===n.folderId?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`}
    <span class="sp"></span><span class="saved" id="saved">${sp?(ro?'Sadece görüntüleme':'Ortak alanda'):'Cihaza kaydedildi'}</span>
    <button class="ib shbtn" data-a="sharenote" aria-label="Paylaş" title="Paylaş">${I('share')}<span>Paylaş</span></button>
-   <button class="ib ${n.pinned?'on':''}" data-a="pin" aria-label="Sabitle" title="Sabitle">${I('pin')}</button>
+   <button class="ib ${rem(n.id)&&!rem(n.id).done?'on':''}" data-a="remind" aria-label="Hatırlatıcı" title="Hatırlatıcı">${I('bell')}</button><button class="ib ${n.pinned?'on':''}" data-a="pin" aria-label="Sabitle" title="Sabitle">${I('pin')}</button>
    <button class="ib" data-a="more" aria-label="Diğer">${I('dots')}</button></div>
   <div class="edbody" id="edbody"><div class="edin">
    <input class="ttl" id="ttl" placeholder="Başlık" value="${esc(n.title)}"${ro?' readonly':''}>
-   ${sp?'<div class="byline" id="byline"></div>':''}<div class="tags" id="tags"${sp?' hidden':''}></div><div id="blocks"></div><div class="partial" id="partial" hidden></div></div></div>
+   ${sp?'<div class="byline" id="byline"></div>':''}<div class="tags" id="tags"${sp?' hidden':''}></div><div id="blocks"></div><div class="partial" id="partial" hidden></div>${sp?'<div id="social" class="social"></div>':''}</div></div>
   <div class="dock" id="dock">
    <button data-add="text">${I('text')}<span>Metin</span></button><button data-add="check">${I('list')}<span>Liste</span></button>
-   <button data-add="draw">${I('pen')}<span>Çizim</span></button>${sp?'':`<button data-a="rec" id="recBtn">${I('rec')}<span>Ses kaydı</span></button>`}
+   <button data-add="draw">${I('pen')}<span>Çizim</span></button><button data-a="attach">${I('clip')}<span>Ekle</span></button>${sp?'':`<button data-a="rec" id="recBtn">${I('rec')}<span>Ses kaydı</span></button>`}
    <button data-a="dict" id="dictBtn">${I('mic')}<span>Dikte</span></button></div></div>`;
- if(!sp)renderTags();renderBlocks();renderByline();
+ if(!sp)renderTags();renderBlocks();renderByline();openSocial(n);
  $('#ttl').oninput=e=>{n.title=e.target.value;touch()};
  const fsel=$('#fsel');if(fsel)fsel.onchange=e=>{n.folderId=e.target.value;touch()};
  $('#ed').addEventListener('click',edClick);
@@ -555,10 +576,13 @@ function edClick(e){
  if(a==='pin'){n.pinned=!n.pinned;b.classList.toggle('on',n.pinned);touch();return}
  if(a==='more'){const ex=$('#pop');if(ex){ex.remove();return}
   const p=document.createElement('div');p.className='pop';p.id='pop';
-  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">Not rengi</div><div class="cols">${NCOL.map(([k,l])=>`<button data-col="${k}" title="${l}" class="${k?'c-'+k:''}" style="background:${k?'color-mix(in srgb,var(--tint) 45%,var(--card))':'var(--card)'}${n.color===k?';box-shadow:0 0 0 2px var(--ink)':''}"></button>`).join('')}</div><button class="del" data-a="delnote">Notu sil</button>`;
+  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">Not rengi</div><div class="cols">${NCOL.map(([k,l])=>`<button data-col="${k}" title="${l}" class="${k?'c-'+k:''}" style="background:${k?'color-mix(in srgb,var(--tint) 45%,var(--card))':'var(--card)'}${n.color===k?';box-shadow:0 0 0 2px var(--ink)':''}"></button>`).join('')}</div><button class="del" data-a="delnote">Çöp kutusuna taşı</button>`;
   $('#ed').appendChild(p);return}
  if(b.dataset.col!==undefined){n.color=b.dataset.col;touch();const ed=$('#ed');ed.className='ed '+(n.color?'c-'+n.color:'');$('#pop')?.remove();return}
- if(a==='delnote'){if(b.dataset.sure&&n.spaceId){delShared(n);cur=null;closeNote();return}if(b.dataset.sure){n.blocks.filter(x=>x.type==='audio').forEach(x=>blobDel(x.blobId));S.notes=S.notes.filter(x=>x!==n);cur=null;save();closeNote()}else{b.dataset.sure=1;b.textContent='Emin misin? Kalıcı olarak sil'}return}
+ if(a==='delnote'){trashNote(n);cur=null;closeNote();return}
+ if(a==='remind')return remindSheet(n);
+ if(a==='attach')return pickFiles();
+ if(socialClick(b))return;
  if(b.dataset.tag){const id=b.dataset.tag,i=n.tagIds.indexOf(id);i<0?n.tagIds.push(id):n.tagIds.splice(i,1);b.classList.toggle('on');touch();return}
  if(b.dataset.add){addBlock(b.dataset.add);return}
  if(a==='rec'){rec?stopRec():startRec();return}
@@ -577,7 +601,7 @@ function addBlock(type,extra){
  el?.querySelector('textarea,input[type=text]')?.focus();return b;
 }
 const ord=b=>b.items.map((_,j)=>j).sort((x,y)=>(b.items[x].d?1:0)-(b.items[y].d?1:0)||x-y);
-const who=it=>!cur?.spaceId?'':it.d&&it.dBy?`<small>✓ ${esc(it.dBy)}</small>`:(!it.d&&it.by&&it.by!==cur.createdBy?.name?`<small>${esc(it.by)}</small>`:'');
+const who=it=>(it.as&&cur?.spaceId?`<span class="asg" title="${esc(memberName(it.as))}">${av(it.as)}</span>`:'')+(!cur?.spaceId?'':it.d&&it.dBy?`<small>✓ ${esc(it.dBy)}</small>`:(!it.d&&it.by&&it.by!==cur.createdBy?.name?`<small>${esc(it.by)}</small>`:''));
 const newItem=()=>cur?.spaceId&&me?{t:'',d:false,by:me.name}:{t:'',d:false};
 const autosize=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 function renderBlocks(){
@@ -585,14 +609,16 @@ function renderBlocks(){
  const ctl=`<div class="bctl"><button class="ib" data-a="bup" aria-label="Yukarı">${I('up')}</button><button class="ib" data-a="bdown" aria-label="Aşağı">${I('down')}</button><button class="ib" data-a="bdel" aria-label="Bloğu sil">${I('trash')}</button></div>`;
  $('#blocks').innerHTML=cur.blocks.map(b=>`<div class="blk" data-bid="${b.id}">${b.type==='text'?'':ctl}${
   b.type==='text'?`<textarea class="tx" rows="1" placeholder="Yazmaya başla…">${esc(b.text)}</textarea>`:
-  b.type==='check'?`<div class="cks">${ord(b).map(j=>{const it=b.items[j];return`<label class="ck ${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''} data-j="${j}"><input type="text" value="${esc(it.t)}" data-j="${j}" placeholder="Madde">${who(it)}</label>`}).join('')}</div>${b.items.some(i=>i.d)?`<button class="clr" data-a="clrchk">İşaretlileri temizle (${b.items.filter(i=>i.d).length})</button>`:''}`:
+  b.type==='check'?`<div class="cks">${ord(b).map(j=>{const it=b.items[j];return`<label class="ck ${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''} data-j="${j}"><input type="text" value="${esc(it.t)}" data-j="${j}" placeholder="${cur.spaceId?'Madde (@isim ile ata)':'Madde'}">${who(it)}</label>`}).join('')}</div>${b.items.some(i=>i.d)?`<button class="clr" data-a="clrchk">İşaretlileri temizle (${b.items.filter(i=>i.d).length})</button>`:''}`:
   b.type==='draw'?`<div class="draw"></div>`:
+  b.type==='file'?fileHTML(b):
   `<div class="au"><audio controls preload="metadata"></audio><small>${fmtDur(b.dur||0)} · ${new Date(b.at||Date.now()).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><textarea class="tr" rows="1" placeholder="Yazıya dökülen metin burada görünür, düzenleyebilirsin.">${esc(b.transcript||'')}</textarea></div>`}</div>`).join('');
  cur.blocks.forEach(b=>{
   const el=$(`[data-bid="${b.id}"]`);
   if(b.type==='text'){const t=el.querySelector('textarea');autosize(t);t.oninput=()=>{b.text=t.value;autosize(t);touch()};t.onfocus=()=>dictTarget=b.id}
   if(b.type==='check')wireCheck(b,el);
   if(b.type==='draw')ctrls[b.id]=drawCtl(b,el.querySelector('.draw'));
+  if(b.type==='file')wireFile(b,el,cur);
   if(b.type==='audio'){const t=el.querySelector('.tr');autosize(t);t.oninput=()=>{b.transcript=t.value;autosize(t);touch()};
    blobGet(b.blobId).then(bl=>{if(bl)el.querySelector('audio').src=URL.createObjectURL(bl);else el.querySelector('small').textContent+=' · ses dosyası bu cihazda yok'})}
  });
@@ -601,6 +627,7 @@ function renderBlocks(){
 function wireCheck(b,el){
  el.addEventListener('change',e=>{const j=+e.target.dataset.j;if(e.target.type==='checkbox'){b.items[j].d=e.target.checked;if(cur?.spaceId&&me)b.items[j].dBy=e.target.checked?me.name:'';e.target.parentNode.classList.toggle('done',e.target.checked);touch();setTimeout(()=>{const ae=document.activeElement;if(cur&&$(`[data-bid="${b.id}"]`)&&!(ae&&(ae.type==='text'||ae.tagName==='TEXTAREA')))renderBlocks()},350)}});
  el.addEventListener('input',e=>{if(e.target.type==='text'){b.items[+e.target.dataset.j].t=e.target.value;touch()}});
+ el.addEventListener('change',e=>{if(e.target.type!=='text'||!cur?.spaceId)return;const it=b.items[+e.target.dataset.j],before=it.as;assignFrom(it,cur);if(it.as!==before){touch();if(it.as)toast('Atandı: '+memberName(it.as));setTimeout(()=>{const ae=document.activeElement;if(cur&&!(ae&&ae.type==='text'))renderBlocks()},50)}});
  el.addEventListener('keydown',e=>{if(e.target.type!=='text')return;const j=+e.target.dataset.j;
   if(e.key==='Enter'){e.preventDefault();b.items.splice(j+1,0,newItem());touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${j+1}"]`)?.focus()}
   else if(e.key==='Backspace'&&!e.target.value&&b.items.length>1){e.preventDefault();b.items.splice(j,1);touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${Math.max(0,j-1)}"]`)?.focus()}});
@@ -732,7 +759,7 @@ const allShared=()=>Object.values(SH.notes).flat();
 const canEdit=sp=>!!(sp&&me&&sp.members.includes(me.email)&&(sp.roles||{})[me.email]!=='view');
 const meRef=()=>({uid:me.uid,name:me.name,email:me.email});
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
-function memberName(e){if(me&&e===me.email)return me.name+' (sen)';const n=allShared().find(x=>x.createdBy?.email===e||x.updatedBy?.email===e);const r=n&&(n.createdBy?.email===e?n.createdBy:n.updatedBy);return r?.name||e}
+function memberName(e){if(me&&e===me.email)return me.name+' (sen)';const nm=SH.spaces.map(x=>(x.names||{})[e]).find(Boolean);if(nm)return nm;const n=allShared().find(x=>x.createdBy?.email===e||x.updatedBy?.email===e);const r=n&&(n.createdBy?.email===e?n.createdBy:n.updatedBy);return r?.name||e}
 function av(e,name){const s=String(name||memberName(e)||e||'?').replace(' (sen)','');let h=0;for(const c of String(e||s))h=(h*31+c.charCodeAt(0))>>>0;
  return`<span class="av" style="background:${FCOL[h%FCOL.length]}" title="${esc(s)}">${esc(s.trim().charAt(0).toLocaleUpperCase('tr')||'?')}</span>`}
 function normNote(d){
@@ -741,7 +768,7 @@ function normNote(d){
 }
 function serialize(n){
  const blocks=n.blocks.filter(b=>b.type!=='audio').map(b=>b.type==='draw'?{...b,strokes:b.strokes.map(s=>{const{pts,...r}=s;return{...r,p:pts.flat().map(v=>Math.round(v*10)/10)}})}:b);
- return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy}));
+ return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy,deletedAt:n.deletedAt||null}));
 }
 async function initFB(){
  if(!FB_OK)return;
@@ -764,6 +791,7 @@ function listenSpaces(){
  stopShared();
  spacesUnsub=fs.collection('spaces').where('members','array-contains',me.email).onSnapshot(qs=>{
   SH.spaces=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.created||0)-(b.created||0));
+  SH.spaces.forEach(x=>{if((x.names||{})[me.email]!==me.name&&!qs.metadata.fromCache)fs.doc('spaces/'+x.id).update(new firebase.firestore.FieldPath('names',me.email),me.name).catch(()=>{})});
   const ids=new Set(SH.spaces.map(s=>s.id));
   for(const id in SH.subs)if(!ids.has(id)){SH.subs[id]();delete SH.subs[id];delete SH.notes[id];if(V.f==='s:'+id)V.f='all';if(cur&&cur.spaceId===id){cur=null;closeNote()}}
   SH.spaces.forEach(s=>{if(!SH.subs[s.id])SH.subs[s.id]=fs.collection('spaces/'+s.id+'/notes').onSnapshot(ns=>onNotes(s.id,ns),e=>console.warn(e))});
@@ -772,12 +800,15 @@ function listenSpaces(){
  },e=>{console.warn(e);toast('Ortak alanlar yüklenemedi')});
 }
 function onNotes(sid,ns){
+ if(SH.ready?.[sid])ns.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites&&d.createdBy?.uid!==me?.uid&&!d.deletedAt&&d.created>Date.now()-6e5)notify((space(sid)?.name||'Ortak alan')+': '+(d.createdBy?.name||'Biri')+' not ekledi',d.title||'','n-'+ch.doc.id)});
+ if(!ns.metadata.fromCache)(SH.ready=SH.ready||{})[sid]=true;
  SH.notes[sid]=ns.docs.map(d=>{
   const data=d.data();
   if(cur&&cur.id===d.id&&cur.spaceId===sid){if(!d.metadata.hasPendingWrites&&!pendingW[d.id]&&data.updatedBy?.uid!==me?.uid)applyRemote(cur,data);return cur}
   return normNote({...data,id:d.id,spaceId:sid});
  });
  if(cur&&cur.spaceId===sid&&!SH.notes[sid].includes(cur)&&!pendingW[cur.id]){toast('Bu not başka biri tarafından silindi');cur=null;closeNote();return}
+ if(canEdit(space(sid)))SH.notes[sid].filter(n=>n.deletedAt&&n.deletedAt<Date.now()-30*DAY).forEach(purgeNote);
  if(!cur)renderAll();else renderSide();
  route();
 }
@@ -812,7 +843,7 @@ function sharedHint(){
 async function createSpace(name){
  if(!me)return signIn();
  const ref=fs.collection('spaces').doc();
- try{await ref.set({name,color:FCOL[SH.spaces.length%FCOL.length],owner:me.uid,ownerName:me.name,members:[me.email],roles:{[me.email]:'owner'},created:Date.now()})}
+ try{await ref.set({name,color:FCOL[SH.spaces.length%FCOL.length],owner:me.uid,ownerName:me.name,members:[me.email],roles:{[me.email]:'owner'},names:{[me.email]:me.name},created:Date.now()})}
  catch(e){return toast('Alan oluşturulamadı: '+(e.code||''))}
  V.f='s:'+ref.id;renderAll();setTimeout(()=>membersSheet(ref.id),150);
 }
@@ -853,8 +884,13 @@ function membersSheet(sid){
   if(sp.members.includes(em))return toast('Bu kişi zaten üye');if(sp.members.length>=20)return toast('Bir alana en fazla 20 kişi eklenebilir');
   try{await fs.doc('spaces/'+sid).update({members:[...sp.members,em],roles:{...roles,[em]:role}});toast(em+' eklendi');shareInvite(sp,em)}catch(x){toast('Eklenemedi: '+(x.code||''))}};
 }
-function copyToSpace(n,sid){
- const c=normNote({id:uid()+uid(),spaceId:sid,title:n.title,blocks:JSON.parse(JSON.stringify(n.blocks.filter(b=>b.type!=='audio'))),created:Date.now(),updated:Date.now(),createdBy:meRef(),updatedBy:meRef()});
+async function copyToSpace(n,sid){
+ const blocks=JSON.parse(JSON.stringify(n.blocks.filter(b=>b.type!=='audio')));
+ for(const b of blocks.filter(x=>x.type==='file')){let blob=await blobGet(b.fid);if(!blob){b.name+=' (kopyalanamadı)';continue}
+  if(blob.size>700*1024&&b.mime==='image')blob=await shrink(blob,600*1024)||blob;
+  if(blob.size>700*1024){toast(b.name+' ortak alan için çok büyük, eklenmedi');b.skip=1;continue}
+  try{b.fid=await putFile({spaceId:sid},blob,{mime:b.mime==='image'?(blob.type||'image/jpeg'):'application/pdf',name:b.name});b.size=blob.size}catch(e){b.skip=1}}
+ const c=normNote({id:uid()+uid(),spaceId:sid,title:n.title,blocks:blocks.filter(b=>!b.skip),created:Date.now(),updated:Date.now(),createdBy:meRef(),updatedBy:meRef()});
  (SH.notes[sid]=SH.notes[sid]||[]).push(c);shWrite(c,true);toast('“'+space(sid).name+'” alanına paylaşıldı');
 }
 function shareNoteSheet(n){
@@ -868,7 +904,7 @@ function shareNoteSheet(n){
  b=>{if(b.dataset.cp){copyToSpace(n,b.dataset.cp);closeSheet();V.f='s:'+b.dataset.cp;closeNote()}});
  $('#shf').onsubmit=async e=>{e.preventDefault();const name=$('#shname').value.trim(),em=$('#shmail').value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast('Geçerli bir e-posta yaz');
-  const ref=fs.collection('spaces').doc(),sp={name,color:FCOL[SH.spaces.length%FCOL.length],owner:me.uid,ownerName:me.name,members:[me.email,em],roles:{[me.email]:'owner',[em]:'edit'},created:Date.now()};
+  const ref=fs.collection('spaces').doc(),sp={name,color:FCOL[SH.spaces.length%FCOL.length],owner:me.uid,ownerName:me.name,members:[me.email,em],roles:{[me.email]:'owner',[em]:'edit'},names:{[me.email]:me.name},created:Date.now()};
   try{await ref.set(sp)}catch(x){return toast('Paylaşılamadı: '+(x.code||''))}
   SH.spaces.push({id:ref.id,...sp});copyToSpace(n,ref.id);closeSheet();V.f='s:'+ref.id;closeNote();shareInvite({id:ref.id,...sp},em)};
 }
@@ -876,6 +912,143 @@ function renderByline(){
  const el=$('#byline');if(!el||!cur?.spaceId)return;const n=cur,c=n.createdBy||{},u=n.updatedBy||{};
  el.innerHTML=`${av(c.email,c.name)}<span><b>${esc(c.name||'?')}</b> ekledi · ${ago(n.created)}${u.uid&&u.uid!==c.uid?` · son düzenleyen <b>${esc(u.name)}</b> ${ago(n.updated)}`:''}</span>`;
 }
+
+/* ---------- çöp kutusu ---------- */
+const DAY=864e5;
+const live=()=>S.notes.filter(n=>!n.deletedAt);
+const liveSp=sid=>(SH.notes[sid]||[]).filter(n=>!n.deletedAt);
+const trashed=()=>[...S.notes.filter(n=>n.deletedAt),...SH.spaces.filter(canEdit).flatMap(sp=>(SH.notes[sp.id]||[]).filter(n=>n.deletedAt))];
+function trashNote(n){n.deletedAt=Date.now();if(n.spaceId)shWrite(n,true);else save();toast('Çöp kutusuna taşındı. 30 gün içinde geri getirebilirsin.')}
+function restoreNote(n){delete n.deletedAt;n.updated=Date.now();if(n.spaceId){n.deletedAt=null;shWrite(n,true)}else save();toast('Not geri getirildi')}
+function purgeNote(n){if(n.spaceId){(n.blocks||[]).filter(b=>b.type==='file').forEach(b=>fs.doc(`spaces/${n.spaceId}/files/${b.fid}`).delete().catch(()=>{}));delShared(n)}
+ else{n.blocks.filter(x=>x.type==='audio'||x.type==='file').forEach(x=>blobDel(x.blobId||x.fid));S.notes=S.notes.filter(x=>x!==n);save()}}
+function purgeOld(){const lim=Date.now()-30*DAY;S.notes.filter(n=>n.deletedAt&&n.deletedAt<lim).forEach(purgeNote)}
+function trashSheet(n){
+ const left=Math.max(0,30-Math.floor((Date.now()-n.deletedAt)/DAY));
+ sheet(`<h4>${esc(n.title||'Başlıksız not')}</h4><div class="hint">${n.spaceId?esc(space(n.spaceId)?.name||'')+' · ':''}${left} gün sonra kalıcı olarak silinecek.</div>
+  <button class="srow" data-t="restore">${I('undo')}Geri getir</button><button class="srow red" data-t="purge">${I('trash')}Kalıcı olarak sil</button>`,
+ b=>{if(b.dataset.t==='restore'){restoreNote(n);closeSheet();renderAll()}
+  else if(b.dataset.t==='purge'){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent='Emin misin? Geri alınamaz';return}purgeNote(n);closeSheet();renderAll()}});
+}
+
+/* ---------- bildirim ---------- */
+async function askNotify(){if(!('Notification'in window))return false;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}return Notification.permission==='granted'}
+async function notify(title,body,tag){
+ if(document.visibilityState==='visible'||!('Notification'in window)||Notification.permission!=='granted'){toast(title+(body?': '+body:''));return}
+ try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',data:{tag}});return}}catch(e){}
+ try{new Notification(title,{body,tag})}catch(e){}
+}
+
+/* ---------- hatırlatıcı (kişisel, bu cihazda) ---------- */
+const rem=id=>(S.rem||{})[id];
+const fmtWhen=t=>{const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ const day=new Date(d.getFullYear(),d.getMonth(),d.getDate()),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),diff=Math.round((day-td)/DAY);
+ return diff===0?'Bugün '+tm:diff===1?'Yarın '+tm:diff===-1?'Dün '+tm:d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+tm};
+const localInput=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+function setRem(n,t){S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false};else delete S.rem[n.id];save();const b=$('[data-a=remind]');if(b)b.classList.toggle('on',!!t)}
+function remindSheet(n){
+ const r=rem(n.id),d=new Date();const at=(h,m,plus)=>{const x=new Date();x.setDate(x.getDate()+(plus||0));x.setHours(h,m,0,0);return x.getTime()};
+ const opts=[['1 saat sonra',Date.now()+36e5],...(d.getHours()<19?[['Bu akşam 20:00',at(20,0)]]:[]),['Yarın 09:00',at(9,0,1)],['Hafta sonu 10:00',at(10,0,(6-d.getDay()+7)%7||7)]];
+ const sh=sheet(`<h4>Hatırlatıcı</h4>${r?`<div class="hint">Şu an: <b>${fmtWhen(r.at)}</b></div>`:''}
+  ${opts.map(([l,t])=>`<button class="srow" data-rt="${t}">${I('bell')}${l}<span class="chk">${fmtWhen(t)}</span></button>`).join('')}
+  <div class="hint">Ya da tarih ve saat seç</div><form class="shf" id="remf"><input type="datetime-local" id="remin" value="${localInput(r?.at||at(9,0,1))}" required><button class="pbtn">Kur</button></form>
+  ${r?`<button class="srow red" data-rt="0">${I('clear')}Hatırlatıcıyı kaldır</button>`:''}
+  <div class="hint">Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.</div>`,
+ async b=>{if(b.dataset.rt===undefined)return;const t=+b.dataset.rt;setRem(n,t);closeSheet();if(t){await askNotify();toast('Hatırlatıcı: '+fmtWhen(t))}});
+ $('#remf').onsubmit=async e=>{e.preventDefault();const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t);closeSheet();await askNotify();toast('Hatırlatıcı: '+fmtWhen(t))};
+}
+function checkRem(){if(!S?.rem)return;const now=Date.now();let ch=false;
+ for(const id in S.rem){const r=S.rem[id];if(r.done||r.at>now)continue;const n=note(id);r.done=true;ch=true;if(n&&!n.deletedAt)notify('Hatırlatıcı: '+(n.title||'Not'),plain(n).slice(0,120),'rem-'+id)}
+ if(ch){save();if(!cur)renderHome()}}
+
+/* ---------- görev atama ---------- */
+function members(n){const sp=n?.spaceId&&space(n.spaceId);return sp?sp.members:[]}
+function assignFrom(it,n){
+ const m=it.t.match(/@([\p{L}\p{N}._-]+)/u);if(!m){delete it.as;return}
+ const k=m[1].toLocaleLowerCase('tr');
+ const hit=members(n).find(e=>memberName(e).replace(' (sen)','').toLocaleLowerCase('tr').split(/\s+/).some(w=>w.startsWith(k))||e.split('@')[0].startsWith(k));
+ if(hit)it.as=hit;else delete it.as;
+}
+const mine=()=>me?SH.spaces.flatMap(sp=>liveSp(sp.id)).filter(n=>n.blocks.some(b=>b.type==='check'&&b.items.some(i=>i.as===me.email&&!i.d))):[];
+
+/* ---------- yorum ve tepki ---------- */
+const EMO=['👍','❤️','😂','✅','👀'];
+let social=null;
+function closeSocial(){if(social){social.u1&&social.u1();social.u2&&social.u2()}social=null}
+function openSocial(n){
+ closeSocial();if(!n.spaceId||!fs||!me)return;const base=`spaces/${n.spaceId}/notes/${n.id}`;const s=social={n,c:[],r:[],first:true};
+ s.u1=fs.collection(base+'/comments').orderBy('at').onSnapshot(q=>{
+  if(!s.first)q.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&d.by?.uid!==me.uid&&!ch.doc.metadata.hasPendingWrites)notify(d.by?.name+' yorum yaptı',d.text,'c-'+n.id)});
+  s.first=false;s.c=q.docs.map(d=>({id:d.id,...d.data()}));renderSocial()},e=>console.warn(e));
+ s.u2=fs.collection(base+'/reacts').onSnapshot(q=>{s.r=q.docs.map(d=>({id:d.id,...d.data()}));renderSocial()},e=>console.warn(e));
+ renderSocial();
+}
+function renderSocial(){
+ const el=$('#social');if(!el||!social)return;const s=social,mineR=s.r.find(r=>r.id===me.uid)?.e;
+ const draft=$('#cmt')?.value||'';
+ el.innerHTML=`<div class="reacts">${EMO.map(e=>{const who=s.r.filter(r=>r.e===e);return`<button class="rx ${mineR===e?'on':''}" data-rx="${e}" title="${esc(who.map(r=>r.name).join(', '))}">${e}${who.length?`<b>${who.length}</b>`:''}</button>`}).join('')}</div>
+  <div class="cmts"><div class="hint" style="padding:0">Yorumlar${s.c.length?' ('+s.c.length+')':''}</div>
+  ${s.c.map(c=>`<div class="cmt">${av(c.by?.email,c.by?.name)}<div><div class="cmeta"><b>${esc(c.by?.name||'?')}</b> ${ago(c.at)}${c.by?.uid===me.uid||space(s.n.spaceId)?.owner===me.uid?` <button class="cdel" data-cdel="${c.id}">Sil</button>`:''}</div><div class="ctext">${esc(c.text)}</div></div></div>`).join('')}
+  <form class="cform" id="cform"><input id="cmt" placeholder="Yorum yaz…" maxlength="1000" autocomplete="off" value="${esc(draft)}"><button class="pbtn">Gönder</button></form></div>`;
+ $('#cform').onsubmit=e=>{e.preventDefault();const v=$('#cmt').value.trim();if(!v)return;$('#cmt').value='';
+  fs.collection(`spaces/${s.n.spaceId}/notes/${s.n.id}/comments`).add({text:v,by:meRef(),at:Date.now()}).catch(x=>toast('Gönderilemedi: '+(x.code||'')))};
+}
+function socialClick(b){
+ if(!social)return false;const base=`spaces/${social.n.spaceId}/notes/${social.n.id}`;
+ if(b.dataset.rx){const ref=fs.doc(base+'/reacts/'+me.uid),mineR=social.r.find(r=>r.id===me.uid)?.e;
+  (mineR===b.dataset.rx?ref.delete():ref.set({e:b.dataset.rx,name:me.name,at:Date.now()})).catch(x=>toast('Olmadı: '+(x.code||'')));return true}
+ if(b.dataset.cdel){fs.doc(base+'/comments/'+b.dataset.cdel).delete().catch(x=>toast('Silinemedi: '+(x.code||'')));return true}
+ return false;
+}
+
+/* ---------- ekler: resim ve PDF ---------- */
+const fileCache={};
+const b2b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob)});
+const b64b=(s,m)=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m})};
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function shrink(file,maxB){
+ let bmp;try{bmp=await createImageBitmap(file)}catch(e){return file}
+ for(const [side,q] of [[1600,.8],[1280,.72],[1024,.65],[800,.6]]){
+  const k=Math.min(1,side/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(b&&b.size<=maxB)return b;
+ }
+ return null;
+}
+async function putFile(n,blob,meta){
+ const fid=uid()+uid();
+ if(n.spaceId)await fs.doc(`spaces/${n.spaceId}/files/${fid}`).set({data:await b2b64(blob),mime:meta.mime,name:meta.name,size:blob.size,by:meRef(),at:Date.now()});
+ else await blobPut(fid,blob);
+ fileCache[fid]=URL.createObjectURL(blob);return fid;
+}
+async function fileURL(n,fid){
+ if(fileCache[fid])return fileCache[fid];let blob=null;
+ try{if(n.spaceId){const d=await fs.doc(`spaces/${n.spaceId}/files/${fid}`).get();if(d.exists){const x=d.data();blob=b64b(x.data,x.mime)}}else blob=await blobGet(fid)}catch(e){}
+ return blob?(fileCache[fid]=URL.createObjectURL(blob)):null;
+}
+function pickFiles(){
+ const inp=document.createElement('input');inp.type='file';inp.accept='image/*,application/pdf';inp.multiple=true;
+ inp.onchange=()=>addFiles([...inp.files]);inp.click();
+}
+async function addFiles(list){
+ const n=cur;if(!n)return;const shared=!!n.spaceId,LIM=shared?700*1024:20*1048576;
+ for(const f of list){
+  const isImg=f.type.startsWith('image/'),isPdf=f.type==='application/pdf';
+  if(!isImg&&!isPdf){toast(f.name+': sadece resim ve PDF eklenebilir');continue}
+  let blob=f;
+  if(isImg&&(shared||f.size>1.5*1048576)){blob=await shrink(f,shared?600*1024:1.5*1048576);if(!blob){toast(f.name+' çok büyük');continue}}
+  if(blob.size>LIM){toast(`${f.name} çok büyük (${kb(blob.size)}). Ortak alanlarda dosya sınırı ${kb(LIM)}.`);continue}
+  toast(f.name+' ekleniyor…');
+  try{const fid=await putFile(n,blob,{mime:isImg?(blob.type||f.type):'application/pdf',name:f.name});
+   if(cur!==n)return;n.blocks.push({id:uid(),type:'file',fid,name:f.name,mime:isImg?'image':'pdf',size:blob.size});touch();renderBlocks();
+   $(`[data-bid="${n.blocks[n.blocks.length-1].id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}
+  catch(e){toast('Eklenemedi: '+(e.code||e.message||''))}
+ }
+}
+function fileHTML(b){return b.mime==='image'
+ ?`<div class="att"><img alt="${esc(b.name)}" data-fid="${b.fid}"><span class="attcap">${esc(b.name)} · ${kb(b.size||0)}</span></div>`
+ :`<a class="pdf" data-fid="${b.fid}" target="_blank" rel="noopener">${I('doc')}<span><b>${esc(b.name)}</b><small>PDF · ${kb(b.size||0)} · açmak için dokun</small></span></a>`}
+function wireFile(b,el,n){fileURL(n,b.fid).then(u=>{if(!u){const c=el.querySelector('.attcap,small');if(c)c.textContent+=' · dosya bulunamadı';return}
+ const img=el.querySelector('img');if(img){img.src=u;img.onclick=()=>window.open(u,'_blank')}const a=el.querySelector('a.pdf');if(a)a.href=u})}
 
 /* ---------- misc ---------- */
 let tt;function toast(m){$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3800)}
@@ -892,7 +1065,11 @@ document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.targ
  db=await idb();
  S=await kvGet('state');
  if(!S||!S.notes){S=seed();save()}
+ else if(S.seedV!==2){const old=['n1','n2','n3','n4','n5'],sd=seed();S.notes=S.notes.filter(n=>!old.includes(n.id));S.folders=S.folders.filter(f=>!['f1','f2','f3'].includes(f.id)||S.notes.some(n=>n.folderId===f.id));S.tags=S.tags.filter(t=>!['t1','t2','t3'].includes(t.id)||S.notes.some(n=>n.tagIds.includes(t.id)));
+  if(!S.folders.length)S.folders=sd.folders;if(!S.notes.length)S.notes=sd.notes;S.seedV=2;save()}
+ S.rem=S.rem||{};purgeOld();setInterval(checkRem,20000);setTimeout(checkRem,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
  renderMainShell();renderAll();route();initFB();
+ if(window.FB_EMU)window.__d={note,setRem,checkRem,trashed};
  if('serviceWorker'in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
  window.claude?.use?.('dictation').then(d=>{if(!d)return;dict=d;
   d.onFinal(({text})=>appendText(text));d.onPartial(({text})=>setPartial(text));

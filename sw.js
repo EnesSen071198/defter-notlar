@@ -1,5 +1,5 @@
 // Defter service worker: uygulama dosyalarını önbelleğe alır, çevrimdışı açılır.
-const CACHE = 'defter-v3';
+const CACHE = 'defter-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,4 +19,13 @@ self.addEventListener('fetch', e => {
   }
   // Ağ önce (güncel sürüm), çevrimdışıysa önbellek
   e.respondWith(fetch(req).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return res; }).catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
+});
+
+// Bildirime dokununca uygulamayı öne getir
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if ('focus' in c) return c.focus(); }
+    return self.clients.openWindow('./');
+  }));
 });
