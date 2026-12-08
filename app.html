@@ -1210,6 +1210,8 @@ function listenSpaces(){
   const sbg=$('#sheetbg');if(sbg?.dataset.members&&!(sbg.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))membersSheet(sbg.dataset.members);
  },e=>{console.warn(e);spacesUnsub=null;setTimeout(()=>{if(me&&!spacesUnsub)listenSpaces()},3000)});
 }
+function resubAll(){if(!fs||!me)return;for(const id in SH.subs){try{SH.subs[id]()}catch(e){}delete SH.subs[id]}SH.spaces.forEach(x=>subNotes(x.id));if(!spacesUnsub)listenSpaces()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resubAll()});
 function subNotes(sid){SH.subs[sid]=fs.collection('spaces/'+sid+'/notes').onSnapshot(ns=>onNotes(sid,ns),e=>{console.warn(e);delete SH.subs[sid];setTimeout(()=>{if(me&&!SH.subs[sid]&&SH.spaces.some(x=>x.id===sid))subNotes(sid)},2500)})}
 function onNotes(sid,ns){
  if(SH.ready?.[sid])ns.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites&&d.createdBy?.uid!==me?.uid&&!d.deletedAt&&d.created>Date.now()-6e5)notify((space(sid)?.name||'Ortak alan')+': '+(d.createdBy?.name||'Biri')+' not ekledi',d.title||'','n-'+ch.doc.id)});
