@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#1f2230" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Notiko">
+<meta name="apple-mobile-web-app-title" content="Notova">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
-<title>Notiko</title>
+<title>Notova</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -494,7 +494,7 @@ function seed(){
  const line=(a,b,c,d)=>Array.from({length:12},(_,i)=>[a+(c-a)*i/11,b+(d-b)*i/11,.5]);
  const circ=(cx,cy,r)=>Array.from({length:40},(_,i)=>{const a=i/39*Math.PI*2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r,.5]});
  return{seedV:4,rem:{},folders:[],tags:[],notes:[
-  {id:'w1',title:'Notiko’ya hoş geldin',folderId:'',tagIds:[],pinned:true,color:'y',created:now-H,updated:now-H,blocks:[
+  {id:'w1',title:'Notova’ya hoş geldin',folderId:'',tagIds:[],pinned:true,color:'y',created:now-H,updated:now-H,blocks:[
    {id:uid(),type:'text',text:'Birkaç ipucu, bitince bu notu silebilirsin:'},
    {id:uid(),type:'check',items:[{t:'+ ile yazı, liste, çizim ya da sesli not ekle',d:false},{t:'Bir nota uzun bas: sabitle, taşı, sil',d:false},{t:'Not ekranındaki Paylaş ile aileni ya da grubunu ekle',d:false},{t:'Zil simgesiyle hatırlatıcı kur, istersen Google Takvime ekle',d:false},{t:'Yazmayı bitirince sağ üstteki Bitti’ye bas',d:false}]}]},
   {id:'w2',title:'Alışveriş',folderId:'',tagIds:[],pinned:false,color:'g',created:now-3*H,updated:now-3*H,blocks:[
@@ -524,7 +524,7 @@ function renderSide(){
  const fl=S.folders.map(f=>V.edit?`<div class="edrow"><button class="dot" style="background:${f.color}" data-cyc="f:${f.id}" aria-label="Renk değiştir"></button><input value="${esc(f.name)}" data-ren="f:${f.id}"><button class="ib" data-del="f:${f.id}" aria-label="Sil">${I('trash')}</button></div>`:item('f:'+f.id,`<span class="dot" style="background:${f.color}"></span>`,f.name,cnt(n=>n.folderId===f.id))).join('');
  const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="Renk değiştir"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="Sil">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
  const th=ls.get('theme')||'auto';
- $('#side').innerHTML=`<div class="brand"><b></b>Notiko</div>
+ $('#side').innerHTML=`<div class="brand"><b></b>Notova</div>
   ${item('all',I('all'),'Tüm notlar',live().length)}${item('cal',I('cal'),'Takvim',calEvents(+d0(Date.now()),Date.now()+7*DAY).length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
   <div class="navh">Klasörler<button data-edit>${V.edit?'Bitti':'Düzenle'}</button></div>${fl}
   <form class="addf" data-add="f"><input placeholder="+ Yeni klasör" aria-label="Yeni klasör adı"></form>
@@ -828,7 +828,7 @@ const renderAll=()=>{renderSide();renderHome()};
 /* ---------- giriş sayfası ---------- */
 const LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><linearGradient id=\"lg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5b8cff\"/><stop offset=\"1\" stop-color=\"#9b5cff\"/></linearGradient></defs><rect width=\"512\" height=\"512\" fill=\"url(#lg)\"/><rect x=\"120\" y=\"110\" width=\"272\" height=\"300\" rx=\"56\" fill=\"#fff\"/><path d=\"M392 300v54a56 56 0 0 1-56 56h-54z\" fill=\"#ffd34d\"/><path d=\"M190 300v-80a40 40 0 0 1 80 0v34l26 28 40-56\" fill=\"none\" stroke=\"#6b6bff\" stroke-width=\"34\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
 function gate(state){const g=$('#gate');if(state==='hide'){g.hidden=true;return}g.hidden=false;
- const head=`<div class="glogo">${LOGO}</div><h1>Notiko</h1>`;
+ const head=`<div class="glogo">${LOGO}</div><h1>Notova</h1>`;
  if(state==='loading'){g.innerHTML=head+'<div class="spin" style="margin-top:20px"></div>';return}
  g.innerHTML=head+`<p class="gsub">Notların, listelerin ve ailenle ortak alanların. Hepsi tek yerde, hesabına bağlı.</p>
  <div class="gfeat"><div><i style="background:#e3edfb">${I('list')}</i>Liste, yazı, çizim ve sesle not</div><div><i style="background:#e1f4e8">${I('users')}</i>Ailenle, arkadaşlarınla ortak listeler</div><div><i style="background:#fff5d1">${I('bell')}</i>Hatırlatıcı ve Google Takvim</div></div>
@@ -850,7 +850,7 @@ async function pinSetup(){const a=await pinSheet('Kilit PIN’i','4-6 haneli bir
  S.lock=S.lock||{};S.lock.pin=await sha(a);save();toast('PIN kaydedildi');if(window.PublicKeyCredential&&!S.lock.cred)setTimeout(()=>bioSetup(true),300);return true}
 async function bioSetup(ask){try{
   if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.()))return ask?false:(toast('Bu cihazda parmak izi kullanılamıyor'),false);
-  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Notiko'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:me?.email||'notiko',displayName:me?.name||'Notiko'},
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Notova'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:me?.email||'notiko',displayName:me?.name||'Notova'},
    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
   S.lock.cred=b64u(c.rawId);save();toast('Parmak izi ile açma hazır');return true}catch(e){if(!ask)toast('Parmak izi ayarlanamadı');return false}}
 async function askUnlock(n){
@@ -1325,10 +1325,10 @@ async function createSpace(name){
  catch(e){return toast('Alan oluşturulamadı: '+(e.code||''))}
  V.f='s:'+ref.id;renderAll();setTimeout(()=>membersSheet(ref.id),150);
 }
-function inviteText(sp,email){return`${me.name} seni Notiko'daki "${sp.name}" ortak alanına ekledi. Uygulamayı aç ve ${email?email+' ':''}Google hesabınla giriş yap: ${APP_URL}`}
+function inviteText(sp,email){return`${me.name} seni Notova'daki "${sp.name}" ortak alanına ekledi. Uygulamayı aç ve ${email?email+' ':''}Google hesabınla giriş yap: ${APP_URL}`}
 async function shareInvite(sp,email){
  const text=inviteText(sp,email);
- if(navigator.share){try{await navigator.share({title:'Notiko',text});return}catch(e){if(e.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({title:'Notova',text});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);toast('Davet mesajı kopyalandı. WhatsApp’a yapıştırıp gönder.')}
  catch(e){const t=$('#invtext');if(t){t.hidden=false;t.value=text;t.select()}}
 }
@@ -1571,7 +1571,7 @@ async function loadState(key){
  if(S.seedV===2){const def=f=>(f.id==='g1'&&f.name==='Ev')||(f.id==='g2'&&f.name==='Okul');const gone=S.folders.filter(def).map(f=>f.id);
   S.folders=S.folders.filter(f=>!def(f));S.notes.forEach(n=>{if(gone.includes(n.folderId))n.folderId='';if(n.id==='w2'&&!n.color)n.color='g';if(n.id==='w3'&&!n.color)n.color='v'});
   if(V.f.startsWith('f:')&&gone.includes(V.f.slice(2)))V.f='all';S.seedV=3;save()}
- if(S.seedV===3){S.notes.forEach(n=>{if(n.id==='w1'&&/^(Defter’e|Notla’ya) hoş geldin$/.test(n.title))n.title='Notiko’ya hoş geldin'});S.seedV=4;save()}
+ if(S.seedV===3||S.seedV===4){S.notes.forEach(n=>{if(n.id==='w1'&&/^(Defter’e|Notla’ya|Notiko’ya) hoş geldin$/.test(n.title))n.title='Notova’ya hoş geldin'});S.seedV=5;save()}
  S.rem=S.rem||{};purgeOld();
 }
 function startApp(){

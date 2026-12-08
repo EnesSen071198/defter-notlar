@@ -7,7 +7,7 @@ import com.google.androidbrowserhelper.trusted.LauncherActivity;
 import com.google.androidbrowserhelper.trusted.TwaLauncher;
 
 /**
- * Notiko'yu mümkünse Chrome içinde açar. Samsung Internet gibi bazı tarayıcılar
+ * Notova'yı mümkünse Chrome içinde açar. Samsung Internet gibi bazı tarayıcılar
  * kendi "koyu mod"larında sayfanın açık renklerini zorla koyulaştırıyor; Chrome
  * sayfanın renk şemasına uyuyor. Chrome yoksa varsayılan tarayıcıya düşer.
  */

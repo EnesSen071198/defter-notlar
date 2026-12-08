@@ -1,4 +1,4 @@
-# Notiko
+# Notova
 
 Telefon öncelikli, minimal not alma uygulaması (PWA). Kurulum ve sunucu gerektirmez, notlar cihazda (IndexedDB) saklanır.
 
@@ -27,6 +27,6 @@ Telefon öncelikli, minimal not alma uygulaması (PWA). Kurulum ve sunucu gerekt
 - Ortak alanlar sadece `enessen071198.github.io` (ve localhost) üzerinde çalışır.
 
 ## Widget, kısayollar ve Google Takvim
-- **Android widget:** APK'yı kurduktan sonra ana ekranda boş yere basılı tut → Widget'lar → Notiko. "Sesle not al", "Yeni liste" ve "Yeni not" düğmeleri var.
+- **Android widget:** APK'yı kurduktan sonra ana ekranda boş yere basılı tut → Widget'lar → Notova. "Sesle not al", "Yeni liste" ve "Yeni not" düğmeleri var.
 - **Kısayollar:** Uygulama simgesine basılı tutunca Sesle yaz / Yeni liste / Yeni not çıkar (`?new=dict|check|text`).
 - **Google Takvim:** Hatırlatıcı ekranında "Kur ve Google Takvime ekle". Ayarlar'dan her hatırlatıcıda otomatik açılmasını seçebilirsin.
