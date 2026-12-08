@@ -1,0 +1,55 @@
+rules_version = '2';
+// Defter: ortak alan kuralları.
+// spaces/{id}: { name, color, owner (uid), members: [e-posta], roles: {e-posta: 'owner'|'edit'|'view'} }
+// spaces/{id}/notes/{id}: { title, blocks, createdBy {uid,name,email}, updatedBy {...}, created, updated }
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+
+    match /spaces/{spaceId} {
+      function isMember() { return signedIn() && myEmail() in resource.data.members; }
+      function isOwner() { return signedIn() && resource.data.owner == request.auth.uid; }
+
+      allow read: if isMember();
+
+      allow create: if signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members is list
+        && request.resource.data.members.size() <= 20
+        && myEmail() in request.resource.data.members
+        && request.resource.data.roles is map;
+
+      // Sahip her şeyi değiştirebilir (sahipliği devretmek hariç)
+      allow update: if (isOwner()
+          && request.resource.data.owner == resource.data.owner
+          && request.resource.data.members.size() <= 20
+          && myEmail() in request.resource.data.members)
+        // Üye alandan ayrılabilir: sadece kendini listeden çıkarır
+        || (isMember()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+          && request.resource.data.members == resource.data.members.removeAll([myEmail()]));
+
+      allow delete: if isOwner();
+
+      match /notes/{noteId} {
+        function space() { return get(/databases/$(database)/documents/spaces/$(spaceId)).data; }
+        function member() { return signedIn() && myEmail() in space().members; }
+        function canEdit() { return member() && space().roles.get(myEmail(), 'edit') != 'view'; }
+
+        allow read: if member();
+        allow create: if canEdit()
+          && request.resource.data.createdBy.uid == request.auth.uid;
+        allow update: if canEdit()
+          && request.resource.data.createdBy == resource.data.createdBy
+          && request.resource.data.updatedBy.uid == request.auth.uid;
+        allow delete: if canEdit();
+      }
+    }
+  }
+}

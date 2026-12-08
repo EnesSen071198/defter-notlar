@@ -20,3 +20,8 @@ Telefon öncelikli, minimal not alma uygulaması (PWA). Kurulum ve sunucu gerekt
 1. Repo ayarlarında **Settings → Pages → Branch: main / root** seç.
 2. `https://enessen071198.github.io/defter-notlar/` adresini telefonda aç.
 3. Android Chrome: menü → **Uygulamayı yükle**. iPhone Safari: Paylaş → **Ana Ekrana Ekle**.
+
+## Ortak alanlar (Firebase)
+- Google ile giriş, e-posta ile üye ekleme (Düzenler / Görür), kimin eklediği ve son düzenleyen görünür, anlık eşitleme.
+- Güvenlik kuralları: `firestore.rules`. Firebase Console → Firestore → Rules sekmesine yapıştırılıp yayınlanmalı.
+- Ortak alanlar sadece `enessen071198.github.io` (ve localhost) üzerinde çalışır.
