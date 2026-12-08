@@ -397,6 +397,9 @@ h1{font-size:30px;margin-top:6px}
 .card.drag{pointer-events:none;opacity:.96;transition:none;cursor:grabbing}
 .dropon{outline:2px solid var(--hot);outline-offset:2px;background:color-mix(in srgb,var(--hot) 18%,var(--soft))!important}
 .syncrow{font-size:14px;align-items:flex-start}.syncrow span{flex:1;color:var(--mute)}
+.shrow{margin-top:8px;background:linear-gradient(135deg,#dff4e6,#dcf3f3)}
+:root[data-theme=dark] .shrow{background:linear-gradient(135deg,color-mix(in srgb,#7cc49a 26%,#232634),color-mix(in srgb,#78c2e2 20%,#232634))}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .shrow{background:linear-gradient(135deg,color-mix(in srgb,#7cc49a 26%,#232634),color-mix(in srgb,#78c2e2 20%,#232634))}}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -726,8 +729,10 @@ function quickSheet(){
  sheet(`<h4>Yeni not</h4><div class="qgrid">
   <button class="qbtn" data-q="text">${I('text')}Yazı</button><button class="qbtn" data-q="check">${I('list')}Liste</button><button class="qbtn" data-q="draw">${I('pen')}Çizim</button>
   <button class="qbtn" data-q="rec">${I('rec')}Ses kaydı</button><button class="qbtn hot" data-q="dict">${I('mic')}Sesle yaz</button><button class="qbtn" data-q="ocr">${I('scan')}Fotoğraftan yazı</button></div>
-  <button class="srow tplrow" data-q="tpl">${I('tpl')}Şablondan başla<span class="chk">${TPL.length} şablon ›</span></button>`,
- b=>{const t=b.dataset.q;if(!t)return;if(t==='tpl')return tplSheet();closeSheet();
+  <button class="srow tplrow" data-q="tpl">${I('tpl')}Şablondan başla<span class="chk">${TPL.length} şablon ›</span></button>
+  <button class="srow tplrow shrow" data-q="space">${I('users')}Ortak alan oluştur ve davet et<span class="chk">›</span></button>
+  ${me?SH.spaces.filter(canEdit).map(sp=>`<button class="srow" data-qs="${sp.id}">${I('users')}${esc(sp.name)} alanına not ekle<span class="chk">${sp.members.length} kişi</span></button>`).join(''):''}`,
+ b=>{if(b.dataset.qs){closeSheet();V.f='s:'+b.dataset.qs;renderAll();return newNote('text',true)}const t=b.dataset.q;if(!t)return;if(t==='tpl')return tplSheet();if(t==='space')return spaceNewSheet();closeSheet();
   if(t==='ocr'){newNote('text',false);return ocrInto(cur)}
   newNote(t==='check'||t==='draw'?t:'text',t==='text'||t==='blank');
   if(t==='dict')toggleDict();else if(t==='rec')startRec();});
@@ -1301,6 +1306,12 @@ function sharedHint(){
  if(fbState==='out')return`<button class="gbtn" data-signin style="margin:4px 6px">${GLOGO}Google ile devam et</button><div class="hint">Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.</div>`;
  return'';
 }
+function spaceNewSheet(){if(!me){closeSheet();return signIn()}
+ sheet(`<h4>Yeni ortak alan</h4><div class="hint">Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.</div>
+ <form class="shf" id="spf"><input id="spn" placeholder="Alan adı (ör. Ev, Tatil planı)" maxlength="40" autocomplete="off" required><button class="pbtn">Oluştur</button></form>
+ <div class="repc">${['Ev','Aile','Arkadaşlar','Tatil planı','İş'].map(x=>`<button data-spn="${x}">${x}</button>`).join('')}</div>`,
+ b=>{if(b.dataset.spn){$('#spn').value=b.dataset.spn;$('#spn').focus()}});
+ $('#spf').onsubmit=e=>{e.preventDefault();const v=$('#spn').value.trim();if(!v)return;closeSheet();createSpace(v)};setTimeout(()=>$('#spn')?.focus(),150)}
 async function createSpace(name){
  if(!me)return signIn();
  const ref=fs.collection('spaces').doc();
