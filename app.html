@@ -402,6 +402,7 @@ h1{font-size:30px;margin-top:6px}
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .shrow{background:linear-gradient(135deg,color-mix(in srgb,#7cc49a 26%,#232634),color-mix(in srgb,#78c2e2 20%,#232634))}}
 .fcols{display:flex;gap:10px;flex-wrap:wrap;padding:4px 10px 10px}.fcols button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}.fcols button.on{border-color:var(--ink)}
 .sheet .hint .i{width:14px;height:14px;vertical-align:-2px}
+.rnh{cursor:pointer;display:flex;align-items:center;gap:10px}.rnh .i{width:20px;height:20px;color:var(--mute);flex:none}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -587,7 +588,8 @@ function renderHome(){
  const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
  const chips=`<div class="chips" id="chips">${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
  const sc=fbState==='out'&&V.f==='all'&&!q?`<div class="signcard" id="signcard"><div class="stx"><b>Ailenle ve arkadaşlarınla ortak not</b><span>Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.</span></div><button class="gbtn" data-signin>${GLOGO}Google ile devam et</button></div>`:'';
- $('#home').innerHTML=`${chips}<h1>${esc(title)}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?'Ad, üyeler ve davet':'Üyeler ve davet'}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span><button class="pill" data-cedit="${V.f}">${I('pen')}Düzenle ya da sil</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
+ const rn=sp?'s:'+sp.id:/^[ft]:/.test(V.f)?V.f:'';
+ $('#home').innerHTML=`${chips}<h1${rn?` class="rnh" data-rn="${rn}"`:''}>${esc(title)}${rn?I('pen'):''}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?'Ad, üyeler ve davet':'Üyeler ve davet'}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span><button class="pill" data-cedit="${V.f}">${I('pen')}Düzenle ya da sil</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
  $('#chips .on')?.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 /* ---------- takvim ---------- */
@@ -699,7 +701,7 @@ function renderMainShell(){
   grids.forEach(g=>[...g.querySelectorAll('.card[data-open]')].forEach(c=>{const n=note(c.dataset.open);if(!n)return;const np=base-(i++)*1000;
    const pin=g.dataset.sec==='pin'?true:g.dataset.sec==='rest'?false:n.pinned;if(n.pos!==np||n.pinned!==pin){n.pos=np;n.pinned=pin;if(n.spaceId)shWrite(n,true)}}));
   save();renderAll()}
- let clp=null;home.addEventListener('pointerdown',e=>{const ch=e.target.closest('#chips [data-f^="f:"],#chips [data-f^="t:"]');if(!ch)return;lpFired=false;clp=setTimeout(()=>{lpFired=true;navigator.vibrate?.(12);catSheet(ch.dataset.f)},520)});
+ let clp=null;home.addEventListener('pointerdown',e=>{const ch=e.target.closest('#chips [data-f^="f:"],#chips [data-f^="t:"],#chips [data-f^="s:"]');if(!ch)return;lpFired=false;clp=setTimeout(()=>{lpFired=true;navigator.vibrate?.(12);const k=ch.dataset.f;k[0]==='s'?spaceRename(k.slice(2)):catSheet(k)},520)});
  ['pointerup','pointercancel','pointerleave'].forEach(t=>home.addEventListener(t,()=>clearTimeout(clp)));home.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)clearTimeout(clp)});
  home.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY},true);
  home.addEventListener('pointerdown',e=>{if(e.button>0)return;const c=e.target.closest('[data-open]');if(!c)return;lpFired=false;sx=px=e.clientX;sy=py=e.clientY;c.classList.add('press');const pid=e.pointerId;
@@ -713,7 +715,7 @@ function renderMainShell(){
  let swx=0,swy=0;home.addEventListener('touchstart',e=>{swx=e.touches[0].clientX;swy=e.touches[0].clientY},{passive:true});
  home.addEventListener('touchend',e=>{if(V.f!=='cal')return;const dx=e.changedTouches[0].clientX-swx,dy=e.changedTouches[0].clientY-swy;if(Math.abs(dx)>70&&Math.abs(dy)<50)calNav(dx<0?1:-1)},{passive:true});
  home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open)}});
- home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;const ce=e.target.closest('[data-cedit]');if(ce)return catSheet(ce.dataset.cedit);const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
+ home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;const ce=e.target.closest('[data-cedit]');if(ce)return catSheet(ce.dataset.cedit);const rn=e.target.closest('[data-rn]');if(rn)return rn.dataset.rn[0]==='s'?spaceRename(rn.dataset.rn.slice(2)):catSheet(rn.dataset.rn);const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
   const f=e.target.closest('[data-f]');if(f){if(lpFired){lpFired=false;return}V.f=f.dataset.f;renderAll();return}
   const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}if(V.f==='trash')return trashSheet(note(c.dataset.open));openNote(c.dataset.open)});
 }
@@ -1324,6 +1326,9 @@ function catSheet(key){const[k,id]=key.split(':'),o=(k==='f'?folder:tag)(id);if(
    if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
    V.f='all';save();closeSheet();renderAll();toast(nm+' silindi')}});
  $('#catf').onsubmit=e=>{e.preventDefault();const v=$('#catn').value.trim();if(!v)return;o.name=v;save();closeSheet();renderAll();toast('Kaydedildi')}}
+function spaceRename(sid){const sp=space(sid);if(!sp)return;if(sp.owner!==me?.uid)return toast('Alanın adını sadece kuran kişi ('+(sp.ownerName||'sahibi')+') değiştirebilir');
+ sheet(`<h4>Alanın adı</h4><form class="shf" id="srf"><input id="srn" value="${esc(sp.name)}" maxlength="40" required><button class="pbtn">Kaydet</button></form><button class="srow" data-mem>${I('users')}Üyeler ve davet</button>`,b=>{if('mem'in b.dataset)membersSheet(sid)});
+ $('#srf').onsubmit=e=>{e.preventDefault();const v=$('#srn').value.trim();if(!v)return;closeSheet();fs.doc('spaces/'+sid).update({name:v}).then(()=>toast('Alan adı kaydedildi')).catch(x=>toast('Kaydedilemedi: '+(x.code||'')))};setTimeout(()=>{const i=$('#srn');i?.focus();i?.select()},150)}
 function spaceNewSheet(){if(!me){closeSheet();return signIn()}
  sheet(`<h4>Yeni ortak alan</h4><div class="hint">Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.</div>
  <form class="shf" id="spf"><input id="spn" placeholder="Alan adı (ör. Ev, Tatil planı)" maxlength="40" autocomplete="off" required><button class="pbtn">Oluştur</button></form>
