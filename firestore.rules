@@ -7,6 +7,12 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Kişisel notlar (bulut eşitleme): herkes yalnız kendi klasörünü okur/yazar.
+    // users/{uid}/notes/{id}, users/{uid}/meta/main, users/{uid}/files/{id}
+    match /users/{userId}/{rest=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
     function signedIn() {
       return request.auth != null
         && request.auth.token.email is string

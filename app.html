@@ -391,6 +391,11 @@ h1{font-size:30px;margin-top:6px}
 #ctyp button{display:flex;align-items:center;gap:6px}#ctyp .i{width:16px;height:16px}
 .pbtn.wide{width:calc(100% - 4px);margin:6px 2px 4px;padding:13px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px}
 @media(min-width:781px){.calh,.seg{margin-left:0}.calb{margin:0}.mc{min-height:110px}.cchip{font-size:12px;padding:3px 6px}}
+
+.card.lift{z-index:30;box-shadow:0 18px 40px -14px rgb(0 0 0/.45);transition:none}
+.card.drag{pointer-events:none;opacity:.96;transition:none;cursor:grabbing}
+.dropon{outline:2px solid var(--hot);outline-offset:2px;background:color-mix(in srgb,var(--hot) 18%,var(--soft))!important}
+.syncrow{font-size:14px;align-items:flex-start}.syncrow span{flex:1;color:var(--mute)}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -462,7 +467,8 @@ const blobDel=k=>{delete mem[k];return db?tx('blobs','readwrite',s=>s.delete(k))
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 let S=null,saveT=null,KEY='state',started=false;
-const save=()=>{clearTimeout(saveT);const el=$('#saved');if(el)el.textContent='Kaydediliyor…';if(!S||!KEY)return;const k=KEY,snap=S;saveT=setTimeout(async()=>{await kvSet(k,JSON.parse(JSON.stringify(snap)));const e=$('#saved');if(e)e.textContent=db?'Cihaza kaydedildi':'Geçici kayıt'},350)};
+const saveQuiet=()=>{if(!S||!KEY)return;const k=KEY,snap=S;clearTimeout(saveQ);saveQ=setTimeout(()=>kvSet(k,JSON.parse(JSON.stringify(snap))),300)};let saveQ=null;
+const save=()=>{cloudKick();clearTimeout(saveT);const el=$('#saved');if(el)el.textContent='Kaydediliyor…';if(!S||!KEY)return;const k=KEY,snap=S;saveT=setTimeout(async()=>{await kvSet(k,JSON.parse(JSON.stringify(snap)));const e=$('#saved');if(e)e.textContent=db?'Cihaza kaydedildi':'Geçici kayıt'},350)};
 
 /* ---------- sample data ---------- */
 function seed(){
@@ -556,12 +562,12 @@ function renderHome(){
  document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(V.f==='cal'?'cal':'home')));
  if(V.f==='cal')return renderCal();
  const q=V.q.trim().toLocaleLowerCase('tr');
- let list=live().sort((a,b)=>b.updated-a.updated);
+ const ord=n=>n.pos??n.updated;let list=live().sort((a,b)=>ord(b)-ord(a));
  let title='Tüm notlar',sub='',bar='',sp=null;
  if(V.f==='pinned'){list=list.filter(n=>n.pinned);title='Sabitlenenler'}
  else if(V.f.startsWith('f:')){const f=folder(V.f.slice(2));title=f?.name||'';list=list.filter(n=>n.folderId===f?.id)}
  else if(V.f.startsWith('t:')){const t=tag(V.f.slice(2));title='#'+(t?.name||'');list=list.filter(n=>n.tagIds.includes(t?.id))}
- else if(V.f.startsWith('s:')){sp=space(V.f.slice(2));if(!sp){V.f='all';return renderHome()}title=sp.name;list=liveSp(sp.id).sort((a,b)=>b.updated-a.updated)}
+ else if(V.f.startsWith('s:')){sp=space(V.f.slice(2));if(!sp){V.f='all';return renderHome()}title=sp.name;list=liveSp(sp.id).sort((a,b)=>ord(b)-ord(a))}
  else if(V.f==='trash'){title='Çöp kutusu';list=trashed().sort((a,b)=>b.deletedAt-a.deletedAt)}
  else if(V.f==='rem'){title='Hatırlatıcılar';list=Object.keys(S.rem||{}).map(note).filter(n=>n&&!n.deletedAt).sort((a,b)=>rem(a.id).at-rem(b.id).at)}
  else if(V.f==='mine'){title='Bana atananlar';list=mine()}
@@ -569,8 +575,8 @@ function renderHome(){
  const pinned=(V.f==='all'||sp)&&!q?list.filter(n=>n.pinned):[];
  const rest=(V.f==='all'||sp)&&!q?list.filter(n=>!n.pinned):list;
  sub=q?`“${esc(V.q)}” için ${list.length} sonuç`:`${list.length} not`;
- const sec=(h,arr)=>arr.length?`${h?`<h2>${h}</h2>`:''}<div class="grid">${arr.map(cardHTML).join('')}</div>`:'';
- const body=list.length?sec(pinned.length?I('pin')+'Sabitlenmiş':'',pinned)+sec(pinned.length?'Son notlar':'',rest)
+ const sec=(h,arr,k)=>arr.length?`${h?`<h2>${h}</h2>`:''}<div class="grid" data-sec="${pinned.length?k:''}">${arr.map(cardHTML).join('')}</div>`:'';
+ const body=list.length?sec(pinned.length?I('pin')+'Sabitlenmiş':'',pinned,'pin')+sec(pinned.length?'Diğer notlar':'',rest,'rest')
   :`<div class="empty">${q?'Eşleşen not yok. Başka bir kelime dene.':(V.f==='trash'?'Çöp kutusu boş. Silinen notlar 30 gün burada kalır.':V.f==='rem'?'Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.':V.f==='mine'?'Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.':sp?'Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.':'Burada henüz not yok. + ile hemen bir not oluştur.')}</div>`;
  const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
  const chips=`<div class="chips" id="chips">${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
@@ -666,13 +672,37 @@ function renderMainShell(){
  $('#q').oninput=e=>{V.q=e.target.value;if(V.f==='cal'){V.f='all';renderSide()}renderHome()};
  $('#newBtn').onclick=quickSheet;$('#meBtn')&&($('#meBtn').onclick=settingsSheet);
  const home=$('#home');let lp=null,lpFired=false,sx=0,sy=0;
- home.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-open]');if(!c)return;lpFired=false;sx=e.clientX;sy=e.clientY;c.classList.add('press');
-  lp=setTimeout(()=>{lpFired=true;c.classList.remove('press');navigator.vibrate?.(12);(V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open))},480)});
+ /* sürükle-bırak: basılı tut, sonra kaydır */
+ let dr=null,px=0,py=0;
+ const canDrag=c=>c.classList.contains('card')&&!V.q.trim()&&!['trash','rem','mine','cal'].includes(V.f)&&!(V.f.startsWith('s:')&&!canEdit(space(V.f.slice(2))));
+ const menuFor=id=>V.f==='trash'?trashSheet(note(id)):noteMenu(id);
+ const place=()=>{const c=dr.c;c.style.transform='';const r=c.getBoundingClientRect();c.style.transform=`translate(${px-dr.gx-r.left}px,${py-dr.gy-r.top}px) scale(1.04)`};
+ function lift(c,pid,moved){lpFired=true;c.classList.remove('press');navigator.vibrate?.(12);const r=c.getBoundingClientRect();
+  dr={c,id:c.dataset.open,lx:px,ly:py,gx:px-r.left,gy:py-r.top,moved:false,chip:null};c.classList.add('lift');try{home.setPointerCapture(pid)}catch(e){}
+  dr.iv=setInterval(()=>{if(!dr?.moved)return;const m=$('#main');if(py<120)m.scrollBy(0,-14);else if(py>innerHeight-140)m.scrollBy(0,14);else return;place()},30);if(moved)dmove()}
+ function dmove(){if(!dr.moved){if(Math.hypot(px-dr.lx,py-dr.ly)<8)return;dr.moved=true;dr.c.classList.add('drag')}
+  place();const el=document.elementFromPoint(px,py);
+  const chip=el?.closest('#chips [data-f^="f:"],#side [data-f^="f:"]');if(dr.chip!==chip){dr.chip?.classList.remove('dropon');chip?.classList.add('dropon');dr.chip=chip}
+  const t=el?.closest('.card[data-open]');if(!t||t===dr.c||!t.parentNode.classList.contains('grid'))return;
+  const c=dr.c;if(t.parentNode===c.parentNode&&[...t.parentNode.children].indexOf(c)<[...t.parentNode.children].indexOf(t))t.after(c);else t.before(c);place()}
+ function dend(commit){const d=dr;dr=null;clearInterval(d.iv);d.c.classList.remove('lift','drag');d.c.style.transform='';d.chip?.classList.remove('dropon');
+  if(!d.moved){if(commit)menuFor(d.id);return}if(!commit){renderHome();return}
+  const n0=note(d.id);
+  if(d.chip&&n0&&!n0.spaceId){const fid=d.chip.dataset.f.slice(2);n0.folderId=fid;save();renderAll();return toast('“'+(n0.title||'Not')+'” '+(folder(fid)?.name||'klasör')+' klasörüne taşındı')}
+  const base=Date.now(),grids=[...home.querySelectorAll('.grid')];let i=0;
+  grids.forEach(g=>[...g.querySelectorAll('.card[data-open]')].forEach(c=>{const n=note(c.dataset.open);if(!n)return;const np=base-(i++)*1000;
+   const pin=g.dataset.sec==='pin'?true:g.dataset.sec==='rest'?false:n.pinned;if(n.pos!==np||n.pinned!==pin){n.pos=np;n.pinned=pin;if(n.spaceId)shWrite(n,true)}}));
+  save();renderAll()}
+ home.addEventListener('pointerdown',e=>{if(e.button>0)return;const c=e.target.closest('[data-open]');if(!c)return;lpFired=false;sx=px=e.clientX;sy=py=e.clientY;c.classList.add('press');const pid=e.pointerId;
+  lp=setTimeout(()=>{if(canDrag(c))lift(c,pid);else{lpFired=true;c.classList.remove('press');navigator.vibrate?.(12);menuFor(c.dataset.open)}},480)});
  const cancel=()=>{clearTimeout(lp);home.querySelectorAll('.press').forEach(x=>x.classList.remove('press'))};
- home.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel()});
+ home.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(dr)return dmove();
+  const far=Math.hypot(px-sx,py-sy);if(far>6&&e.pointerType==='mouse'&&e.buttons===1){const c=e.target.closest('[data-open]');if(c&&canDrag(c)&&home.querySelector('.press')){cancel();lift(c,e.pointerId,true);return}}
+  if(far>10)cancel()});
+ home.addEventListener('touchmove',e=>{if(dr)e.preventDefault()},{passive:false});
+ home.addEventListener('pointerup',()=>{cancel();if(dr)dend(true)});home.addEventListener('pointercancel',()=>{cancel();if(dr)dend(dr.moved)});home.addEventListener('pointerleave',()=>{if(!dr)cancel()});
  let swx=0,swy=0;home.addEventListener('touchstart',e=>{swx=e.touches[0].clientX;swy=e.touches[0].clientY},{passive:true});
  home.addEventListener('touchend',e=>{if(V.f!=='cal')return;const dx=e.changedTouches[0].clientX-swx,dy=e.changedTouches[0].clientY-swy;if(Math.abs(dx)>70&&Math.abs(dy)<50)calNav(dx<0?1:-1)},{passive:true});
- home.addEventListener('pointerup',cancel);home.addEventListener('pointercancel',cancel);home.addEventListener('pointerleave',cancel);
  home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open)}});
  home.addEventListener('click',e=>{if(V.f==='cal'&&calClick(e))return;const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
   const f=e.target.closest('[data-f]');if(f){V.f=f.dataset.f;renderAll();return}
@@ -747,6 +777,7 @@ function settingsSheet(){
   <div class="pals">${PALS.map(([k,l,h,bg])=>`<button data-pal="${k}" class="${(ls.get('pal')||'kum')===k?'on':''}"><i style="background:linear-gradient(135deg,${h},${bg})"></i>${l}</button>`).join('')}</div>
   <div class="hint">Bildirimler</div>
   ${!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div>':Notification.permission==='denied'?'<div class="hint">Tarayıcı ayarlarından kapatılmış. Site ayarlarından izin verebilirsin.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
+  <div class="hint">Bulut eşitleme</div><div class="srow syncrow">${I('up')}<span id="syncst">${syncLine()}</span></div>
   <div class="hint">Not kilidi</div>
   <button class="srow" data-s="pin">${I('lock')}${S.lock?.pin?'PIN’i değiştir':'Kilit PIN’i belirle'}</button>
   ${S.lock?.pin&&window.PublicKeyCredential?`<button class="srow" data-s="bio">${I('finger')}Parmak izi ile aç<span class="chk">${S.lock.cred?'Açık':'Kapalı'}</span></button>`:''}
@@ -884,9 +915,9 @@ function newNote(type='text',focusTitle=true,tpl){
  const blk=type==='check'?{type,items:[{t:'',d:false}]}:type==='draw'?{type,h:1000,strokes:[]}:{type:'text',text:''};
  if(V.f.startsWith('s:')){const sid=V.f.slice(2);if(!canEdit(space(sid)))return toast('Bu alanda sadece görüntüleme yetkin var');
   if(blk.items)blk.items[0].by=me.name;
-  const n=normNote({id:uid()+uid(),spaceId:sid,color:tpl?.color||rcol(),title:tpl?.title||'',blocks:tpl?tplBlocks(tpl):[{id:uid(),...blk}],createdBy:meRef(),updatedBy:meRef()});
+  const n=normNote({id:uid()+uid(),pos:Date.now(),spaceId:sid,color:tpl?.color||rcol(),title:tpl?.title||'',blocks:tpl?tplBlocks(tpl):[{id:uid(),...blk}],createdBy:meRef(),updatedBy:meRef()});
   (SH.notes[sid]=SH.notes[sid]||[]).push(n);shWrite(n,true);openNote(n.id,focusTitle);if(type==='check')$('.ck input[type=text]')?.focus();return}
- const n={id:uid(),title:tpl?.title||'',folderId:fid,tagIds:tid,pinned:V.f==='pinned',color:tpl?.color||rcol(),created:Date.now(),updated:Date.now(),blocks:tpl?tplBlocks(tpl):[{id:uid(),...blk}]};
+ const n={id:uid(),pos:Date.now(),title:tpl?.title||'',folderId:fid,tagIds:tid,pinned:V.f==='pinned',color:tpl?.color||rcol(),created:Date.now(),updated:Date.now(),blocks:tpl?tplBlocks(tpl):[{id:uid(),...blk}]};
  S.notes.push(n);save();openNote(n.id,focusTitle);
  if(type==='check')$('.ck input[type=text]')?.focus();
 }
@@ -989,7 +1020,7 @@ function renderBlocks(){
   if(b.type==='draw')ctrls[b.id]=drawCtl(b,el.querySelector('.draw'));
   if(b.type==='file')wireFile(b,el,cur);
   if(b.type==='audio'){const t=el.querySelector('.tr');autosize(t);t.oninput=()=>{b.transcript=t.value;autosize(t);touch()};
-   blobGet(b.blobId).then(bl=>{if(bl)el.querySelector('audio').src=URL.createObjectURL(bl);else el.querySelector('small').textContent+=' · ses dosyası bu cihazda yok'})}
+   blobGet(b.blobId).then(bl=>bl||cloudBlob(b.blobId)).then(bl=>{if(bl)el.querySelector('audio').src=URL.createObjectURL(bl);else el.querySelector('small').textContent+=' · ses dosyası bu cihazda yok'})}
  });
  if(isRO())$('#blocks').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);
 }
@@ -1137,7 +1168,7 @@ function normNote(d){
 }
 function serialize(n){
  const blocks=n.blocks.filter(b=>b.type!=='audio').map(b=>b.type==='draw'?{...b,strokes:b.strokes.map(s=>{const{pts,...r}=s;return{...r,p:pts.flat().map(v=>Math.round(v*10)/10)}})}:b);
- return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy,deletedAt:n.deletedAt||null}));
+ return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy,deletedAt:n.deletedAt||null,pos:n.pos??null}));
 }
 async function initFB(){
  if(!FB_OK)return;
@@ -1150,8 +1181,8 @@ async function initFB(){
   auth.getRedirectResult().catch(e=>toast('Giriş tamamlanamadı: '+(e.code||'')));
   auth.onAuthStateChanged(async u=>{
    if(u&&u.email){me={uid:u.uid,name:u.displayName||u.email.split('@')[0],email:u.email.toLowerCase()};fbState='in';
-    if(KEY!=='u:'+u.uid){clearTimeout(saveT);await loadState('u:'+u.uid)}gate('hide');startApp();listenSpaces()}
-   else{me=null;fbState='out';stopShared();if(cur){cur=null;ctrls={};$('#edroot').innerHTML=''}closeSheet();clearTimeout(saveT);S=null;KEY=null;if(started)$('#home').innerHTML='';gate('out')}
+    if(KEY!=='u:'+u.uid){clearTimeout(saveT);await loadState('u:'+u.uid)}gate('hide');startApp();listenSpaces();cloudStart()}
+   else{cloudStop();me=null;fbState='out';stopShared();if(cur){cur=null;ctrls={};$('#edroot').innerHTML=''}closeSheet();clearTimeout(saveT);S=null;KEY=null;if(started)$('#home').innerHTML='';gate('out')}
   });
  }catch(e){console.warn(e);fbState='error';gate('error')}
 }
@@ -1194,6 +1225,56 @@ function shWrite(n,now){
 }
 function flushW(n){if(n&&pendingW[n.id]){clearTimeout(pendingW[n.id]);delete pendingW[n.id];shWrite(n,true)}}
 function delShared(n){SH.notes[n.spaceId]=(SH.notes[n.spaceId]||[]).filter(x=>x!==n);clearTimeout(pendingW[n.id]);delete pendingW[n.id];fs.doc(`spaces/${n.spaceId}/notes/${n.id}`).delete().catch(e=>toast('Silinemedi: '+(e.code||'')))}
+/* ---------- bulut eşitleme: kişisel notlar users/{uid}/... ---------- */
+const CS={on:false,first:false,unN:null,unM:null,t:null,err:'',at:0};
+const hsh=str=>{let h=5381;for(let i=0;i<str.length;i++)h=(h*33^str.charCodeAt(i))>>>0;return h.toString(36)+'.'+str.length};
+const strokesOut=b=>b.type==='draw'?{...b,strokes:(b.strokes||[]).map(s=>{const{pts,...r}=s;return{...r,p:(pts||[]).flat().map(v=>Math.round(v*10)/10)}})}:b;
+const strokesIn=b=>b.type==='draw'?{...b,strokes:(b.strokes||[]).map(s=>{if(s.pts)return s;const{p,...r}=s,pts=[];for(let i=0;i<(p||[]).length;i+=3)pts.push([p[i],p[i+1],p[i+2]]);return{...r,pts}})}:b;
+function pSer(n){return JSON.parse(JSON.stringify({title:n.title||'',blocks:n.blocks.map(strokesOut),pinned:!!n.pinned,color:n.color||'',created:n.created||0,updated:n.updated||0,pos:n.pos??null,folderId:n.folderId||'',tagIds:n.tagIds||[],locked:!!n.locked,deletedAt:n.deletedAt||null}))}
+const pH=n=>hsh(JSON.stringify(pSer(n)));
+function pDe(id,d){const{u,gone,...x}=d;const n={...x,id,blocks:(x.blocks||[]).map(strokesIn),tagIds:x.tagIds||[]};if(n.pos==null)delete n.pos;if(!n.deletedAt)delete n.deletedAt;if(!n.locked)delete n.locked;return n}
+const metaH=()=>JSON.stringify([S.folders,S.tags,S.rem||{}]);
+const uref=p=>fs.doc(`users/${me.uid}/${p}`);
+function cloudStop(){CS.unN&&CS.unN();CS.unM&&CS.unM();CS.unN=CS.unM=null;CS.on=false;CS.first=false;CS.mFirst=false;clearTimeout(CS.t)}
+function cloudErr(e){console.warn(e);CS.err=e.code==='permission-denied'?'rules':(e.code||'hata');renderSync()}
+function renderSync(){const el=$('#syncst');if(el)el.innerHTML=syncLine()}
+function syncLine(){if(!me)return'Giriş yapınca notların buluta eşitlenir.';if(CS.err==='rules')return'Bulut henüz açılmadı (Firebase kuralları yayınlanmalı). Notlar şimdilik bu cihazda.';
+ if(CS.err)return'Eşitlenemedi ('+esc(CS.err)+'). İnternet gelince tekrar denenecek.';if(!CS.first)return'Bağlanıyor…';
+ return'Açık · tüm cihazlarında aynı notlar'+(CS.at?' · son eşitleme '+new Date(CS.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'')}
+function cloudStart(){cloudStop();if(!fs||!me||!S)return;CS.on=true;CS.err='';S.cloud=S.cloud||{};S.cloudU=S.cloudU||{};S.cloudF=S.cloudF||{};const uidNow=me.uid,mine=()=>CS.on&&me?.uid===uidNow&&S;
+ CS.unN=fs.collection(`users/${uidNow}/notes`).onSnapshot(qs=>{if(!mine())return;let ch=false;
+  const server=!qs.metadata.fromCache;
+  if(server&&!CS.first&&S.fresh&&qs.size){const ids=new Set(qs.docs.filter(d=>!d.data().gone).map(d=>d.id));S.notes=S.notes.filter(n=>ids.has(n.id)||(n.updated||0)>S.fresh);ch=true}
+  qs.docChanges().forEach(c=>{if(c.type==='removed'||c.doc.metadata.hasPendingWrites)return;const id=c.doc.id,d=c.doc.data(),l=S.notes.find(x=>x.id===id),u=d.u||0;
+   if(u<=(S.cloudU[id]||0))return;S.cloudU[id]=u;
+   if(d.gone){if(l&&cur!==l){S.notes=S.notes.filter(x=>x!==l);ch=true}delete S.cloud[id];return}
+   const nn=pDe(id,d);S.cloud[id]=pH(nn);
+   if(!l){S.notes.push(nn);ch=true;return}
+   if(pH(l)===S.cloud[id])return;
+   const ae=document.activeElement;if(cur===l&&ae&&$('#ed')?.contains(ae)&&/INPUT|TEXTAREA/.test(ae.tagName)){S.cloud[id]='';return}
+   for(const k in l)if(k!=='id'&&!k.startsWith('_'))delete l[k];Object.assign(l,nn);ch=true;
+   if(cur===l){$('#ttl')&&($('#ttl').value=l.title);renderBlocks();setEdCol(l)}});
+  if(server){CS.at=Date.now();CS.err=''}
+  if(ch){saveQuiet();if(!cur)renderAll();else renderSide()}
+  if(server&&!CS.first){CS.first=true;S.fresh=0;cloudPush()}renderSync();
+ },cloudErr);
+ const applyMeta=(d,first)=>{if(first&&!S.metaU){const un=(a,b)=>[...a,...(b||[]).filter(x=>!a.some(y=>y.id===x.id))];S.folders=un(S.folders,d.folders);S.tags=un(S.tags,d.tags);S.rem={...(d.rem||{}),...(S.rem||{})};S.metaU=d.u||1}
+  else if((d.u||0)>(S.metaU||0)){S.folders=d.folders||[];S.tags=d.tags||[];S.rem=d.rem||{};S.metaU=d.u;S._mh=metaH()}else return;saveQuiet();if(!cur)renderAll();else renderSide()};
+ fs.doc(`users/${uidNow}/meta/main`).get({source:'server'}).then(ds=>{if(!mine())return;if(ds.exists)applyMeta(ds.data(),true);CS.mFirst=true;cloudKick()},cloudErr);
+ CS.unM=fs.doc(`users/${uidNow}/meta/main`).onSnapshot(ds=>{if(!mine()||!CS.mFirst||ds.metadata.hasPendingWrites||ds.metadata.fromCache||!ds.exists)return;applyMeta(ds.data())},cloudErr);
+}
+function cloudKick(){if(!CS.on||!CS.first)return;clearTimeout(CS.t);CS.t=setTimeout(cloudPush,1200)}
+async function cloudPush(){if(!CS.on||!CS.first||!me||!S)return;const ps=[];
+ const now=Date.now();
+ for(const n of S.notes){const h=pH(n);if(h!==S.cloud[n.id]){S.cloud[n.id]=h;S.cloudU[n.id]=now;ps.push(uref('notes/'+n.id).set({...pSer(n),u:now}).catch(e=>{S.cloud[n.id]='';if(e.code==='invalid-argument'||/too large|exceeds/i.test(e.message||''))toast('“'+(n.title||'Not')+'” buluta sığmadı (çok büyük)');else cloudErr(e)}));upFiles(n)}}
+ const ids=new Set(S.notes.map(n=>n.id));for(const id in S.cloud)if(!ids.has(id)){delete S.cloud[id];S.cloudU[id]=now;ps.push(uref('notes/'+id).set({gone:true,u:now}).catch(cloudErr))}
+ if(CS.mFirst){const h=metaH();if(h!==S._mh){S._mh=h;S.metaU=Date.now();ps.push(uref('meta/main').set(JSON.parse(JSON.stringify({folders:S.folders,tags:S.tags,rem:S.rem||{},u:S.metaU}))).catch(cloudErr))}}
+ if(ps.length){saveQuiet();await Promise.all(ps);CS.at=Date.now();renderSync()}}
+async function upFiles(n){for(const b of n.blocks){const fid=b.type==='file'?b.fid:b.type==='audio'?b.blobId:null;if(!fid||S.cloudF[fid])continue;
+ let blob=await blobGet(fid);if(!blob)continue;if(blob.size>700*1024&&b.mime==='image')blob=await shrink(blob,650*1024)||blob;
+ if(blob.size>700*1024){S.cloudF[fid]='big';continue}
+ try{await uref('files/'+fid).set({data:await b2b64(blob),mime:blob.type||'',size:blob.size});S.cloudF[fid]=1;saveQuiet()}catch(e){console.warn(e)}}}
+async function cloudBlob(fid){if(!fs||!me)return null;try{const d=await uref('files/'+fid).get();if(!d.exists)return null;const x=d.data(),bl=b64b(x.data,x.mime);await blobPut(fid,bl);S.cloudF&&(S.cloudF[fid]=1);return bl}catch(e){return null}}
 /* Google'ın tek dokunuşla giriş penceresi (GIS). GIS_ID boşsa ya da açılamazsa Firebase penceresine düşer. */
 const GIS_ID='764338163601-tubu3i4jj44qjd0jcurk5t28o37g5i7n.apps.googleusercontent.com';
 let gisReady=null;
@@ -1415,7 +1496,7 @@ async function putFile(n,blob,meta){
 }
 async function fileURL(n,fid){
  if(fileCache[fid])return fileCache[fid];let blob=null;
- try{if(n.spaceId){const d=await fs.doc(`spaces/${n.spaceId}/files/${fid}`).get();if(d.exists){const x=d.data();blob=b64b(x.data,x.mime)}}else blob=await blobGet(fid)}catch(e){}
+ try{if(n.spaceId){const d=await fs.doc(`spaces/${n.spaceId}/files/${fid}`).get();if(d.exists){const x=d.data();blob=b64b(x.data,x.mime)}}else blob=await blobGet(fid)||await cloudBlob(fid)}catch(e){}
  return blob?(fileCache[fid]=URL.createObjectURL(blob)):null;
 }
 function pickFiles(){
@@ -1466,7 +1547,7 @@ async function loadState(key){
  KEY=key;S=await kvGet(key);
  if((!S||!S.notes)&&key!=='state'){const old=await kvGet('state'),cl=await kvGet('claimed');
   if(old&&old.notes&&!cl){S=old;await kvSet('claimed',key);await kvSet(key,JSON.parse(JSON.stringify(old)));await kvSet('state',null)}}
- if(!S||!S.notes){S=seed();save()}
+ if(!S||!S.notes){S=seed();S.fresh=Date.now()+5000;save()}
  else if(!S.seedV||S.seedV<2){const old=['n1','n2','n3','n4','n5'],sd=seed();S.notes=S.notes.filter(n=>!old.includes(n.id));S.folders=S.folders.filter(f=>!['f1','f2','f3'].includes(f.id)||S.notes.some(n=>n.folderId===f.id));S.tags=S.tags.filter(t=>!['t1','t2','t3'].includes(t.id)||S.notes.some(n=>n.tagIds.includes(t.id)));
   if(!S.notes.length)S.notes=sd.notes;S.seedV=2}
  if(S.seedV===2){const def=f=>(f.id==='g1'&&f.name==='Ev')||(f.id==='g2'&&f.name==='Okul');const gone=S.folders.filter(def).map(f=>f.id);
@@ -1485,7 +1566,7 @@ function startApp(){
  const qn=new URLSearchParams(location.search).get('new');
  if(qn){if(/android/i.test(navigator.userAgent)&&matchMedia('(display-mode: standalone)').matches)ls.set('twa','1');history.replaceState(null,'',location.pathname);V.f='all';newNote(qn==='check'?'check':qn==='draw'?'draw':'text',qn==='text');if(qn==='dict')setTimeout(toggleDict,400)}
  else setTimeout(homeTour,1600);
- if(window.FB_EMU)window.__d={note,setRem,checkRem,trashed};
+ if(window.FB_EMU)window.__d={note,setRem,checkRem,trashed,S:()=>S};
  if('serviceWorker'in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
  window.claude?.use?.('dictation').then(d=>{if(!d)return;dict=d;
   d.onFinal(({text})=>appendText(text));d.onPartial(({text})=>setPartial(text));
