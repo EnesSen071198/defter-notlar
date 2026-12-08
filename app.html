@@ -1,5 +1,6 @@
 <title>Notiko</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,6 +13,7 @@
 :root{color-scheme:light dark}
 body{--bg:light-dark(#faf8f4,#23262f);--side:light-dark(#f4f0e9,#282b35);--card:light-dark(#ffffff,#2c303b);--ink:light-dark(#2b2d36,#ecedf1);--mute:light-dark(#7a7d88,#a3a7b4);--line:light-dark(#ebe5db,#3a3e4b);--soft:light-dark(#f1ece4,#343844);--acc:#f6d06b;--accink:#2b2d36;--hot:#ec8a6d;--grad:#ec8a6d;--danger:light-dark(#c4473d,#ff8a7f)}
 :root[data-theme=light]{color-scheme:only light}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark}}
 body{--grad:var(--hot)}
 :root[data-pal=nane] body{--bg:light-dark(#f4faf7,#1f2826);--side:light-dark(#e9f5ef,#25302c);--soft:light-dark(#e3f1ea,#2e3b36);--line:light-dark(#d5e9de,#384740);--card:light-dark(#fff,#29332f);--hot:#43ab8b}
 :root[data-pal=lavanta] body{--bg:light-dark(#f9f7fd,#23212e);--side:light-dark(#f0ebfa,#2a2737);--soft:light-dark(#ebe5f8,#332f42);--line:light-dark(#e0d8f3,#3d384f);--card:light-dark(#fff,#2c2939);--hot:#8a70d6}
@@ -251,6 +253,19 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .rchip{padding:6px 12px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--card) 70%,transparent);border:1px dashed var(--line)}
 .rchip.on{color:var(--ink);border-style:solid;background:light-dark(#fff5d1,#3a3829);border-color:#e8c04f}
 .rchip svg.i{width:15px;height:15px}
+.gate{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px calc(32px + env(safe-area-inset-bottom,0px));text-align:center;overflow-y:auto}
+.gate[hidden]{display:none}
+.glogo{width:96px;height:96px;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -18px #6f74ff;margin-bottom:18px}
+.glogo svg{width:100%;height:100%;display:block}
+.gate h1{font:800 38px/1 Manrope,sans-serif;margin:0 0 8px;letter-spacing:-.03em}
+.gate .gsub{color:var(--mute);font-size:16px;max-width:330px;margin:0 0 26px}
+.gfeat{display:grid;gap:10px;width:min(340px,100%);margin:0 0 28px;text-align:left}
+.gfeat div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.gfeat i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#3b3f55}
+.gate .gbtn{width:min(340px,100%);padding:15px 20px;font-size:16px}
+.gnote{color:var(--mute);font-size:12.5px;margin-top:14px;max-width:320px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:#6f74ff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 @media(max-width:780px){
 body{font-size:16px}
 .app{grid-template-columns:minmax(0,1fr)}
@@ -304,13 +319,14 @@ h1{font-size:30px;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.card,aside,.sheet,.sheetbg{transition:none;animation:none}}
 </style>
 
+<div id="gate" class="gate" hidden></div>
 <div class="app">
   <aside id="side"></aside>
   <div class="scrim" id="scrim"></div>
   <main id="main"></main>
 </div>
 <nav class="tabbar" id="tabbar">
-  <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Notikor</button>
+  <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Notlar</button>
   <button data-tab="folders"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Menü</button>
   <button data-tab="new" class="fab" aria-label="Yeni not"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-tab="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ara</button>
@@ -366,8 +382,8 @@ const blobGet=async k=>mem[k]||(db?await tx('blobs','readonly',s=>s.get(k)):null
 const blobDel=k=>{delete mem[k];return db?tx('blobs','readwrite',s=>s.delete(k)):Promise.resolve()};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-let S=null,saveT=null;
-const save=()=>{clearTimeout(saveT);const el=$('#saved');if(el)el.textContent='Kaydediliyor…';saveT=setTimeout(async()=>{await kvSet('state',JSON.parse(JSON.stringify(S)));const e=$('#saved');if(e)e.textContent=db?'Cihaza kaydedildi':'Geçici kayıt'},350)};
+let S=null,saveT=null,KEY='state',started=false;
+const save=()=>{clearTimeout(saveT);const el=$('#saved');if(el)el.textContent='Kaydediliyor…';if(!S||!KEY)return;const k=KEY,snap=S;saveT=setTimeout(async()=>{await kvSet(k,JSON.parse(JSON.stringify(snap)));const e=$('#saved');if(e)e.textContent=db?'Cihaza kaydedildi':'Geçici kayıt'},350)};
 
 /* ---------- sample data ---------- */
 function seed(){
@@ -424,7 +440,7 @@ $('#side').addEventListener('click',e=>{
  else if(b.dataset.del){const[k,id]=b.dataset.del.split(':');
   if(b.dataset.sure){if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
    if(V.f===k+':'+id)V.f='all';save();renderAll();}
-  else{b.dataset.sure=1;b.style.color='var(--danger)';b.title='Silmek için tekrar bas';toast('Silmek için tekrar bas. Notikor silinmez.');}}
+  else{b.dataset.sure=1;b.style.color='var(--danger)';b.title='Silmek için tekrar bas';toast('Silmek için tekrar bas. Notlar silinmez.');}}
 });
 $('#side').addEventListener('input',e=>{const r=e.target.dataset.ren;if(!r)return;const[k,id]=r.split(':');(k==='f'?folder:tag)(id).name=e.target.value;save();renderHome();});
 $('#side').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f.querySelector('input').value.trim();if(!v)return;
@@ -433,7 +449,7 @@ $('#side').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f
 const closeDrawer=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('open')};
 $('#scrim').onclick=closeDrawer;
 function applyTheme(t){ls.set('theme',t);if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;
- let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content=t==='light'?'only light':t==='dark'?'dark':'light dark'}
+ let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content='light dark'}
 const PALS=[['kum','Kum','#ec8a6d','#f4f0e9'],['nane','Nane','#43ab8b','#e9f5ef'],['lavanta','Lavanta','#8a70d6','#f0ebfa'],['gok','Gök','#4f88d8','#e9f0fb'],['seftali','Şeftali','#e07a8f','#fbeceb']];
 function applyPal(k){ls.set('pal',k);if(k==='kum')document.documentElement.removeAttribute('data-pal');else document.documentElement.dataset.pal=k}
 /* not renkleri: anahtar ya da #hex */
@@ -482,7 +498,7 @@ function renderHome(){
 }
 function renderMainShell(){
  $('#main').innerHTML=`<div class="top">
-  <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Notikorda ara" value="${esc(V.q)}"></label>
+  <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Notlarda ara" value="${esc(V.q)}"></label>
   <button class="new" id="newBtn">${I('plus')}<span>Yeni not</span></button></div><div class="home" id="home"></div>`;
  $('#q').oninput=e=>{V.q=e.target.value;renderHome()};
  $('#newBtn').onclick=quickSheet;
@@ -563,13 +579,14 @@ function settingsSheet(){
   <div class="hint">Hesap ve ortak alanlar</div>
   ${me?`<div class="hint">${esc(me.name)} · ${esc(me.email)}</div><button class="srow" data-s="signout">${I('out')}Çıkış yap</button>`:sharedHint().replace('class="nav"','class="srow"')}
   <div class="hint">Uygulama</div>
+  <div class="hint">Tarayıcı: ${/SamsungBrowser/.test(navigator.userAgent)?'Samsung Internet':/Chrome\//.test(navigator.userAgent)?'Chrome':'diğer'} · sürüm 2026-12-08b</div>
   ${standalone?'<div class="hint">Uygulama olarak yüklü.</div>':installEv?`<button class="srow" data-s="install">${I('down')}Ana ekrana yükle</button>`:`<div class="hint">${ios?'Safari’de Paylaş → “Ana Ekrana Ekle” ile uygulama gibi kurabilirsin.':'Chrome menüsünden “Ana ekrana ekle / Uygulamayı yükle” ile kurabilirsin.'}</div>`}
   <div class="hint">Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.</div>`,
  async b=>{
   if('signin'in b.dataset){closeSheet();return signIn()}
   if(b.dataset.s==='notify'){closeSheet();const ok=await askNotify();toast(ok?'Bildirimler açıldı':'Bildirim izni verilmedi');return}
   if(b.dataset.s==='gcal'){const on=ls.get('gcal')!=='1';ls.set('gcal',on?'1':'0');b.querySelector('.chk').textContent=on?'Açık':'Kapalı';toast(on?'Hatırlatıcılar Google Takvime de eklenecek':'Google Takvim kapatıldı');return}
-  if(b.dataset.s==='signout'){closeSheet();auth?.signOut();return}
+  if(b.dataset.s==='signout'){closeSheet();try{google.accounts.id.disableAutoSelect()}catch(e){}auth?.signOut();return}
   if(b.dataset.pal){applyPal(b.dataset.pal);document.querySelectorAll('.pals button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.th){applyTheme(b.dataset.th);closeSheet();renderAll();if(cur)renderBlocks()}
   else if(b.dataset.s==='install'&&installEv){installEv.prompt();installEv=null;closeSheet()}
@@ -580,6 +597,16 @@ $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]')
  else if(t==='search'){V.f='all';renderAll();$('#main').scrollTo({top:0});setTimeout(()=>$('#q').focus(),50)}
  else{V.f='all';V.q='';$('#q').value='';renderAll();$('#main').scrollTo({top:0,behavior:'smooth'})}});
 const renderAll=()=>{renderSide();renderHome()};
+/* ---------- giriş sayfası ---------- */
+const LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><linearGradient id=\"lg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5b8cff\"/><stop offset=\"1\" stop-color=\"#9b5cff\"/></linearGradient></defs><rect width=\"512\" height=\"512\" fill=\"url(#lg)\"/><rect x=\"120\" y=\"110\" width=\"272\" height=\"300\" rx=\"56\" fill=\"#fff\"/><path d=\"M392 300v54a56 56 0 0 1-56 56h-54z\" fill=\"#ffd34d\"/><path d=\"M190 300v-80a40 40 0 0 1 80 0v34l26 28 40-56\" fill=\"none\" stroke=\"#6b6bff\" stroke-width=\"34\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+function gate(state){const g=$('#gate');if(state==='hide'){g.hidden=true;return}g.hidden=false;
+ const head=`<div class="glogo">${LOGO}</div><h1>Notiko</h1>`;
+ if(state==='loading'){g.innerHTML=head+'<div class="spin" style="margin-top:20px"></div>';return}
+ g.innerHTML=head+`<p class="gsub">Notların, listelerin ve ailenle ortak alanların. Hepsi tek yerde, hesabına bağlı.</p>
+ <div class="gfeat"><div><i style="background:#e3edfb">${I('list')}</i>Liste, yazı, çizim ve sesle not</div><div><i style="background:#e1f4e8">${I('users')}</i>Ailenle, arkadaşlarınla ortak listeler</div><div><i style="background:#fff5d1">${I('bell')}</i>Hatırlatıcı ve Google Takvim</div></div>
+ ${state==='error'?'<p class="gsub" style="margin:-10px 0 16px">Bağlanılamadı. İnternetini kontrol edip tekrar dene.</p><button class="gbtn" data-retry>Tekrar dene</button>':`<button class="gbtn" data-signin>${GLOGO}Google ile devam et</button>`}
+ <p class="gnote">Notlarını sadece giriş yaptığın hesapta görürsün. Çıkış yapınca bu cihazda kimse göremez.</p>`;
+ g.onclick=e=>{if(e.target.closest('[data-signin]'))signIn();else if(e.target.closest('[data-retry]'))location.reload()}}
 /* ---------- Android widget köprüsü ---------- */
 const isTWA=()=>ls.get('twa')==='1';
 const wList=()=>{try{return JSON.parse(ls.get('wnotes')||'[]')}catch(e){return[]}};
@@ -609,7 +636,7 @@ function tour(key,steps){
 }
 const homeTour=()=>{if(!cur&&!$('#sheetbg'))tour('home',[
  {el:['[data-tab=new]','#newBtn'],t:'Yeni not',d:'Yazı, liste, çizim ya da sesle not için buraya dokun.'},
- {el:'.card',t:'Notikorın',d:'Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.'},
+ {el:'.card',t:'Notların',d:'Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.'},
  {el:'#signcard',t:'Birlikte kullan',d:'Google ile giriş yap, ailenle ya da arkadaşlarınla aynı listeyi kullan.'},
  {el:'[data-tab=folders]',t:'Menü',d:'Klasörler, hatırlatıcılar, çöp kutusu ve ortak alanlar burada.'}])};
 const edTour=()=>tour('editor',[
@@ -885,12 +912,12 @@ async function initFB(){
   if(window.FB_EMU){fs.useEmulator('127.0.0.1',8080);auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true})}
   else{try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
   auth.getRedirectResult().catch(e=>toast('Giriş tamamlanamadı: '+(e.code||'')));
-  auth.onAuthStateChanged(u=>{
-   if(u&&u.email){me={uid:u.uid,name:u.displayName||u.email.split('@')[0],email:u.email.toLowerCase()};fbState='in';listenSpaces()}
-   else{me=null;fbState='out';stopShared()}
-   if(!cur)renderAll();else renderSide();
+  auth.onAuthStateChanged(async u=>{
+   if(u&&u.email){me={uid:u.uid,name:u.displayName||u.email.split('@')[0],email:u.email.toLowerCase()};fbState='in';
+    if(KEY!=='u:'+u.uid){clearTimeout(saveT);await loadState('u:'+u.uid)}gate('hide');startApp();listenSpaces()}
+   else{me=null;fbState='out';stopShared();if(cur){cur=null;ctrls={};$('#edroot').innerHTML=''}closeSheet();clearTimeout(saveT);S=null;KEY=null;if(started)$('#home').innerHTML='';gate('out')}
   });
- }catch(e){console.warn(e);fbState='error';renderAll()}
+ }catch(e){console.warn(e);fbState='error';gate('error')}
 }
 function stopShared(){spacesUnsub&&spacesUnsub();spacesUnsub=null;for(const id in SH.subs)SH.subs[id]();SH.subs={};SH.spaces=[];SH.notes={};if(V.f.startsWith('s:'))V.f='all'}
 function listenSpaces(){
@@ -1178,7 +1205,7 @@ function wireFile(b,el,n){fileURL(n,b.fid).then(u=>{if(!u){const c=el.querySelec
 
 /* ---------- misc ---------- */
 let tt;function toast(m){$('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3800)}
-const route=()=>{const m=location.hash.match(/^#not-([a-z0-9]+)$/);if(m&&note(m[1])){if(!cur||cur.id!==m[1])showEditor(m[1])}else if(cur)closeNote()};
+const route=()=>{if(!S)return;const m=location.hash.match(/^#not-([a-z0-9]+)$/);if(m&&note(m[1])){if(!cur||cur.id!==m[1])showEditor(m[1])}else if(cur)closeNote()};
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if($('#sheetbg'))return closeSheet();const fs=$('.draw.fs');if(fs){fs.querySelector('[data-d=fs]').click();return}if(cur&&!$('#pop'))closeNote()}
@@ -1190,7 +1217,13 @@ document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.targ
  if(ls.get('themeV')!=='3'){ls.set('themeV','3');ls.set('theme','auto')}
  applyTheme(ls.get('theme')||'auto');applyPal(ls.get('pal')||'kum');
  db=await idb();
- S=await kvGet('state');
+ if(!FB_OK){await loadState('state');startApp()}else{gate('loading');initFB()}
+}
+)();
+async function loadState(key){
+ KEY=key;S=await kvGet(key);
+ if((!S||!S.notes)&&key!=='state'){const old=await kvGet('state'),cl=await kvGet('claimed');
+  if(old&&old.notes&&!cl){S=old;await kvSet('claimed',key);await kvSet(key,JSON.parse(JSON.stringify(old)));await kvSet('state',null)}}
  if(!S||!S.notes){S=seed();save()}
  else if(!S.seedV||S.seedV<2){const old=['n1','n2','n3','n4','n5'],sd=seed();S.notes=S.notes.filter(n=>!old.includes(n.id));S.folders=S.folders.filter(f=>!['f1','f2','f3'].includes(f.id)||S.notes.some(n=>n.folderId===f.id));S.tags=S.tags.filter(t=>!['t1','t2','t3'].includes(t.id)||S.notes.some(n=>n.tagIds.includes(t.id)));
   if(!S.notes.length)S.notes=sd.notes;S.seedV=2}
@@ -1198,8 +1231,13 @@ document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.targ
   S.folders=S.folders.filter(f=>!def(f));S.notes.forEach(n=>{if(gone.includes(n.folderId))n.folderId='';if(n.id==='w2'&&!n.color)n.color='g';if(n.id==='w3'&&!n.color)n.color='v'});
   if(V.f.startsWith('f:')&&gone.includes(V.f.slice(2)))V.f='all';S.seedV=3;save()}
  if(S.seedV===3){S.notes.forEach(n=>{if(n.id==='w1'&&/^(Defter’e|Notla’ya) hoş geldin$/.test(n.title))n.title='Notiko’ya hoş geldin'});S.seedV=4;save()}
- S.rem=S.rem||{};purgeOld();setInterval(checkRem,20000);setTimeout(checkRem,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
- renderMainShell();renderAll();route();initFB();
+ S.rem=S.rem||{};purgeOld();
+}
+function startApp(){
+ if(started){renderAll();route();return}started=true;
+ setInterval(checkRem,20000);setTimeout(checkRem,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
+ renderMainShell();renderAll();route();
+
  if(document.referrer.startsWith('android-app://com.enessen.defter'))ls.set('twa','1');
  const qo=new URLSearchParams(location.search).get('note');if(qo){ls.set('twa','1');history.replaceState(null,'',location.pathname);const tryO=k=>{if(note(qo))openNote(qo);else if(k<6)setTimeout(()=>tryO(k+1),800)};tryO(0)}
  const qn=new URLSearchParams(location.search).get('new');
@@ -1210,6 +1248,6 @@ document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.targ
  window.claude?.use?.('dictation').then(d=>{if(!d)return;dict=d;
   d.onFinal(({text})=>appendText(text));d.onPartial(({text})=>setPartial(text));
   d.onState(({state})=>dictUI(state!=='idle'))}).catch(()=>{});
-})();
+}
 }
 </script>
