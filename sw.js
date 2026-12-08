@@ -1,5 +1,5 @@
 // Notiko service worker: uygulama dosyalarını önbelleğe alır, çevrimdışı açılır.
-const CACHE = 'notiko-v6';
+const CACHE = 'notiko-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
