@@ -1229,7 +1229,7 @@ async function initFB(){
   auth.getRedirectResult().catch(e=>toast('Giriş tamamlanamadı: '+(e.code||'')));
   auth.onAuthStateChanged(async u=>{
    if(u&&u.email){me={uid:u.uid,name:u.displayName||u.email.split('@')[0],email:u.email.toLowerCase()};fbState='in';
-    if(KEY!=='u:'+u.uid){clearTimeout(saveT);await loadState('u:'+u.uid)}gate('hide');startApp();listenSpaces();cloudStart()}
+    if(KEY!=='u:'+u.uid){clearTimeout(saveT);await loadState('u:'+u.uid)}gate('hide');startApp();listenSpaces();cloudStart();setTimeout(pushSetup,3000)}
    else{cloudStop();me=null;fbState='out';stopShared();if(cur){cur=null;ctrls={};$('#edroot').innerHTML=''}closeSheet();clearTimeout(saveT);S=null;KEY=null;if(started)$('#home').innerHTML='';gate('out')}
   });
  }catch(e){console.warn(e);fbState='error';gate('error')}
@@ -1473,7 +1473,13 @@ function trashSheet(n){
 }
 
 /* ---------- bildirim ---------- */
-async function askNotify(){if(!('Notification'in window))return false;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}return Notification.permission==='granted'}
+async function askNotify(){if(!('Notification'in window))return false;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}const ok=Notification.permission==='granted';if(ok)pushSetup();return ok}
+/* anlık bildirim (uygulama kapalıyken): cihaz anahtarını kaydeder */
+const VAPID='';
+async function pushSetup(){if(!VAPID||!me||!fs||!('serviceWorker'in navigator)||!('Notification'in window)||Notification.permission!=='granted'||location.protocol!=='https:')return;
+ try{if(!firebase.messaging)await loadScript('https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-messaging-compat.js');const reg=await navigator.serviceWorker.ready;
+  const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
+  if(tok&&ls.get('ptok')!==tok+me.uid){await fs.doc('pushTokens/'+tok).set({uid:me.uid,email:me.email,at:Date.now()});ls.set('ptok',tok+me.uid)}}catch(e){console.warn('push',e)}}
 async function notify(title,body,tag){
  if(document.visibilityState==='visible'||!('Notification'in window)||Notification.permission!=='granted'){toast(title+(body?': '+body:''));return}
  try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',data:{tag}});return}}catch(e){}
