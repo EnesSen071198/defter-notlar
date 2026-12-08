@@ -885,7 +885,7 @@ function shWrite(n,now){
 function flushW(n){if(n&&pendingW[n.id]){clearTimeout(pendingW[n.id]);delete pendingW[n.id];shWrite(n,true)}}
 function delShared(n){SH.notes[n.spaceId]=(SH.notes[n.spaceId]||[]).filter(x=>x!==n);clearTimeout(pendingW[n.id]);delete pendingW[n.id];fs.doc(`spaces/${n.spaceId}/notes/${n.id}`).delete().catch(e=>toast('Silinemedi: '+(e.code||'')))}
 /* Google'ın tek dokunuşla giriş penceresi (GIS). GIS_ID boşsa ya da açılamazsa Firebase penceresine düşer. */
-const GIS_ID='';
+const GIS_ID='764338163601-tubu3i4jj44qjd0jcurk5t28o37g5i7n.apps.googleusercontent.com';
 let gisReady=null;
 function gisInit(){if(!GIS_ID||!/github\.io$/.test(location.hostname))return Promise.resolve(false);
  return gisReady=gisReady||loadScript('https://accounts.google.com/gsi/client').then(()=>{google.accounts.id.initialize({client_id:GIS_ID,auto_select:true,use_fedcm_for_prompt:true,context:'signin',

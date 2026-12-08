@@ -1,5 +1,5 @@
 // Notla service worker: uygulama dosyalarını önbelleğe alır, çevrimdışı açılır.
-const CACHE = 'defter-v5';
+const CACHE = 'defter-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
