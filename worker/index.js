@@ -133,6 +133,10 @@ export default {
       let b = {}; try { b = await req.json(); } catch (e) {}
       try { return Response.json(await onPing(env, b), { headers: cors }); } catch (e) { return Response.json({ err: String(e.message || e).slice(0, 200) }, { status: 500, headers: cors }); }
     }
+    if (url.pathname === '/health') {
+      try { const st = await fsApi(env).get('pushState/cron'); return new Response('Notova bildirim sunucusu çalışıyor ✅\nFirebase bağlantısı: tamam\nSon zamanlayıcı: ' + (st?.last ? when(st.last) : 'henüz çalışmadı'), { headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } }); }
+      catch (e) { return new Response('Firebase bağlantısı HATALI ❌\n' + String(e.message || e).slice(0, 300), { status: 500, headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } }); }
+    }
     return new Response('Notova push OK', { headers: cors });
   },
   async scheduled(evt, env, ctx) { ctx.waitUntil(reminders(env)); },
