@@ -1276,7 +1276,7 @@ function subNotes(sid){SH.subs[sid]=fs.collection('spaces/'+sid+'/notes').onSnap
 function shNotifs(sid,ns){if(!SH.ready?.[sid]||!me)return;const old={};(SH.notes[sid]||[]).forEach(n=>old[n.id]=n);const spn=space(sid)?.name||'Ortak alan';
  ns.docChanges().forEach(ch=>{if(ch.type!=='modified'||ch.doc.metadata.hasPendingWrites)return;const d=ch.doc.data(),o=old[ch.doc.id];if(!o||d.updatedBy?.uid===me.uid)return;const who=d.updatedBy?.name||'Biri';
   (d.blocks||[]).forEach((b,bi)=>{if(b.type!=='check')return;const ob=(o.blocks||[])[bi];(b.items||[]).forEach(it=>{const oi=ob?.items?.find(x=>x.t===it.t);
-   if(it.asBy===me.email&&it.d&&oi&&!oi.d)notify('✅ '+(it.dBy||who)+' görevi tamamladı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'done-'+ch.doc.id+it.t);
+   if(it.d&&oi&&!oi.d&&[it.asBy,d.createdBy?.email,it.as].includes(me.email))notify('✅ '+(it.dBy||who)+' görevi tamamladı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'done-'+ch.doc.id+it.t);
    if(it.as===me.email&&!it.d&&(!oi||oi.as!==me.email))notify('📌 '+who+' sana görev atadı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'as-'+ch.doc.id+it.t)})});
   if(d.createdBy?.uid===me.uid&&d.ok&&!o.ok)notify('✅ '+(d.okBy||who)+' tamamladı',(d.title||'Görev')+' · '+spn,'ok-'+ch.doc.id);
   if(d.due&&d.due!==o.due)notify('📅 '+who+' takvime ekledi',(d.title||'Görev')+' · '+new Date(d.due).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+spn,'due-'+ch.doc.id)})}

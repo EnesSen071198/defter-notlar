@@ -85,8 +85,11 @@ async function onPing(env, { sid, nid, prev }) {
       const ob = (before.blocks || [])[bi] || {};
       (b.items || []).forEach(it => {
         const oi = (ob.items || []).find(x => x.t === it.t);
-        if (it.asBy && it.asBy !== actor.email && it.d && oi && !oi.d)
-          P({ emails: [it.asBy] }, { title: `✅ ${it.dBy || who} görevi tamamladı`, body: `${clean(it.t)} · ${spn}`, tag: 'done-' + nid + it.t, url });
+        if (it.d && oi && !oi.d) {
+          // görevi atayan, notu oluşturan ve görev atanan kişi (tamamlayan hariç) haberdar olur
+          const to = [it.asBy, after.createdBy?.email, it.as].filter(e => e && e !== actor.email);
+          if (to.length) P({ emails: to }, { title: `✅ ${it.dBy || who} görevi tamamladı`, body: `${clean(it.t)} · ${spn}`, tag: 'done-' + nid + it.t, url });
+        }
         if (it.as && it.as !== actor.email && !it.d && (!oi || oi.as !== it.as))
           P({ emails: [it.as] }, { title: `📌 ${who} sana görev atadı`, body: `${clean(it.t)} · ${spn}`, tag: 'as-' + nid + it.t, url });
       });
