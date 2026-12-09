@@ -824,7 +824,7 @@ function settingsSheet(){
   <div class="hint">Renk teması</div>
   <div class="pals">${PALS.map(([k,l,h,bg])=>`<button data-pal="${k}" class="${(ls.get('pal')||'kum')===k?'on':''}"><i style="background:linear-gradient(135deg,${h},${bg})"></i>${l}</button>`).join('')}</div>
   <div class="hint">Bildirimler</div>
-  ${!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div><button class="srow" data-s="pushchk">'+I('bell')+'Uygulama kapalıyken bildirimi kontrol et</button>':Notification.permission==='denied'?'<div class="hint">Tarayıcı ayarlarından kapatılmış. Site ayarlarından izin verebilirsin.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
+  ${!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div><button class="srow" data-s="pushchk">'+I('bell')+'Uygulama kapalıyken bildirimi kontrol et</button>':Notification.permission==='denied'?'<div class="hint">Bildirim izni kapalı. Telefonun <b>Ayarlar → Uygulamalar → Notova → Bildirimler</b> bölümünden aç, sonra uygulamayı kapatıp yeniden aç.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
   <div class="hint">Bulut eşitleme</div><div class="srow syncrow">${I('up')}<span id="syncst">${syncLine()}</span></div>
   <div class="hint">Not kilidi</div>
   <button class="srow" data-s="pin">${I('lock')}${S.lock?.pin?'PIN’i değiştir':'Kilit PIN’i belirle'}</button>
