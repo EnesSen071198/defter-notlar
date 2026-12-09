@@ -1274,7 +1274,7 @@ function shNotifs(sid,ns){if(!SH.ready?.[sid]||!me)return;const old={};(SH.notes
    if(it.as===me.email&&!it.d&&(!oi||oi.as!==me.email))notify('📌 '+who+' sana görev atadı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'as-'+ch.doc.id+it.t)})});
   if(d.createdBy?.uid===me.uid&&d.ok&&!o.ok)notify('✅ '+(d.okBy||who)+' tamamladı',(d.title||'Görev')+' · '+spn,'ok-'+ch.doc.id);
   if(d.due&&d.due!==o.due)notify('📅 '+who+' takvime ekledi',(d.title||'Görev')+' · '+new Date(d.due).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+spn,'due-'+ch.doc.id)})}
-function onNotes(sid,ns){shNotifs(sid,ns);
+function onNotes(sid,ns){ns.docChanges().forEach(ch=>{if(!ch.doc.metadata.hasPendingWrites)SHP[ch.doc.id]=shp(ch.doc.data())});shNotifs(sid,ns);
  if(SH.ready?.[sid])ns.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites&&d.createdBy?.uid!==me?.uid&&!d.deletedAt&&d.created>Date.now()-6e5)notify((space(sid)?.name||'Ortak alan')+': '+(d.createdBy?.name||'Biri')+' not ekledi',d.title||'','n-'+ch.doc.id)});
  if(!ns.metadata.fromCache)(SH.ready=SH.ready||{})[sid]=true;
  SH.notes[sid]=ns.docs.map(d=>{
@@ -1292,10 +1292,12 @@ function applyRemote(n,data){
  const ae=document.activeElement;
  if(ae&&$('#ed')?.contains(ae)&&/INPUT|TEXTAREA/.test(ae.tagName))ae.addEventListener('blur',()=>setTimeout(()=>{if(!pendingW[n.id])apply()},0),{once:true});else apply();
 }
+const SHP={};const shp=d=>({ok:!!d.ok,due:d.due||0,blocks:(d.blocks||[]).map(b=>b&&b.type==='check'?{type:'check',items:(b.items||[]).map(i=>({t:i.t,d:!!i.d,as:i.as||''}))}:{})});
+function pushPing(sid,nid,prev){if(!PUSH_URL)return;fetch(PUSH_URL+'/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid,nid,prev}),keepalive:true}).catch(()=>{})}
 function shWrite(n,now){
  if(!fs||!me)return;n.updatedBy=meRef();clearTimeout(pendingW[n.id]);
  const el=$('#saved');if(el&&cur===n)el.textContent='Paylaşılıyor…';
- const go=()=>{delete pendingW[n.id];fs.doc(`spaces/${n.spaceId}/notes/${n.id}`).set(serialize(n)).then(()=>{const e=$('#saved');if(e&&cur===n)e.textContent='Ortak alanda'}).catch(e=>toast(e.code==='permission-denied'?'Bu alanda düzenleme yetkin yok':'Kaydedilemedi: '+(e.code||'')))};
+ const go=()=>{delete pendingW[n.id];const prev=SHP[n.id]||null,sid=n.spaceId,data=serialize(n);fs.doc(`spaces/${sid}/notes/${n.id}`).set(data).then(()=>{SHP[n.id]=shp(data);pushPing(sid,n.id,prev);const e=$('#saved');if(e&&cur===n)e.textContent='Ortak alanda'}).catch(e=>toast(e.code==='permission-denied'?'Bu alanda düzenleme yetkin yok':'Kaydedilemedi: '+(e.code||'')))};
  if(now)go();else pendingW[n.id]=setTimeout(go,600);
 }
 function flushW(n){if(n&&pendingW[n.id]){clearTimeout(pendingW[n.id]);delete pendingW[n.id];shWrite(n,true)}}
@@ -1492,7 +1494,7 @@ function trashSheet(n){
 /* ---------- bildirim ---------- */
 async function askNotify(){if(!('Notification'in window))return false;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}const ok=Notification.permission==='granted';if(ok)pushSetup();return ok}
 /* anlık bildirim (uygulama kapalıyken): cihaz anahtarını kaydeder */
-const VAPID='';
+const VAPID='';const PUSH_URL=window.NOTOVA_PUSH||'';
 async function pushSetup(){if(!VAPID||!me||!fs||!('serviceWorker'in navigator)||!('Notification'in window)||Notification.permission!=='granted'||location.protocol!=='https:')return;
  try{if(!firebase.messaging)await loadScript('https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-messaging-compat.js');const reg=await navigator.serviceWorker.ready;
   const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});

@@ -1,0 +1,28 @@
+name: Bildirim sunucusu (Cloudflare)
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**', '.github/workflows/worker.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Anahtarlar var mı?
+        id: chk
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          S: ${{ secrets.FB_SA }}
+        run: |
+          if [ -n "$T" ] && [ -n "$S" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "::warning::CLOUDFLARE_API_TOKEN ya da FB_SA eksik, yükleme atlandı"; fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ok == '1'
+      - uses: cloudflare/wrangler-action@v3
+        if: steps.chk.outputs.ok == '1'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: FB_SA
+        env:
+          FB_SA: ${{ secrets.FB_SA }}
