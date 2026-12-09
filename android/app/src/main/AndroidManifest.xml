@@ -31,6 +31,7 @@
         </activity>
 
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
+        <activity android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity" />
 
         <receiver android:name="com.enessen.defter.NoteWidget" android:exported="false" android:label="@string/nw_label">
             <intent-filter>
