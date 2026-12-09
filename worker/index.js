@@ -54,7 +54,7 @@ async function push(env, db, targets, msg) {
   const sent = [];
   await Promise.all(tokens.map(async token => {
     const r = await fetch((env.FCM_BASE || 'https://fcm.googleapis.com') + `/v1/projects/${PROJECT}/messages:send`, { method: 'POST', headers: { Authorization: 'Bearer ' + await accessToken(env), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: { token, data: { title: msg.title, body: msg.body || '', tag: msg.tag || '', url: msg.url || './' }, webpush: { headers: { Urgency: 'high', TTL: '86400' } } } }) });
+      body: JSON.stringify({ message: { token, data: { title: msg.title, body: msg.body || '', tag: msg.tag || '', url: msg.url || './' }, android: { priority: 'HIGH', ttl: '86400s' }, webpush: { headers: { Urgency: 'high', TTL: '86400' } } } }) });
     if (r.ok) { sent.push(token); return; }
     const tx = await r.text(); lastErr = r.status + ' ' + tx.slice(0, 200);
     if (r.status === 404 || /UNREGISTERED|INVALID_ARGUMENT/.test(tx)) await db.del('pushTokens/' + token).catch(() => {});

@@ -32,6 +32,13 @@
 
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
         <activity android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity" />
+        <service android:name="com.enessen.defter.PushService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_notif" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="notova" />
 
         <receiver android:name="com.enessen.defter.NoteWidget" android:exported="false" android:label="@string/nw_label">
             <intent-filter>
