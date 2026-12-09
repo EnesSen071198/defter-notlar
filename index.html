@@ -841,7 +841,7 @@ function settingsSheet(){
   <div class="hint">Renk teması</div>
   <div class="pals">${PALS.map(([k,l,h,bg])=>`<button data-pal="${k}" class="${(ls.get('pal')||'kum')===k?'on':''}"><i style="background:linear-gradient(135deg,${h},${bg})"></i>${l}</button>`).join('')}</div>
   <div class="hint">Bildirimler</div>
-  ${!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div>':Notification.permission==='denied'?'<div class="hint">Tarayıcı ayarlarından kapatılmış. Site ayarlarından izin verebilirsin.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
+  ${!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div><button class="srow" data-s="pushchk">'+I('bell')+'Uygulama kapalıyken bildirimi kontrol et</button>':Notification.permission==='denied'?'<div class="hint">Tarayıcı ayarlarından kapatılmış. Site ayarlarından izin verebilirsin.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
   <div class="hint">Bulut eşitleme</div><div class="srow syncrow">${I('up')}<span id="syncst">${syncLine()}</span></div>
   <div class="hint">Not kilidi</div>
   <button class="srow" data-s="pin">${I('lock')}${S.lock?.pin?'PIN’i değiştir':'Kilit PIN’i belirle'}</button>
@@ -857,6 +857,7 @@ function settingsSheet(){
   <div class="hint">Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.</div>`,
  async b=>{
   if('signin'in b.dataset){closeSheet();return signIn()}
+  if(b.dataset.s==='pushchk'){closeSheet();toast('Kontrol ediliyor…');const r=await pushSetup(true);toast(r==='ok'?'Bu telefon kapalıyken bildirime kayıtlı ✓':'Kayıt olmadı: '+r);return}
   if(b.dataset.s==='notify'){closeSheet();const ok=await askNotify();toast(ok?'Bildirimler açıldı':'Bildirim izni verilmedi');return}
   if(b.dataset.s==='pin'){return pinSetup()}
   if(b.dataset.s==='bio'){if(S.lock.cred){delete S.lock.cred;save();b.querySelector('.chk').textContent='Kapalı';return}const ok=await bioSetup();b.querySelector('.chk').textContent=ok?'Açık':'Kapalı';return}
@@ -1500,10 +1501,10 @@ function trashSheet(n){
 async function askNotify(){if(!('Notification'in window))return false;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}const ok=Notification.permission==='granted';if(ok)pushSetup();return ok}
 /* anlık bildirim (uygulama kapalıyken): cihaz anahtarını kaydeder */
 const VAPID='BCRFAXsXXO3zydgL29VgeB7MXAwnP7IPnbWnDUUQWwhedPlb_Vg2n9CM5WUuBlgQ-B9R730rwOivElB-qELLafg';const PUSH_URL=window.NOTOVA_PUSH||'https://notova.enessen071198.workers.dev';
-async function pushSetup(){if(!VAPID||!me||!fs||!('serviceWorker'in navigator)||!('Notification'in window)||Notification.permission!=='granted'||location.protocol!=='https:')return;
+async function pushSetup(force){if(!VAPID||!me||!fs)return 'Giriş yapılmamış';if(!('serviceWorker'in navigator)||!('Notification'in window))return 'Bu tarayıcı desteklemiyor';if(Notification.permission!=='granted')return 'Bildirim izni yok';if(location.protocol!=='https:')return 'Güvenli bağlantı yok';
  try{if(!firebase.messaging)await loadScript('https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-messaging-compat.js');const reg=await navigator.serviceWorker.ready;
   const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
-  if(tok&&ls.get('ptok')!==tok+me.uid){await fs.doc('pushTokens/'+tok).set({uid:me.uid,email:me.email,at:Date.now()});ls.set('ptok',tok+me.uid)}}catch(e){console.warn('push',e)}}
+  if(!tok)return 'Cihaz anahtarı alınamadı';if(force||ls.get('ptok')!==tok+me.uid){await fs.doc('pushTokens/'+tok).set({uid:me.uid,email:me.email,at:Date.now()});ls.set('ptok',tok+me.uid)}return 'ok'}catch(e){console.warn('push',e);return (e.code||'')+' '+String(e.message||e).slice(0,120)}}
 async function notify(title,body,tag){
  if(document.visibilityState==='visible'||!('Notification'in window)||Notification.permission!=='granted'){toast(title+(body?': '+body:''));return}
  try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',data:{tag}});return}}catch(e){}

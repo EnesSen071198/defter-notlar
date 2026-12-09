@@ -44,6 +44,7 @@ function fsApi(env) {
 }
 
 // ---- Push gönder ----
+let lastErr = '';
 async function push(env, db, targets, msg) {
   const emails = [...new Set(targets.emails || [])].filter(Boolean), uids = [...new Set(targets.uids || [])].filter(Boolean);
   const docs = [];
@@ -54,7 +55,9 @@ async function push(env, db, targets, msg) {
   await Promise.all(tokens.map(async token => {
     const r = await fetch((env.FCM_BASE || 'https://fcm.googleapis.com') + `/v1/projects/${PROJECT}/messages:send`, { method: 'POST', headers: { Authorization: 'Bearer ' + await accessToken(env), 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: { token, data: { title: msg.title, body: msg.body || '', tag: msg.tag || '', url: msg.url || './' }, webpush: { headers: { Urgency: 'high', TTL: '86400' } } } }) });
-    if (r.ok) sent.push(token); else if (r.status === 404 || /UNREGISTERED|INVALID_ARGUMENT/.test(await r.text())) await db.del('pushTokens/' + token).catch(() => {});
+    if (r.ok) { sent.push(token); return; }
+    const tx = await r.text(); lastErr = r.status + ' ' + tx.slice(0, 200);
+    if (r.status === 404 || /UNREGISTERED|INVALID_ARGUMENT/.test(tx)) await db.del('pushTokens/' + token).catch(() => {});
   }));
   return sent;
 }
@@ -91,8 +94,11 @@ async function onPing(env, { sid, nid, prev }) {
     if (after.due && after.due !== before.due)
       P({ emails: others }, { title: `📅 ${who} takvime ekledi`, body: `${after.title || 'Görev'} · ${when(after.due)} · ${spn}`, tag: 'due-' + nid, url });
   }
+  lastErr = '';
   const r = await Promise.all(jobs);
-  return { n: r.flat().length };
+  const out = { n: r.flat().length, jobs: jobs.length };
+  await db.set('pushState/lastPing', { at: Date.now(), nid, jobs: jobs.length, sent: out.n, err: lastErr || '-' }).catch(() => {});
+  return out;
 }
 
 // ---- Zamanlanmış hatırlatıcılar ----
@@ -134,7 +140,10 @@ export default {
       try { return Response.json(await onPing(env, b), { headers: cors }); } catch (e) { return Response.json({ err: String(e.message || e).slice(0, 200) }, { status: 500, headers: cors }); }
     }
     if (url.pathname === '/health') {
-      try { const st = await fsApi(env).get('pushState/cron'); return new Response('Notova bildirim sunucusu çalışıyor ✅\nFirebase bağlantısı: tamam\nSon zamanlayıcı: ' + (st?.last ? when(st.last) : 'henüz çalışmadı'), { headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } }); }
+      try { const db = fsApi(env); const st = await db.get('pushState/cron'); const lp = await db.get('pushState/lastPing'); const toks = await db.query('', { from: [{ collectionId: 'pushTokens' }] });
+        return new Response('Notova bildirim sunucusu çalışıyor ✅\nFirebase bağlantısı: tamam\nSon zamanlayıcı: ' + (st?.last ? when(st.last) : 'henüz çalışmadı')
+          + '\nKayıtlı cihaz sayısı: ' + toks.length + (toks.length ? ' (' + [...new Set(toks.map(t => String(t.data.email || '').replace(/(.{3}).*@/, '$1…@')))].join(', ') + ')' : '')
+          + '\nSon değişiklik bildirimi: ' + (lp ? when(lp.at) + ' · ' + lp.jobs + ' bildirim, ' + lp.sent + ' gönderildi · hata: ' + lp.err : 'henüz yok'), { headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } }); }
       catch (e) { return new Response('Firebase bağlantısı HATALI ❌\n' + String(e.message || e).slice(0, 300), { status: 500, headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } }); }
     }
     return new Response('Notova push OK', { headers: cors });
