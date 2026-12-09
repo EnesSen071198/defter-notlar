@@ -1325,7 +1325,7 @@ function syncLine(){if(!me)return'Giriş yapınca notların buluta eşitlenir.';
  if(CS.err)return'Eşitlenemedi ('+esc(CS.err)+'). İnternet gelince tekrar denenecek.';if(!CS.first)return'Bağlanıyor…';
  return'Açık · tüm cihazlarında aynı notlar'+(CS.at?' · son eşitleme '+new Date(CS.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'')}
 function cloudStart(){cloudStop();if(!fs||!me||!S)return;CS.on=true;CS.err='';S.cloud=S.cloud||{};S.cloudU=S.cloudU||{};S.cloudF=S.cloudF||{};const uidNow=me.uid,mine=()=>CS.on&&me?.uid===uidNow&&S;
- CS.unN=fs.collection(`users/${uidNow}/notes`).onSnapshot(qs=>{if(!mine())return;let ch=false;
+ CS.unN=fs.collection(`users/${uidNow}/notes`).onSnapshot({includeMetadataChanges:true},qs=>{if(!mine())return;let ch=false;
   const server=!qs.metadata.fromCache;
   if(server&&!CS.first&&S.fresh&&qs.size){const ids=new Set(qs.docs.filter(d=>!d.data().gone).map(d=>d.id));S.notes=S.notes.filter(n=>ids.has(n.id)||(n.updated||0)>S.fresh);ch=true}
   qs.docChanges().forEach(c=>{if(c.type==='removed'||c.doc.metadata.hasPendingWrites)return;const id=c.doc.id,d=c.doc.data(),l=S.notes.find(x=>x.id===id),u=d.u||0;
