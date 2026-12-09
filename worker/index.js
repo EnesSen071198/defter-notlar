@@ -50,7 +50,9 @@ async function push(env, db, targets, msg) {
   const docs = [];
   for (const [field, list] of [['email', emails], ['uid', uids]]) for (let i = 0; i < list.length; i += 10)
     docs.push(...await db.query('', { from: [{ collectionId: 'pushTokens' }], where: { fieldFilter: { field: { fieldPath: field }, op: 'IN', value: { arrayValue: { values: list.slice(i, i + 10).map(ev) } } } } }));
-  const tokens = [...new Set(docs.map(d => d.path.split('/')[1]))];
+  // Notova uygulaması kayıtlı olan kişiye Chrome üzerinden ikinci bildirim gitmesin
+  const nat = new Set(docs.filter(d => d.data.kind === 'android').map(d => d.data.uid));
+  const tokens = [...new Set(docs.filter(d => d.data.kind === 'android' || !nat.has(d.data.uid)).map(d => d.path.split('/')[1]))];
   const sent = [];
   await Promise.all(tokens.map(async token => {
     const r = await fetch((env.FCM_BASE || 'https://fcm.googleapis.com') + `/v1/projects/${PROJECT}/messages:send`, { method: 'POST', headers: { Authorization: 'Bearer ' + await accessToken(env), 'Content-Type': 'application/json' },
