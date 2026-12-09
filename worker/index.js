@@ -138,3 +138,4 @@ export default {
   async scheduled(evt, env, ctx) { ctx.waitUntil(reminders(env)); },
 };
 export { onPing, reminders };
+
