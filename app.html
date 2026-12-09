@@ -1477,7 +1477,7 @@ function trashSheet(n){
 /* ---------- bildirim ---------- */
 async function askNotify(){if(!('Notification'in window))return false;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}const ok=Notification.permission==='granted';if(ok)pushSetup();return ok}
 /* anlık bildirim (uygulama kapalıyken): cihaz anahtarını kaydeder */
-const VAPID='BCRFAXsXXO3zydgL29VgeB7MXAwnP7IPnbWnDUUQWwhedPlb_Vg2n9CM5WUuBlgQ-B9R730rwOivElB-qELLafg';const PUSH_URL=window.NOTOVA_PUSH||'';
+const VAPID='BCRFAXsXXO3zydgL29VgeB7MXAwnP7IPnbWnDUUQWwhedPlb_Vg2n9CM5WUuBlgQ-B9R730rwOivElB-qELLafg';const PUSH_URL=window.NOTOVA_PUSH||'https://notova.enessen071198.workers.dev';
 async function pushSetup(){if(!VAPID||!me||!fs||!('serviceWorker'in navigator)||!('Notification'in window)||Notification.permission!=='granted'||location.protocol!=='https:')return;
  try{if(!firebase.messaging)await loadScript('https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-messaging-compat.js');const reg=await navigator.serviceWorker.ready;
   const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
