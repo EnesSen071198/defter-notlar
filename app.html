@@ -147,7 +147,7 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .scrim{display:none}
 .chip svg.i{width:13px;height:13px}
 .chip.remc{background:color-mix(in srgb,var(--acc) 45%,var(--soft))}
-.asg{display:inline-flex}
+.asg{display:inline-flex}.asb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;font-size:16px;opacity:.55;cursor:pointer}.asb.on{opacity:1}
 .att{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .att img{display:block;width:100%;max-height:520px;object-fit:contain;cursor:zoom-in;min-height:60px}
 .attcap{display:block;font-size:12px;color:var(--mute);padding:6px 10px}
@@ -1049,7 +1049,7 @@ function addBlock(type,extra){
  el?.querySelector('textarea,input[type=text]')?.focus();return b;
 }
 const ord=b=>b.items.map((_,j)=>j).sort((x,y)=>(b.items[x].d?1:0)-(b.items[y].d?1:0)||x-y);
-const who=it=>(it.as&&cur?.spaceId?`<span class="asg" title="${esc(memberName(it.as))}">${av(it.as)}</span>`:'')+(!cur?.spaceId?'':it.d&&it.dBy?`<small>✓ ${esc(it.dBy)}</small>`:(!it.d&&it.by&&it.by!==cur.createdBy?.name?`<small>${esc(it.by)}</small>`:''));
+const who=(it,j)=>(cur?.spaceId&&(it.as||!it.d)?`<button type="button" class="asb${it.as?' on':''}" data-asj="${j}" aria-label="Görevi ata" title="${it.as?esc(memberName(it.as)):'Görevi ata'}">${it.as?av(it.as):'👤'}</button>`:'')+(!cur?.spaceId?'':it.d&&it.dBy?`<small>✓ ${esc(it.dBy)}</small>`:(!it.d&&it.by&&it.by!==cur.createdBy?.name?`<small>${esc(it.by)}</small>`:''));
 const newItem=()=>cur?.spaceId&&me?{t:'',d:false,by:me.name}:{t:'',d:false};
 const autosize=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 function renderBlocks(){
@@ -1057,7 +1057,7 @@ function renderBlocks(){
  const ctl=`<div class="bctl"><button class="ib" data-a="bup" aria-label="Yukarı">${I('up')}</button><button class="ib" data-a="bdown" aria-label="Aşağı">${I('down')}</button><button class="ib" data-a="bdel" aria-label="Bloğu sil">${I('trash')}</button></div>`;
  $('#blocks').innerHTML=cur.blocks.map(b=>`<div class="blk" data-bid="${b.id}">${b.type==='text'?'':ctl}${
   b.type==='text'?`<textarea class="tx" rows="1" placeholder="Yazmaya başla…">${esc(b.text)}</textarea>`:
-  b.type==='check'?`<div class="cks">${ord(b).map(j=>{const it=b.items[j];return`<label class="ck ${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''} data-j="${j}"><input type="text" value="${esc(it.t)}" data-j="${j}" placeholder="${cur.spaceId?'Madde (@isim ile ata)':'Madde'}">${who(it)}</label>`}).join('')}</div>${b.items.some(i=>i.d)?`<button class="clr" data-a="clrchk">İşaretlileri temizle (${b.items.filter(i=>i.d).length})</button>`:''}`:
+  b.type==='check'?`<div class="cks">${ord(b).map(j=>{const it=b.items[j];return`<label class="ck ${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''} data-j="${j}"><input type="text" value="${esc(it.t)}" data-j="${j}" placeholder="${cur.spaceId?'Madde (@isim ile ata)':'Madde'}">${who(it,j)}</label>`}).join('')}</div>${b.items.some(i=>i.d)?`<button class="clr" data-a="clrchk">İşaretlileri temizle (${b.items.filter(i=>i.d).length})</button>`:''}`:
   b.type==='draw'?`<div class="draw"></div>`:
   b.type==='file'?fileHTML(b):
   `<div class="au"><audio controls preload="metadata"></audio><small>${fmtDur(b.dur||0)} · ${new Date(b.at||Date.now()).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><textarea class="tr" rows="1" placeholder="Yazıya dökülen metin burada görünür, düzenleyebilirsin.">${esc(b.transcript||'')}</textarea></div>`}</div>`).join('');
@@ -1075,9 +1075,14 @@ function renderBlocks(){
 function wireCheck(b,el){
  el.addEventListener('change',e=>{const j=+e.target.dataset.j;if(e.target.type==='checkbox'){b.items[j].d=e.target.checked;if(cur?.spaceId&&me)b.items[j].dBy=e.target.checked?me.name:'';e.target.parentNode.classList.toggle('done',e.target.checked);touch();setTimeout(()=>{const ae=document.activeElement;if(cur&&$(`[data-bid="${b.id}"]`)&&!(ae&&(ae.type==='text'||ae.tagName==='TEXTAREA')))renderBlocks()},350)}});
  el.addEventListener('input',e=>{if(e.target.type==='text'){b.items[+e.target.dataset.j].t=e.target.value;touch()}});
- el.addEventListener('change',e=>{if(e.target.type!=='text'||!cur?.spaceId)return;const it=b.items[+e.target.dataset.j],before=it.as;assignFrom(it,cur);if(it.as!==before){if(it.as)it.asBy=me?.email;else delete it.asBy;touch();if(it.as)toast('Atandı: '+memberName(it.as));setTimeout(()=>{const ae=document.activeElement;if(cur&&!(ae&&ae.type==='text'))renderBlocks()},50)}});
+ const asg=(j,rr)=>{if(!cur?.spaceId)return;const it=b.items[j];if(!it)return;const before=it.as;assignFrom(it,cur);if(it.as!==before){if(it.as)it.asBy=me?.email;else delete it.asBy;touch();if(it.as)toast('Atandı: '+memberName(it.as));if(rr)setTimeout(()=>{const ae=document.activeElement;if(cur&&!(ae&&ae.type==='text'))renderBlocks()},50)}};
+ el.addEventListener('change',e=>{if(e.target.type==='text')asg(+e.target.dataset.j,true)});
+ el.addEventListener('click',e=>{const bt=e.target.closest('[data-asj]');if(!bt)return;e.preventDefault();e.stopPropagation();if(isRO())return;const j=+bt.dataset.asj,it=b.items[j];if(!it)return;
+  const ms=members(cur);sheet(`<h4>Görevi kime atayalım?</h4><div class="hint">${esc(it.t.replace(/@\S+/,'').trim()||'Madde')}</div>${ms.map(m=>`<button class="srow" data-pm="${esc(m)}">${av(m)}${esc(memberName(m))}${it.as===m?'<span class="chk">✓</span>':''}</button>`).join('')}${it.as?`<button class="srow red" data-pm="">${I('clear')}Atamayı kaldır</button>`:''}`,x=>{if(!('pm'in x.dataset))return;const v=x.dataset.pm;
+   if(v){it.as=v;it.asBy=me?.email;it.asP=1;it.t=it.t.replace(/\s*@[\p{L}\p{N}._-]+/u,'');toast('Atandı: '+memberName(v))}else{delete it.as;delete it.asBy;delete it.asP;it.t=it.t.replace(/\s*@[\p{L}\p{N}._-]+/u,'')}
+   touch();closeSheet();renderBlocks()})});
  el.addEventListener('keydown',e=>{if(e.target.type!=='text')return;const j=+e.target.dataset.j;
-  if(e.key==='Enter'){e.preventDefault();b.items.splice(j+1,0,newItem());touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${j+1}"]`)?.focus()}
+  if(e.key==='Enter'){e.preventDefault();b.items[j].t=e.target.value;asg(j,false);b.items.splice(j+1,0,newItem());touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${j+1}"]`)?.focus()}
   else if(e.key==='Backspace'&&!e.target.value&&b.items.length>1){e.preventDefault();b.items.splice(j,1);touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${Math.max(0,j-1)}"]`)?.focus()}});
 }
 
@@ -1528,10 +1533,10 @@ function checkRem(){if(!S?.rem)return;const now=Date.now();let ch=false;
 /* ---------- görev atama ---------- */
 function members(n){const sp=n?.spaceId&&space(n.spaceId);return sp?sp.members:[]}
 function assignFrom(it,n){
- const m=it.t.match(/@([\p{L}\p{N}._-]+)/u);if(!m){delete it.as;return}
+ const m=it.t.match(/@([\p{L}\p{N}._-]+)/u);if(!m){if(!it.asP)delete it.as;return}
  const k=m[1].toLocaleLowerCase('tr');
  const hit=members(n).find(e=>memberName(e).replace(' (sen)','').toLocaleLowerCase('tr').split(/\s+/).some(w=>w.startsWith(k))||e.split('@')[0].startsWith(k));
- if(hit)it.as=hit;else delete it.as;
+ if(hit){it.as=hit;delete it.asP}else if(!it.asP)delete it.as;
 }
 const mine=()=>me?SH.spaces.flatMap(sp=>liveSp(sp.id)).filter(n=>n.blocks.some(b=>b.type==='check'&&b.items.some(i=>i.as===me.email&&!i.d))):[];
 
