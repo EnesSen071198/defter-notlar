@@ -33,6 +33,35 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:764338163601:android:683868bd5e3774e1fad430",
+        "android_client_info": {
+          "package_name": "com.enessen.noteberry"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "764338163601-tubu3i4jj44qjd0jcurk5t28o37g5i7n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdCUGCNq4Y9m1gIEsEoaFGV5iPBE_8-pw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "764338163601-tubu3i4jj44qjd0jcurk5t28o37g5i7n.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

@@ -1,7 +1,7 @@
 {
-  "name": "Notova",
-  "short_name": "Notova",
-  "description": "Notova: yazı, liste, çizim, ses ve ortak listeler.",
+  "name": "Noteberry",
+  "short_name": "Noteberry",
+  "description": "Noteberry: yazı, liste, çizim, ses ve ortak listeler.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

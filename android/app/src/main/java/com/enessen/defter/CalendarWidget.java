@@ -13,7 +13,7 @@ import java.util.Locale;
 public class CalendarWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        Locale tr = new Locale("tr", "TR");
+        Locale tr = Locale.getDefault();
         Date now = new Date();
         String wd = new SimpleDateFormat("EEEE", tr).format(now);
         String day = new SimpleDateFormat("d", tr).format(now);

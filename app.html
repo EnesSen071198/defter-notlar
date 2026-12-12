@@ -1,4 +1,4 @@
-<title>Notova</title>
+<title>Noteberry</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,6 +274,9 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .gfeat i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#3b3f55}
 .gate .gbtn{width:min(340px,100%);padding:15px 20px;font-size:16px}
 .gnote{color:var(--mute);font-size:12.5px;margin-top:14px;max-width:320px}
+.glang{display:grid;gap:12px;width:min(340px,100%)}
+.gate .glb{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px}
+.glb b{font-size:18px}.glb small{font-weight:500;font-size:13px;opacity:.85}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:#6f74ff;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .meav{flex:none;padding:2px;border-radius:50%;background:var(--grad)}
@@ -431,6 +434,15 @@ h1{font-size:30px;margin-top:6px}
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const uid=()=>Math.random().toString(36).slice(2,10);
+/* ---------- dil (tr/en) ---------- */
+const LANG=(()=>{try{const l=localStorage.getItem('lang');if(l==='en'||l==='tr')return l}catch(e){}return /^tr/i.test(navigator.language||'')?'tr':'en'})(),EN=LANG==='en',LOC=EN?'en-GB':'tr-TR';
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}})();
+const EN_D={"Yok": "None", "Sarı": "Yellow", "Turuncu": "Orange", "Yeşil": "Green", "Mavi": "Blue", "Pembe": "Pink", "Mor": "Purple", "Kaydediliyor…": "Saving…", "Cihaza kaydedildi": "Saved on device", "Geçici kayıt": "Temporary save", "Noteberry’ye hoş geldin": "Welcome to Noteberry", "Birkaç ipucu, bitince bu notu silebilirsin:": "A few tips. You can delete this note when you are done:", "+ ile yazı, liste, çizim ya da sesli not ekle": "Use + to add text, a list, a drawing or a voice note", "Bir nota uzun bas: sabitle, taşı, sil": "Long press a note to pin, move or delete it", "Not ekranındaki Paylaş ile aileni ya da grubunu ekle": "Use Share on the note screen to add your family or group", "Zil simgesiyle hatırlatıcı kur, istersen Google Takvime ekle": "Set a reminder with the bell, and add it to Google Calendar if you like", "Yazmayı bitirince sağ üstteki Bitti’ye bas": "When you finish writing, tap Done at the top right", "Alışveriş": "Shopping", "Süt": "Milk", "Ekmek": "Bread", "Meyve": "Fruit", "Bir fikir": "An idea", "Kalemle, fırçayla ya da parmağınla çizebilirsin.": "You can draw with a pen, a brush or your finger.", "az önce": "just now", "dün": "yesterday", "Renk değiştir": "Change color", "Sil": "Delete", "Bugün": "Today", "Tüm notlar": "All notes", "Takvim": "Calendar", "Sabitlenenler": "Pinned", "Hatırlatıcılar": "Reminders", "Bana atananlar": "Assigned to me", "Çöp kutusu": "Trash", "Bitti": "Done", "Düzenle": "Edit", "Etiketler": "Tags", "+ Yeni ortak alan": "+ New shared space", "Yeni ortak alan adı": "New shared space name", "Klasörler": "Folders", "+ Yeni klasör": "+ New folder", "Yeni klasör adı": "New folder name", "Ortak alanlar": "Shared spaces", "+ Yeni etiket": "+ New tag", "Yeni etiket adı": "New tag name", "Silmek için tekrar bas": "Tap again to delete", "Silmek için tekrar bas. Notlar silinmez.": "Tap again to delete. Notes are not deleted.", "Kum": "Sand", "Nane": "Mint", "Lavanta": "Lavender", "Gök": "Sky", "Şeftali": "Peach", "Renk": "Color", "Kendi rengini seç": "Pick your own color", "Başlıksız not": "Untitled note", "Kilitli not": "Locked note", "silindi": "deleted", "Sabitlenmiş": "Pinned", "Diğer notlar": "Other notes", "Eşleşen not yok. Başka bir kelime dene.": "No matching notes. Try another word.", "Çöp kutusu boş. Silinen notlar 30 gün burada kalır.": "Trash is empty. Deleted notes stay here for 30 days.", "Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.": "No reminders. Set one with the bell on the note screen.", "Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.": "No open tasks assigned to you. Items in shared lists with @yourname show up here.", "Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.": "No notes in this space yet. Add the first one with +, everyone will see it.", "Burada henüz not yok. + ile hemen bir not oluştur.": "No notes here yet. Create one now with +.", "Tümü": "All", "Sabitli": "Pinned", "Ailenle ve arkadaşlarınla ortak not": "Shared notes with family and friends", "Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.": "Sign in with one tap and keep the shopping list together.", "Google ile devam et": "Continue with Google", "· sadece görüntüleme": "· view only", "Ad, üyeler ve davet": "Name, members and invites", "Üyeler ve davet": "Members and invites", "Düzenle ya da sil": "Edit or delete", "Pzt": "Mon", "Sal": "Tue", "Çar": "Wed", "Per": "Thu", "Cum": "Fri", "Cmt": "Sat", "Paz": "Sun", "Tamamlandı ✓": "Completed ✓", "Başlıksız": "Untitled", "Tamamlandı": "Completed", "Bir güne dokun, görev ekle.": "Tap a day to add a task.", "Görev ekle": "Add task", "Bu güne görev ekle": "Add a task to this day", "Gün": "Day", "Hafta": "Week", "Ay": "Month", "Yıl": "Year", "Önceki": "Previous", "Sonraki": "Next", "Kimin takvimine": "Whose calendar", "Sadece ben": "Only me", "Gün görünümünde aç": "Open in day view", "Yeni görev, plan, not…": "New task, plan, note…", "Saat": "Time", "Görev": "Task", "Yapılacaklar listesi": "To-do list", "Ekle": "Add", "Önce bir başlık yaz": "Write a title first", "Eklendi:": "Added:", "İyi geceler": "Good night", "Günaydın": "Good morning", "İyi günler": "Good afternoon", "İyi akşamlar": "Good evening", "görev bitti": "tasks done", "⏰ Geciken": "⏰ Overdue", "📅 Bugün": "📅 Today", "Bugüne görev ekle": "Add a task for today", "🔥 Alışkanlıklar": "🔥 Habits", "Alışkanlık": "Habit", "· seri": "· streak", "📌 Sana atananlar": "📌 Assigned to you", "Sabitli notlar": "Pinned notes", "Notlarda ara": "Search notes", "Yeni not": "New note", "Not": "Note", "klasör": "folder", "Yazı": "Text", "Liste": "List", "Çizim": "Drawing", "Ses kaydı": "Voice note", "Sesle yaz": "Dictate", "Fotoğraftan yazı": "Text from photo", "Şablondan başla": "Start from a template", "Ortak alan oluştur ve davet et": "Create a shared space and invite", "Bu alanda sadece görüntüleme yetkin var": "You can only view in this space", "Sabitlemeyi kaldır": "Unpin", "Sabitle": "Pin", "Ortak alana paylaş": "Share to a shared space", "Klasöre taşı": "Move to folder", "Klasörsüz": "No folder", "Ana ekrana widget olarak ekle": "Add to home screen as a widget", "Kilidi kaldır": "Remove lock", "Notu kilitle": "Lock note", "Hatırlatıcı": "Reminder", "Çöp kutusuna taşı": "Move to trash", "Not silindi": "Note deleted", "Otomatik (telefona uyar)": "Automatic (follows phone)", "Açık": "On", "Koyu": "Dark", "Bildirimleri aç": "Turn on notifications", "PIN’i değiştir": "Change PIN", "Kilit PIN’i belirle": "Set a lock PIN", "Kapalı": "Off", "Parmak izi ile aç": "Unlock with fingerprint", "Çıkış yap": "Sign out", "diğer": "other", "Ana ekrana yükle": "Install on home screen", "Safari’de Paylaş → “Ana Ekrana Ekle” ile uygulama gibi kurabilirsin.": "In Safari, tap Share → “Add to Home Screen” to install it like an app.", "Chrome menüsünden “Ana ekrana ekle / Uygulamayı yükle” ile kurabilirsin.": "Install it from the Chrome menu with “Add to Home screen / Install app”.", "Ayarlar": "Settings", "Görünüm": "Appearance", "Renk teması": "Color theme", "Bildirimler": "Notifications", "Bulut eşitleme": "Cloud sync", "Not kilidi": "Note lock", "Google Takvim": "Google Calendar", "Hatırlatıcıları Google Takvime de ekle": "Also add reminders to Google Calendar", "Açıkken her hatırlatıcıda takvim dolu açılır, Kaydet’e basarsın. Tek tek eklemek için hatırlatıcı ekranındaki düğmeyi kullan.": "When on, every reminder opens a filled-in calendar event and you tap Save. To add them one by one, use the button on the reminder screen.", "Hesap ve ortak alanlar": "Account and shared spaces", "Uygulama": "App", "Tarayıcı:": "Browser:", "Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.": "Your personal notes are stored on this device. Shared space notes live in the cloud and open on any device.", "Kontrol ediliyor…": "Checking…", "Bu telefon kapalıyken bildirime kayıtlı ✓": "This phone is registered for notifications while closed ✓", "Kayıt olmadı:": "Registration failed:", "Bildirimler açıldı": "Notifications turned on", "Bildirim izni verilmedi": "Notification permission was not granted", "Hatırlatıcılar Google Takvime de eklenecek": "Reminders will also be added to Google Calendar", "Google Takvim kapatıldı": "Google Calendar turned off", "Notların, listelerin ve ailenle ortak alanların. Hepsi tek yerde, hesabına bağlı.": "Your notes, lists and spaces shared with family. All in one place, tied to your account.", "Liste, yazı, çizim ve sesle not": "Lists, text, drawings and voice notes", "Ailenle, arkadaşlarınla ortak listeler": "Lists shared with family and friends", "Hatırlatıcı ve Google Takvim": "Reminders and Google Calendar", "Notlarını sadece giriş yaptığın hesapta görürsün. Çıkış yapınca bu cihazda kimse göremez.": "You only see your notes in the account you sign in with. After you sign out, nobody on this device can see them.", "Tamam": "OK", "4 ile 6 haneli bir sayı gir": "Enter a 4 to 6 digit number", "Kilit PIN’i": "Lock PIN", "4-6 haneli bir PIN seç. Kilitli notları açmak için kullanacaksın.": "Choose a 4-6 digit PIN. You will use it to open locked notes.", "PIN’i tekrar gir": "Enter the PIN again", "Aynı PIN’i bir kez daha yaz.": "Type the same PIN once more.", "PIN’ler aynı değil, tekrar dene": "PINs do not match, try again", "PIN kaydedildi": "PIN saved", "Bu cihazda parmak izi kullanılamıyor": "Fingerprint is not available on this device", "Parmak izi ile açma hazır": "Fingerprint unlock is ready", "Parmak izi ayarlanamadı": "Fingerprint could not be set up", "Açmak için PIN’ini gir.": "Enter your PIN to open.", "PIN yanlış": "Wrong PIN", "Kilit kaldırıldı": "Lock removed", "Not kilitlendi": "Note locked", "Yazı okunuyor… ilk seferde biraz sürebilir": "Reading text… the first time may take a moment", "Resimde okunabilir yazı bulunamadı": "No readable text found in the image", "Yazı eklendi, düzenleyebilirsin": "Text added, you can edit it", "Yazı okunamadı. İnternet bağlantını kontrol et.": "Could not read the text. Check your internet connection.", "Alışveriş listesi": "Shopping list", "Yumurta": "Eggs", "Sebze": "Vegetables", "Yapılacaklar": "To-do", "Bugün yapılacaklar": "To do today", "Haftalık plan": "Weekly plan", "Bu hafta": "This week", "Pazartesi": "Monday", "Salı": "Tuesday", "Çarşamba": "Wednesday", "Perşembe": "Thursday", "Cuma": "Friday", "Hafta sonu": "Weekend", "Toplantı notu": "Meeting note", "Toplantı": "Meeting", "Tarih:": "Date:", "Katılanlar:": "Attendees:", "Gündem:": "Agenda:", "Konuşulanlar:": "Discussed:", "Kararlar:": "Decisions:", "Görev (@kişi)": "Task (@person)", "Ders notu": "Class notes", "Ders:": "Class:", "Konu:": "Topic:", "Önemli noktalar:": "Key points:", "Tekrar et": "Review", "Soru çöz": "Practice questions", "Sorular:": "Questions:", "Seyahat çantası": "Travel packing", "Çanta listesi": "Packing list", "Kimlik / pasaport": "ID / passport", "Şarj aleti": "Charger", "Kıyafet": "Clothes", "Diş fırçası": "Toothbrush", "İlaçlar": "Medicines", "Kulaklık": "Headphones", "Tarif": "Recipe", "Tarif:": "Recipe:", "Kaç kişilik:  · Süre:": "Serves:  · Time:", "Malzemeler:": "Ingredients:", "Yapılışı:\n1.": "Method:\n1.", "Hedef takibi": "Goal tracking", "Hedefim": "My goal", "Neden önemli:": "Why it matters:", "1. adım": "Step 1", "2. adım": "Step 2", "3. adım": "Step 3", "Son tarih:": "Deadline:", "Şablonlar": "Templates", "Ana ekrana ekleniyor…": "Adding to home screen…", "İleri": "Next", "Anladım": "Got it", "Yazı, liste, çizim ya da sesle not için buraya dokun.": "Tap here for text, a list, a drawing or a voice note.", "Notların": "Your notes", "Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.": "Tap to open. Press and hold to pin, color, move or delete.", "Birlikte kullan": "Use together", "Google ile giriş yap, ailenle ya da arkadaşlarınla aynı listeyi kullan.": "Sign in with Google and use the same list with family or friends.", "Menü": "Menu", "Klasörler, hatırlatıcılar, çöp kutusu ve ortak alanlar burada.": "Folders, reminders, trash and shared spaces are here.", "Yazmayı bitirince buraya bas. Not kendiliğinden kaydedilir.": "Tap here when you finish writing. The note saves itself.", "Zamanı seç, istersen Google Takvime de ekle.": "Pick a time, and add it to Google Calendar if you like.", "Paylaş": "Share", "Notu ailene ya da grubuna gönder.": "Send the note to your family or group.", "Alttan liste, çizim, resim ve sesle yazma ekleyebilirsin.": "From the bottom bar you can add a list, drawing, image or dictation.", "Klasör": "Folder", "Sadece görüntüleme": "View only", "Ortak alanda": "In shared space", "Geri": "Back", "Diğer": "More", "Başlık": "Title", "Metin": "Text", "Dikte": "Dictate", "+ etiket ekle": "+ add tag", "Yeni etiket": "New tag", "Not rengi": "Note color", "Fotoğraftan yazı ekle": "Add text from photo", "Bloğu silmek için tekrar bas": "Tap again to delete the block", "Görevi ata": "Assign task", "Yukarı": "Up", "Aşağı": "Down", "Bloğu sil": "Delete block", "Yazmaya başla…": "Start writing…", "Madde (@isim ile ata)": "Item (assign with @name)", "Madde": "Item", "Yazıya dökülen metin burada görünür, düzenleyebilirsin.": "The transcribed text appears here and you can edit it.", "· ses dosyası bu cihazda yok": "· audio file is not on this device", "Atandı:": "Assigned:", "Atamayı kaldır": "Remove assignment", "Görevi kime atayalım?": "Who should this task go to?", "Kalem": "Pen", "Fırça": "Brush", "Fosforlu": "Highlighter", "Silgi": "Eraser", "Kalınlık": "Thickness", "Opaklık": "Opacity", "Özel renk": "Custom color", "Geri al": "Undo", "Yinele": "Redo", "Temizle": "Clear", "Sadece kalem: parmakla kaydırılır": "Pen only: finger scrolls", "Sadece kalem": "Pen only", "Tam ekran": "Full screen", "Alanı uzat": "Extend canvas", "Tümünü silmek için tekrar bas. Geri al ile dönebilirsin.": "Tap again to clear all. You can bring it back with Undo.", "Sadece kalem: parmakla sayfa kayar, kalemle çizilir": "Pen only: finger scrolls the page, the pen draws", "Parmakla da çizilebilir": "Finger drawing is on", "Dinliyor…": "Listening…", "Mikrofon izni verilmedi. Klavyeyle devam edebilirsin.": "Microphone permission was not granted. You can continue with the keyboard.", "Dikte başlatılamadı.": "Dictation could not start.", "Mikrofon izni verilmedi.": "Microphone permission was not granted.", "Dikte durdu:": "Dictation stopped:", "Bu tarayıcı yazıya dökmeyi desteklemiyor. Chrome veya Edge dene.": "This browser does not support transcription. Try Chrome or Edge.", "Ses kaydı ortak alanlarda henüz yok. Dikte ile konuşarak yazabilirsin.": "Voice recording is not available in shared spaces yet. You can write by speaking with Dictation.", "Ses kaydı için mikrofon açılamadı. Bu önizleme mikrofonu kapatıyor olabilir: uygulamayı dosya olarak tarayıcıda açınca çalışır. Yazıya dökme için Dikte’yi kullan.": "The microphone could not be opened for recording. This preview may be blocking it: it works when you open the app in the browser. Use Dictation for transcription.", "(sen)": "(you)", "Giriş tamamlanamadı:": "Sign-in could not complete:", "Ortak alan": "Shared space", "Biri": "Someone", "görevi tamamladı": "completed a task", "sana görev atadı": "assigned you a task", "tamamladı": "completed", "takvime ekledi": "added to the calendar", "not ekledi": "added a note", "Bu not başka biri tarafından silindi": "This note was deleted by someone else", "Paylaşılıyor…": "Sharing…", "Bu alanda düzenleme yetkin yok": "You do not have edit permission in this space", "Kaydedilemedi:": "Could not save:", "Silinemedi:": "Could not delete:", "Giriş yapınca notların buluta eşitlenir.": "Sign in and your notes sync to the cloud.", "Bulut henüz açılmadı (Firebase kuralları yayınlanmalı). Notlar şimdilik bu cihazda.": "The cloud is not open yet (Firebase rules must be published). Notes stay on this device for now.", "Bağlanıyor…": "Connecting…", "Açık · tüm cihazlarında aynı notlar": "On · the same notes on all your devices", "· son eşitleme": "· last sync", "Giriş yapılamadı:": "Could not sign in:", "Bağlantı kurulamadı, internetini kontrol et": "Could not connect, check your internet", "Ortak alanlar için uygulamayı kendi adresinden aç": "Open the app from its own address to use shared spaces", "Ortak alanlara bağlanılamadı. İnterneti kontrol edip sayfayı yenile.": "Could not connect to shared spaces. Check the internet and reload the page.", "Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.": "Sign in to open a shared note space with your family or group.", "Etiket": "Tag", "klasörsüz": "without a folder", "Ad": "Name", "Kaydet": "Save", "Emin misin?": "Are you sure?", "silinsin": "will be deleted", "Kaydedildi": "Saved", "Üyeler": "Members", "Alandan ayrıl": "Leave space", "Emin misin? Alandan ayrıl": "Are you sure? Leave the space", "Olmadı:": "Failed:", "Alandan ayrıldın": "You left the space", "Alanın adı": "Space name", "Ortak alanı sil": "Delete shared space", "Silince alandaki tüm notlar herkes için silinir.": "Deleting it removes all notes in the space for everyone.", "Emin misin? Alan ve notları silinsin": "Are you sure? The space and its notes will be deleted", "Ortak alan silindi": "Shared space deleted", "Alan adı kaydedildi": "Space name saved", "Ev": "Home", "Aile": "Family", "Arkadaşlar": "Friends", "Tatil planı": "Holiday plan", "İş": "Work", "Yeni ortak alan": "New shared space", "Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.": "A space where you keep notes and lists together with family, friends or your team. You will invite people in the next step.", "Oluştur": "Create", "Alan adı (ör. Ev, Tatil planı)": "Space name (e.g. Home, Holiday plan)", "Alan oluşturulamadı:": "Could not create the space:", "Davet mesajı kopyalandı. WhatsApp’a yapıştırıp gönder.": "Invite message copied. Paste it into WhatsApp and send.", "Sahip": "Owner", "Düzenler": "Can edit", "Görür": "Can view", "Alanın adı (değiştirmek için dokun)": "Space name (tap to change)", "Alan adı": "Space name", "Yetki": "Permission", "Çıkar": "Remove", "E-posta ile davet et": "Invite by email", "Kişi bu e-postayla Google hesabına giriş yapınca alan onda da görünür. Sonra davet mesajını WhatsApp’tan gönder.": "When the person signs in to Google with this email, the space appears for them too. Then send the invite message on WhatsApp.", "ornek@gmail.com": "name@gmail.com", "Davet mesajını paylaş": "Share invite message", "Emin misin? Alan ve içindeki tüm notlar silinir": "Are you sure? The space and all its notes will be deleted", "Geçerli bir e-posta yaz": "Enter a valid email", "Bu kişi zaten üye": "This person is already a member", "Bir alana en fazla 20 kişi eklenebilir": "A space can have at most 20 people", "eklendi": "added", "Eklenemedi:": "Could not add:", "(kopyalanamadı)": "(could not copy)", "Notu paylaş": "Share note", "Paylaşmak için önce giriş yapmalısın.": "You need to sign in to share.", "Bir ortak alana gönder": "Send to a shared space", "Ya da yeni biriyle paylaş": "Or share with someone new", "Kiminle paylaşmak istiyorsun?": "Who do you want to share with?", "Yeni bir ortak alan açılır, not oraya kopyalanır ve kişi eklenir. Sonra davet mesajını WhatsApp’tan gönderirsin.": "A new shared space opens, the note is copied there and the person is added. Then you send the invite message on WhatsApp.", "Alan adı (ör. Ev, KPSS grubu)": "Space name (e.g. Home, Study group)", "Kişinin Gmail adresi": "Their Gmail address", "Paylaşılamadı:": "Could not share:", "Çöp kutusuna taşındı. 30 gün içinde geri getirebilirsin.": "Moved to trash. You can restore it within 30 days.", "Not geri getirildi": "Note restored", "Geri getir": "Restore", "Kalıcı olarak sil": "Delete permanently", "Emin misin? Geri alınamaz": "Are you sure? This cannot be undone", "Giriş yapılmamış": "Not signed in", "Telefonda Noteberry bildirim izni kapalı": "Noteberry notification permission is off on the phone", "Ayar eksik": "Setup missing", "Bu tarayıcı desteklemiyor": "This browser does not support it", "Bildirim izni yok": "No notification permission", "Güvenli bağlantı yok": "No secure connection", "Cihaz anahtarı alınamadı": "Could not get the device key", "Yarın": "Tomorrow", "Dün": "Yesterday", "Tekrar yok": "No repeat", "Her gün": "Every day", "Her hafta": "Every week", "Her ay": "Every month", "her gün": "every day", "her hafta": "every week", "her ay": "every month", "Tarih ya da hatırlatıcı ekle": "Add a date or reminder", "1 saat sonra": "In 1 hour", "Bu akşam 20:00": "This evening 20:00", "Yarın 09:00": "Tomorrow 09:00", "Hafta sonu 10:00": "Weekend 10:00", "Şu an:": "Now:", "Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).": "Reminders you set are also added to Google Calendar (you can turn this off in Settings).", "Kur ve Google Takvime de ekle": "Set and add to Google Calendar", "Hatırlatıcıyı kaldır": "Remove reminder", "Tekrar": "Repeat", "Ya da tarih ve saat seç": "Or pick a date and time", "Kur": "Set", "Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.": "Reminders run on this device. For notifications the app must be open or in the background.", "Hatırlatıcı:": "Reminder:", "Google Takvim açıldı, Kaydet’e basman yeterli": "Google Calendar opened, just tap Save", "Zamanı geldi": "It’s time", "yorum yaptı": "commented", "Yorumlar": "Comments", "Yorum yaz…": "Write a comment…", "Gönder": "Send", "Gönderilemedi:": "Could not send:", "ekleniyor…": "adding…", "PDF ·": "PDF ·", "· açmak için dokun": "· tap to open", "· dosya bulunamadı": "· file not found", "Okul": "School", "Notlar": "Notes", "Boş": "Empty", "Geç": "Skip", "Tekrar dene": "Try again", "Bağlanılamadı. İnternetini kontrol edip tekrar dene.": "Could not connect. Check your internet and try again.", "Bu gün için görev yok.": "No tasks for this day.", "Bugün için görev yok.": "No tasks for today.", "Bildirim kaydını kontrol et": "Check notification registration", "Uygulama kapalıyken bildirimi kontrol et": "Check notifications while the app is closed", "Uygulama olarak yüklü.": "Installed as an app.", "Bu tarayıcı bildirim desteklemiyor.": "This browser does not support notifications.", "Açık: bildirimler doğrudan Noteberry uygulamasına gelir (uygulama kapalıyken de).": "On: notifications come straight to the Noteberry app (even when it is closed).", "Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.": "On: you get notifications for new shared notes, comments and reminders.", "Bildirim izni kapalı. Telefonun": "Notification permission is off. Turn it on in your phone’s ", "Noteberry'nin bildirim izni kapalı. Telefonun": "Noteberry’s notification permission is off. Turn it on in your phone’s ", "Ayarlar → Uygulamalar → Noteberry → Bildirimler": "Settings → Apps → Noteberry → Notifications", "bölümünden aç, sonra uygulamayı kapatıp yeniden aç.": ", then close and reopen the app.", "bölümünden aç, sonra Noteberry'yi kapatıp yeniden aç.": ", then close and reopen Noteberry.", "Dil": "Language"};
+const APP_NAME='Noteberry'; // uygulama adı tek yerde: T() içindeki her 'Noteberry' bununla değişir
+const T0=s=>{if(!EN)return s;const k=String(s).trim(),v=EN_D[k];if(v==null)return s;const i=s.indexOf(k);return s.slice(0,i)+v+s.slice(i+k.length)};
+const T=s=>{const r=T0(s);return APP_NAME==='Noteberry'?r:String(r).replace(/Noteberry/g,APP_NAME)};
+const pl=(n,one,many)=>n+' '+(n===1?one:many);
+document.documentElement.lang=LANG;
 const P={
  plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  all:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
@@ -463,7 +475,7 @@ const P={
 const I=(n)=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
 const FCOL=['#e4572e','#2a9d8f','#3a6ea5','#e9b44c','#8e5bd8','#d6457a','#5b7c3a','#6b6d73'];
 const GLOGO='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-const NCOL=[['','Yok'],['y','Sarı'],['o','Turuncu'],['g','Yeşil'],['b','Mavi'],['p','Pembe'],['v','Mor']];
+const NCOL=[['',T('Yok')],['y',T('Sarı')],['o',T('Turuncu')],['g',T('Yeşil')],['b',T('Mavi')],['p',T('Pembe')],['v',T('Mor')]];
 const rcol=()=>{const k=Object.keys(PAL).filter(x=>x!=='n');return k[Math.random()*k.length|0]};
 const INKS=['auto','#e4572e','#2a6fdb','#1f9d55','#e9a400','#8e5bd8'];
 
@@ -481,22 +493,22 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 
 let S=null,saveT=null,KEY='state',started=false;
 const saveQuiet=()=>{if(!S||!KEY)return;const k=KEY,snap=S;clearTimeout(saveQ);saveQ=setTimeout(()=>kvSet(k,JSON.parse(JSON.stringify(snap))),300)};let saveQ=null;
-const save=()=>{cloudKick();clearTimeout(saveT);const el=$('#saved');if(el)el.textContent='Kaydediliyor…';if(!S||!KEY)return;const k=KEY,snap=S;saveT=setTimeout(async()=>{await kvSet(k,JSON.parse(JSON.stringify(snap)));const e=$('#saved');if(e)e.textContent=db?'Cihaza kaydedildi':'Geçici kayıt'},350)};
+const save=()=>{cloudKick();clearTimeout(saveT);const el=$('#saved');if(el)el.textContent=T('Kaydediliyor…');if(!S||!KEY)return;const k=KEY,snap=S;saveT=setTimeout(async()=>{await kvSet(k,JSON.parse(JSON.stringify(snap)));const e=$('#saved');if(e)e.textContent=db?T('Cihaza kaydedildi'):T('Geçici kayıt')},350)};
 
 /* ---------- sample data ---------- */
 function seed(){
  const now=Date.now(),H=3600e3;
  const line=(a,b,c,d)=>Array.from({length:12},(_,i)=>[a+(c-a)*i/11,b+(d-b)*i/11,.5]);
  const circ=(cx,cy,r)=>Array.from({length:40},(_,i)=>{const a=i/39*Math.PI*2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r,.5]});
- return{seedV:4,rem:{},folders:[],tags:[],notes:[
-  {id:'w1',title:'Notova’ya hoş geldin',folderId:'',tagIds:[],pinned:true,color:'y',created:now-H,updated:now-H,blocks:[
-   {id:uid(),type:'text',text:'Birkaç ipucu, bitince bu notu silebilirsin:'},
-   {id:uid(),type:'check',items:[{t:'+ ile yazı, liste, çizim ya da sesli not ekle',d:false},{t:'Bir nota uzun bas: sabitle, taşı, sil',d:false},{t:'Not ekranındaki Paylaş ile aileni ya da grubunu ekle',d:false},{t:'Zil simgesiyle hatırlatıcı kur, istersen Google Takvime ekle',d:false},{t:'Yazmayı bitirince sağ üstteki Bitti’ye bas',d:false}]}]},
-  {id:'w2',title:'Alışveriş',folderId:'',tagIds:[],pinned:false,color:'g',created:now-3*H,updated:now-3*H,blocks:[
-   {id:uid(),type:'check',items:[{t:'Süt',d:false},{t:'Ekmek',d:false},{t:'Meyve',d:true}]}]},
-  {id:'w3',title:'Bir fikir',folderId:'',tagIds:[],pinned:false,color:'v',created:now-26*H,updated:now-26*H,blocks:[
+ return{seedV:6,rem:{},folders:[],tags:[],notes:[
+  {id:'w1',title:T('Noteberry’ye hoş geldin'),folderId:'',tagIds:[],pinned:true,color:'y',created:now-H,updated:now-H,blocks:[
+   {id:uid(),type:'text',text:T('Birkaç ipucu, bitince bu notu silebilirsin:')},
+   {id:uid(),type:'check',items:[{t:T('+ ile yazı, liste, çizim ya da sesli not ekle'),d:false},{t:T('Bir nota uzun bas: sabitle, taşı, sil'),d:false},{t:T('Not ekranındaki Paylaş ile aileni ya da grubunu ekle'),d:false},{t:T('Zil simgesiyle hatırlatıcı kur, istersen Google Takvime ekle'),d:false},{t:T('Yazmayı bitirince sağ üstteki Bitti’ye bas'),d:false}]}]},
+  {id:'w2',title:T('Alışveriş'),folderId:'',tagIds:[],pinned:false,color:'g',created:now-3*H,updated:now-3*H,blocks:[
+   {id:uid(),type:'check',items:[{t:T('Süt'),d:false},{t:T('Ekmek'),d:false},{t:T('Meyve'),d:true}]}]},
+  {id:'w3',title:T('Bir fikir'),folderId:'',tagIds:[],pinned:false,color:'v',created:now-26*H,updated:now-26*H,blocks:[
    {id:uid(),type:'draw',h:420,strokes:[{tool:'pen',color:'auto',size:5,op:1,pts:circ(300,210,110)},{tool:'pen',color:'auto',size:5,op:1,pts:line(410,210,640,210)},{tool:'hl',color:'#e9a400',size:26,op:.35,pts:line(660,210,860,210)}]},
-   {id:uid(),type:'text',text:'Kalemle, fırçayla ya da parmağınla çizebilirsin.'}]}
+   {id:uid(),type:'text',text:T('Kalemle, fırçayla ya da parmağınla çizebilirsin.')}]}
  ]};
 }
 
@@ -507,7 +519,7 @@ const folder=id=>S.folders.find(f=>f.id===id);
 const tag=id=>S.tags.find(t=>t.id===id);
 const plain=n=>n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?b.items.map(i=>i.t).join('\n'):b.type==='audio'?(b.transcript||''):b.type==='file'?b.name:'').join('\n').trim();
 const isEmpty=n=>!n.title.trim()&&!plain(n)&&!n.blocks.some(b=>(b.type==='draw'&&b.strokes.length)||b.type==='audio');
-const ago=t=>{const d=(Date.now()-t)/1000;if(d<60)return'az önce';if(d<3600)return Math.floor(d/60)+' dk önce';if(d<86400)return Math.floor(d/3600)+' sa önce';if(d<172800)return'dün';return new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})};
+const ago=t=>{const d=(Date.now()-t)/1000;if(d<60)return T('az önce');if(d<3600)return Math.floor(d/60)+(EN?' min ago':' dk önce');if(d<86400)return Math.floor(d/3600)+(EN?' h ago':' sa önce');if(d<172800)return T('dün');return new Date(t).toLocaleDateString(LOC,{day:'numeric',month:'short'})};
 const fmtDur=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const inkOf=c=>c==='auto'?getComputedStyle(document.body).color:c;
 
@@ -516,16 +528,16 @@ function renderSide(){
  const cnt=fn=>live().filter(fn).length;
  const nrem=Object.entries(S.rem||{}).filter(([id,r])=>!r.done&&note(id)&&!note(id).deletedAt).length,nmine=mine().length,ntr=trashed().length;
  const item=(key,icon,label,n)=>`<button class="nav ${V.f===key?'on':''}" data-f="${key}">${icon}<span>${esc(label)}</span><span class="n">${n}</span></button>`;
- const fl=S.folders.map(f=>V.edit?`<div class="edrow"><button class="dot" style="background:${f.color}" data-cyc="f:${f.id}" aria-label="Renk değiştir"></button><input value="${esc(f.name)}" data-ren="f:${f.id}"><button class="ib" data-del="f:${f.id}" aria-label="Sil">${I('trash')}</button></div>`:item('f:'+f.id,`<span class="dot" style="background:${f.color}"></span>`,f.name,cnt(n=>n.folderId===f.id))).join('');
- const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="Renk değiştir"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="Sil">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
+ const fl=S.folders.map(f=>V.edit?`<div class="edrow"><button class="dot" style="background:${f.color}" data-cyc="f:${f.id}" aria-label="${T('Renk değiştir')}"></button><input value="${esc(f.name)}" data-ren="f:${f.id}"><button class="ib" data-del="f:${f.id}" aria-label="${T('Sil')}">${I('trash')}</button></div>`:item('f:'+f.id,`<span class="dot" style="background:${f.color}"></span>`,f.name,cnt(n=>n.folderId===f.id))).join('');
+ const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="${T('Renk değiştir')}"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="${T('Sil')}">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
  const th=ls.get('theme')||'auto';
- $('#side').innerHTML=`<div class="brand"><b></b>Notova</div>
-  ${item('today',I('bell'),'Bugün',calEvents(+d0(Date.now()),+d0(Date.now())+DAY).filter(e=>!e.ok).length)}${item('all',I('all'),'Tüm notlar',live().length)}${item('cal',I('cal'),'Takvim',calEvents(+d0(Date.now()),Date.now()+7*DAY).length)}${item('pinned',I('pin'),'Sabitlenenler',cnt(n=>n.pinned))}${item('rem',I('bell'),'Hatırlatıcılar',nrem)}${me?item('mine',I('check'),'Bana atananlar',nmine):''}${item('trash',I('trash'),'Çöp kutusu',ntr)}
-  <div class="navh">Klasörler<button data-edit>${V.edit?'Bitti':'Düzenle'}</button></div>${fl}
-  <form class="addf" data-add="f"><input placeholder="+ Yeni klasör" aria-label="Yeni klasör adı"></form>
-  ${S.tags.length?`<div class="navh">Etiketler</div>${tl}`:''}
-  <form class="addf" data-add="t"><input placeholder="+ Yeni etiket" aria-label="Yeni etiket adı"></form>
-  <div class="navh">Ortak alanlar</div>${me?SH.spaces.map(sp=>item('s:'+sp.id,I('users'),sp.name,liveSp(sp.id).length)).join('')+`<form class="addf" data-add="s"><input placeholder="+ Yeni ortak alan" aria-label="Yeni ortak alan adı"></form>`:''}${sharedHint()}
+ $('#side').innerHTML=`<div class="brand"><b></b>Noteberry</div>
+  ${item('today',I('bell'),T('Bugün'),calEvents(+d0(Date.now()),+d0(Date.now())+DAY).filter(e=>!e.ok).length)}${item('all',I('all'),T('Tüm notlar'),live().length)}${item('cal',I('cal'),T('Takvim'),calEvents(+d0(Date.now()),Date.now()+7*DAY).length)}${item('pinned',I('pin'),T('Sabitlenenler'),cnt(n=>n.pinned))}${item('rem',I('bell'),T('Hatırlatıcılar'),nrem)}${me?item('mine',I('check'),T('Bana atananlar'),nmine):''}${item('trash',I('trash'),T('Çöp kutusu'),ntr)}
+  <div class="navh">${T('Klasörler')}<button data-edit>${V.edit?T('Bitti'):T('Düzenle')}</button></div>${fl}
+  <form class="addf" data-add="f"><input placeholder="${T('+ Yeni klasör')}" aria-label="${T('Yeni klasör adı')}"></form>
+  ${S.tags.length?`<div class="navh">${T('Etiketler')}</div>${tl}`:''}
+  <form class="addf" data-add="t"><input placeholder="${T('+ Yeni etiket')}" aria-label="${T('Yeni etiket adı')}"></form>
+  <div class="navh">${T('Ortak alanlar')}</div>${me?SH.spaces.map(sp=>item('s:'+sp.id,I('users'),sp.name,liveSp(sp.id).length)).join('')+`<form class="addf" data-add="s"><input placeholder="${T('+ Yeni ortak alan')}" aria-label="${T('Yeni ortak alan adı')}"></form>`:''}${sharedHint()}
   `;
 }
 $('#side').addEventListener('click',e=>{
@@ -538,7 +550,7 @@ $('#side').addEventListener('click',e=>{
  else if(b.dataset.del){const[k,id]=b.dataset.del.split(':');
   if(b.dataset.sure){if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
    if(V.f===k+':'+id)V.f='all';save();renderAll();}
-  else{b.dataset.sure=1;b.style.color='var(--danger)';b.title='Silmek için tekrar bas';toast('Silmek için tekrar bas. Notlar silinmez.');}}
+  else{b.dataset.sure=1;b.style.color='var(--danger)';b.title=T('Silmek için tekrar bas');toast(T('Silmek için tekrar bas. Notlar silinmez.'));}}
 });
 $('#side').addEventListener('input',e=>{const r=e.target.dataset.ren;if(!r)return;const[k,id]=r.split(':');(k==='f'?folder:tag)(id).name=e.target.value;save();renderHome();});
 $('#side').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f.querySelector('input').value.trim();if(!v)return;
@@ -548,7 +560,7 @@ const closeDrawer=()=>{$('#side').classList.remove('open');$('#scrim').classList
 $('#scrim').onclick=closeDrawer;
 function applyTheme(t){ls.set('theme',t);if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;
  let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content='light dark'}
-const PALS=[['kum','Kum','#ee8f72','#f4b87a'],['nane','Nane','#43ab8b','#5bb8d6'],['lavanta','Lavanta','#8a70d6','#d27ab8'],['gok','Gök','#4f88d8','#7d70e0'],['seftali','Şeftali','#e07a8f','#f0a070']];
+const PALS=[['kum',T('Kum'),'#ee8f72','#f4b87a'],['nane',T('Nane'),'#43ab8b','#5bb8d6'],['lavanta',T('Lavanta'),'#8a70d6','#d27ab8'],['gok',T('Gök'),'#4f88d8','#7d70e0'],['seftali',T('Şeftali'),'#e07a8f','#f0a070']];
 function applyPal(k){ls.set('pal',k);if(k==='kum')document.documentElement.removeAttribute('data-pal');else document.documentElement.dataset.pal=k}
 /* not renkleri: anahtar ya da #hex */
 const PAL={y:['#e8c04f','#fff6d6','#ffe1c9'],o:['#eaa07c','#ffe8dc','#ffdbe6'],c:['#ee9a8a','#fde3de','#fbe1f1'],p:['#e79ab5','#fce4ee','#ece3fb'],u:['#cf9ad8','#f6e5fb','#e3e7fd'],v:['#a993e3','#ebe5fb','#ddebfb'],b:['#86aee6','#e0ebfb','#dcf3f3'],a:['#78c2e2','#dbf1fa','#e1f6e8'],m:['#6fc4b4','#d9f4ee','#edf6da'],g:['#7cc49a','#dff4e6','#f6f3d6'],l:['#a9c86a','#edf6da','#fff2d2'],k:['#c9ad84','#f4ebdf','#fbe4da'],n:['#a7acb8','#eef0f3','#e6eaf7']};
@@ -556,8 +568,8 @@ const colVars=c=>{if(!c)return'';const[t,a,b]=c[0]==='#'?[c,`color-mix(in srgb,$
  return`--tint:${t};--pas:light-dark(${a},color-mix(in srgb,${t} 30%,#262830));--pas2:light-dark(${b},color-mix(in srgb,${t} 16%,#2c2840))`};
 const tint=n=>{const v=colVars(n.color);return v?{cls:' tinted',st:` style="${v}"`}:{cls:'',st:''}};
 const setEdCol=n=>{const ed=$('#ed');if(!ed)return;ed.classList.toggle('tinted',!!colVars(n.color));ed.style.cssText=colVars(n.color)};
-function swatches(n,attr){return`<div class="swg">${['',...Object.keys(PAL)].map(k=>`<button ${attr}="${k}" class="${k?'':'none'}${(n.color||'')===k?' on':''}" style="${colVars(k)}" aria-label="Renk"></button>`).join('')}</div>
- <label class="cpick">${I('pen')}Kendi rengini seç<input type="color" data-ccol value="${n.color&&n.color[0]==='#'?n.color:'#a7c7e7'}"></label>`}
+function swatches(n,attr){return`<div class="swg">${['',...Object.keys(PAL)].map(k=>`<button ${attr}="${k}" class="${k?'':'none'}${(n.color||'')===k?' on':''}" style="${colVars(k)}" aria-label="${T('Renk')}"></button>`).join('')}</div>
+ <label class="cpick">${I('pen')}${T('Kendi rengini seç')}<input type="color" data-ccol value="${n.color&&n.color[0]==='#'?n.color:'#a7c7e7'}"></label>`}
 
 /* ---------- home ---------- */
 function sketchSVG(b){
@@ -567,45 +579,45 @@ function sketchSVG(b){
 function cardHTML(n){
  const f=folder(n.folderId),txt=plain(n),d=n.blocks.find(b=>b.type==='draw'&&b.strokes.length),a=n.blocks.filter(b=>b.type==='audio');
  const tn=tint(n);return`<button class="card${tn.cls}"${tn.st} data-open="${n.id}">${n.pinned?`<span class="pin">${I('pin')}</span>`:''}
-  <h3>${esc(n.title||'Başlıksız not')}</h3>${n.locked?`<span class="lk">${I('lock')}Kilitli not</span>`:`${d?sketchSVG(d):''}${txt?`<p>${esc(txt.slice(0,260))}</p>`:''}`}
-  ${a.length?`<span class="aud">${I('wave')} ${a.length} ses kaydı · ${fmtDur(a.reduce((s,x)=>s+(x.dur||0),0))}</span>`:''}
-  <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}${rem(n.id)&&!n.deletedAt?`<span class="chip ${rem(n.id).done?'':'remc'}">${I('bell')}${fmtWhen(rem(n.id).at)}</span>`:''}${n.blocks.some(b=>b.type==='file')?`<span class="chip">${I('clip')}${n.blocks.filter(b=>b.type==='file').length} ek</span>`:''}<span>${n.deletedAt?'silindi '+ago(n.deletedAt):ago(n.updated)}</span></span></button>`;
+  <h3>${esc(n.title||T('Başlıksız not'))}</h3>${n.locked?`<span class="lk">${I('lock')}${T('Kilitli not')}</span>`:`${d?sketchSVG(d):''}${txt?`<p>${esc(txt.slice(0,260))}</p>`:''}`}
+  ${a.length?`<span class="aud">${I('wave')} ${EN?pl(a.length,'recording','recordings'):a.length+' ses kaydı'} · ${fmtDur(a.reduce((s,x)=>s+(x.dur||0),0))}</span>`:''}
+  <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}${rem(n.id)&&!n.deletedAt?`<span class="chip ${rem(n.id).done?'':'remc'}">${I('bell')}${fmtWhen(rem(n.id).at)}</span>`:''}${n.blocks.some(b=>b.type==='file')?`<span class="chip">${I('clip')}${n.blocks.filter(b=>b.type==='file').length}${EN?' attached':' ek'}</span>`:''}<span>${n.deletedAt?T('silindi ')+ago(n.deletedAt):ago(n.updated)}</span></span></button>`;
 }
 function renderHome(){
  document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(V.f==='cal'?'cal':'home')));
  if(V.f==='cal')return renderCal();
  if(V.f==='today')return renderToday();
- const q=V.q.trim().toLocaleLowerCase('tr');
+ const q=V.q.trim().toLocaleLowerCase(LANG);
  const ord=n=>n.pos??n.updated;let list=live().sort((a,b)=>ord(b)-ord(a));
- let title='Tüm notlar',sub='',bar='',sp=null;
- if(V.f==='pinned'){list=list.filter(n=>n.pinned);title='Sabitlenenler'}
+ let title=T('Tüm notlar'),sub='',bar='',sp=null;
+ if(V.f==='pinned'){list=list.filter(n=>n.pinned);title=T('Sabitlenenler')}
  else if(V.f.startsWith('f:')){const f=folder(V.f.slice(2));title=f?.name||'';list=list.filter(n=>n.folderId===f?.id)}
  else if(V.f.startsWith('t:')){const t=tag(V.f.slice(2));title='#'+(t?.name||'');list=list.filter(n=>n.tagIds.includes(t?.id))}
  else if(V.f.startsWith('s:')){sp=space(V.f.slice(2));if(!sp){V.f='all';return renderHome()}title=sp.name;list=liveSp(sp.id).sort((a,b)=>ord(b)-ord(a))}
- else if(V.f==='trash'){title='Çöp kutusu';list=trashed().sort((a,b)=>b.deletedAt-a.deletedAt)}
- else if(V.f==='rem'){title='Hatırlatıcılar';list=Object.keys(S.rem||{}).map(note).filter(n=>n&&!n.deletedAt).sort((a,b)=>rem(a.id).at-rem(b.id).at)}
- else if(V.f==='mine'){title='Bana atananlar';list=mine()}
- if(q)list=list.filter(n=>(n.title+' '+(n.locked?'':plain(n))+' '+n.tagIds.map(id=>tag(id)?.name).join(' ')+' '+(folder(n.folderId)?.name||'')).toLocaleLowerCase('tr').includes(q));
+ else if(V.f==='trash'){title=T('Çöp kutusu');list=trashed().sort((a,b)=>b.deletedAt-a.deletedAt)}
+ else if(V.f==='rem'){title=T('Hatırlatıcılar');list=Object.keys(S.rem||{}).map(note).filter(n=>n&&!n.deletedAt).sort((a,b)=>rem(a.id).at-rem(b.id).at)}
+ else if(V.f==='mine'){title=T('Bana atananlar');list=mine()}
+ if(q)list=list.filter(n=>(n.title+' '+(n.locked?'':plain(n))+' '+n.tagIds.map(id=>tag(id)?.name).join(' ')+' '+(folder(n.folderId)?.name||'')).toLocaleLowerCase(LANG).includes(q));
  const pinned=(V.f==='all'||sp)&&!q?list.filter(n=>n.pinned):[];
  const rest=(V.f==='all'||sp)&&!q?list.filter(n=>!n.pinned):list;
- sub=q?`“${esc(V.q)}” için ${list.length} sonuç`:`${list.length} not`;
+ sub=q?(EN?`${pl(list.length,'result','results')} for “${esc(V.q)}”`:`“${esc(V.q)}” için ${list.length} sonuç`):(EN?pl(list.length,'note','notes'):`${list.length} not`);
  const sec=(h,arr,k)=>arr.length?`${h?`<h2>${h}</h2>`:''}<div class="grid" data-sec="${pinned.length?k:''}">${arr.map(cardHTML).join('')}</div>`:'';
- const body=list.length?sec(pinned.length?I('pin')+'Sabitlenmiş':'',pinned,'pin')+sec(pinned.length?'Diğer notlar':'',rest,'rest')
-  :`<div class="empty">${q?'Eşleşen not yok. Başka bir kelime dene.':(V.f==='trash'?'Çöp kutusu boş. Silinen notlar 30 gün burada kalır.':V.f==='rem'?'Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.':V.f==='mine'?'Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.':sp?'Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.':'Burada henüz not yok. + ile hemen bir not oluştur.')}</div>`;
+ const body=list.length?sec(pinned.length?I('pin')+T('Sabitlenmiş'):'',pinned,'pin')+sec(pinned.length?T('Diğer notlar'):'',rest,'rest')
+  :`<div class="empty">${q?T('Eşleşen not yok. Başka bir kelime dene.'):(V.f==='trash'?T('Çöp kutusu boş. Silinen notlar 30 gün burada kalır.'):V.f==='rem'?T('Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.'):V.f==='mine'?T('Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.'):sp?T('Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.'):T('Burada henüz not yok. + ile hemen bir not oluştur.'))}</div>`;
  const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
- const chips=`<div class="chips" id="chips">${chip('today','Bugün','☀️ ')}${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
- const sc=fbState==='out'&&V.f==='all'&&!q?`<div class="signcard" id="signcard"><div class="stx"><b>Ailenle ve arkadaşlarınla ortak not</b><span>Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.</span></div><button class="gbtn" data-signin>${GLOGO}Google ile devam et</button></div>`:'';
+ const chips=`<div class="chips" id="chips">${chip('today',T('Bugün'),'☀️ ')}${chip('all',T('Tümü'))}${chip('pinned',T('Sabitli'),I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
+ const sc=fbState==='out'&&V.f==='all'&&!q?`<div class="signcard" id="signcard"><div class="stx"><b>${T('Ailenle ve arkadaşlarınla ortak not')}</b><span>${T('Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.')}</span></div><button class="gbtn" data-signin>${GLOGO}${T('Google ile devam et')}</button></div>`:'';
  const rn=sp?'s:'+sp.id:/^[ft]:/.test(V.f)?V.f:'';
- $('#home').innerHTML=`${chips}<h1${rn?` class="rnh" data-rn="${rn}"`:''}>${esc(title)}${rn?I('pen'):''}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${sp.members.length} kişi · ${sub}${canEdit(sp)?'':' · sadece görüntüleme'}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?'Ad, üyeler ve davet':'Üyeler ve davet'}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span><button class="pill" data-cedit="${V.f}">${I('pen')}Düzenle ya da sil</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
+ $('#home').innerHTML=`${chips}<h1${rn?` class="rnh" data-rn="${rn}"`:''}>${esc(title)}${rn?I('pen'):''}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${EN?pl(sp.members.length,'person','people'):sp.members.length+' kişi'} · ${sub}${canEdit(sp)?'':T(' · sadece görüntüleme')}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?T('Ad, üyeler ve davet'):T('Üyeler ve davet')}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span><button class="pill" data-cedit="${V.f}">${I('pen')}${T('Düzenle ya da sil')}</button></div>`:`<p class="sub">${sub}</p>`}${sc}${body}`;
  $('#chips .on')?.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 /* ---------- takvim ---------- */
 const CV={v:ls.get('calv')||'m',d:new Date()};CV.d.setHours(0,0,0,0);
-const TRM=i=>new Date(2026,i,1).toLocaleDateString('tr-TR',{month:'long'}),TRW=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const TRM=i=>new Date(2026,i,1).toLocaleDateString(LOC,{month:'long'}),TRW=[T('Pzt'),T('Sal'),T('Çar'),T('Per'),T('Cum'),T('Cmt'),T('Paz')];
 const d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d};
 const dk=t=>{const d=new Date(t);return d.getFullYear()*1e4+d.getMonth()*100+d.getDate()};
 const wkStart=t=>{const d=d0(t);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
-const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const hm=t=>new Date(t).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
 const isToday=t=>dk(t)===dk(Date.now());
 const prevAt=(t,r)=>{const d=new Date(t);if(r==='d')d.setDate(d.getDate()-1);else if(r==='w')d.setDate(d.getDate()-7);else if(r==='m')d.setMonth(d.getMonth()-1);return d.getTime()};
 /* görev kaydı: ortak notta n.due (herkes görür), kişiselde S.rem */
@@ -615,7 +627,7 @@ function streak(r){if(!r?.rep)return 0;const lg=new Set(r.log||[]);let t=r.at,i=
 function toggleOcc(n,t){const r=remOf(n);if(!r)return;const k=dk(t);let done;
  if(r.sh){if(r.rep){const lg=new Set(n.log||[]);done=!lg.has(k);done?lg.add(k):lg.delete(k);n.log=[...lg].slice(-400)}else{n.ok=done=!n.ok}n.okBy=done?me?.name:'';shWrite(n,true)}
  else{const x=S.rem[n.id];if(x.rep){const lg=new Set(x.log||[]);done=!lg.has(k);done?lg.add(k):lg.delete(k);x.log=[...lg].slice(-400)}else x.ok=done=!x.ok;save()}
- if(done){const st=streak(remOf(n));navigator.vibrate?.(15);toast(st>1?`🔥 ${st} ${({d:'gün',w:'hafta',m:'ay'})[r.rep]} üst üste!`:'Tamamlandı ✓')}}
+ if(done){const st=streak(remOf(n));navigator.vibrate?.(15);toast(st>1?(EN?`🔥 ${st} ${({d:'days',w:'weeks',m:'months'})[r.rep]} in a row!`:`🔥 ${st} ${({d:'gün',w:'hafta',m:'ay'})[r.rep]} üst üste!`):T('Tamamlandı ✓'))}}
 function calEvents(from,to){const out=[],seen=new Set();
  const add=(n,r)=>{let t=r.at,i=0;if(r.rep){while(t<from&&i++<3000)t=nextAt(t,r.rep);while(t<to&&i++<3400){out.push({n,t,r,ok:occOk(r,t)});t=nextAt(t,r.rep)}}else if(t>=from&&t<to)out.push({n,t,r,ok:!!r.ok})};
  if(me)SH.spaces.forEach(sp=>liveSp(sp.id).forEach(n=>{if(n.due){seen.add(n.id);add(n,remOf(n))}}));
@@ -623,8 +635,8 @@ function calEvents(from,to){const out=[],seen=new Set();
  return out.sort((a,b)=>a.t-b.t)}
 const byDay=ev=>{const m={};ev.forEach(e=>(m[dk(e.t)]=m[dk(e.t)]||[]).push(e));return m};
 const cst=n=>colVars(n.color)||'--tint:var(--hot);--pas:var(--soft);--pas2:var(--soft)';
-const cchip=(e,time)=>`<button class="cchip${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}${e.n.spaceId?'👥 ':''}${esc(e.n.title||'Başlıksız')}</button>`;
-const evRow=e=>{const st=e.r.rep?streak(e.r):0,sp=e.n.spaceId&&space(e.n.spaceId);return`<div class="drow"><button class="dck${e.ok?' on':''}" data-ok="${e.n.id}" data-t="${e.t}" aria-label="Tamamlandı">${I('check')}</button><button class="dti${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}${st?` · 🔥 ${st}`:''}${sp?' · 👥 '+esc(sp.name):''}${e.ok&&e.n.okBy&&e.r.sh?' · ✓ '+esc(e.n.okBy):''}</span></button></div>`};
+const cchip=(e,time)=>`<button class="cchip${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}${e.n.spaceId?'👥 ':''}${esc(e.n.title||T('Başlıksız'))}</button>`;
+const evRow=e=>{const st=e.r.rep?streak(e.r):0,sp=e.n.spaceId&&space(e.n.spaceId);return`<div class="drow"><button class="dck${e.ok?' on':''}" data-ok="${e.n.id}" data-t="${e.t}" aria-label="${T('Tamamlandı')}">${I('check')}</button><button class="dti${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}"><b>${esc(e.n.title||T('Başlıksız'))}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}${st?` · 🔥 ${st}`:''}${sp?' · 👥 '+esc(sp.name):''}${e.ok&&e.n.okBy&&e.r.sh?' · ✓ '+esc(e.n.okBy):''}</span></button></div>`};
 function renderCal(){
  const keep=CV.v==='d'&&CV.scrolled?$('.tlw')?.scrollTop:null;
  const v=CV.v,d=CV.d,y=d.getFullYear(),m=d.getMonth();let label='',body='';
@@ -632,24 +644,24 @@ function renderCal(){
   const bd=byDay(calEvents(+st,+en));let cells='';
   for(let i=0;i<42;i++){const c=new Date(st);c.setDate(st.getDate()+i);const ev=bd[dk(c)]||[];
    cells+=`<div class="mc${c.getMonth()!==m?' out':''}${isToday(c)?' today':''}" data-day="${+c}"><span class="dn">${c.getDate()}</span>${ev.slice(0,3).map(e=>cchip(e)).join('')}${ev.length>3?`<span class="more">+${ev.length-3}</span>`:''}</div>`}
-  body=`<div class="mgrid">${TRW.map(w=>`<b class="wh">${w}</b>`).join('')}${cells}</div><p class="calhint">Bir güne dokun, görev ekle.</p>`}
+  body=`<div class="mgrid">${TRW.map(w=>`<b class="wh">${w}</b>`).join('')}${cells}</div><p class="calhint">${T('Bir güne dokun, görev ekle.')}</p>`}
  else if(v==='w'){const st=wkStart(d),en=new Date(st);en.setDate(st.getDate()+7);const l=new Date(en-DAY);
   label=st.getMonth()===l.getMonth()?`${st.getDate()} – ${l.getDate()} ${TRM(l.getMonth())}`:`${st.getDate()} ${TRM(st.getMonth()).slice(0,3)} – ${l.getDate()} ${TRM(l.getMonth()).slice(0,3)}`;
   const bd=byDay(calEvents(+st,+en));
   body=`<div class="wlist">${[0,1,2,3,4,5,6].map(i=>{const c=new Date(st);c.setDate(st.getDate()+i);const ev=bd[dk(c)]||[];
-   return`<div class="wrow${isToday(c)?' today':''}"><button class="wd" data-goday="${+c}"><b>${TRW[i]}</b><span>${c.getDate()}</span></button><div class="wev">${ev.map(e=>cchip(e,1)).join('')||'<span class="none">Boş</span>'}</div><button class="wadd" data-day="${+c}" aria-label="Görev ekle">${I('plus')}</button></div>`}).join('')}</div>`}
- else if(v==='d'){label=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});const en=new Date(d);en.setDate(d.getDate()+1);
+   return`<div class="wrow${isToday(c)?' today':''}"><button class="wd" data-goday="${+c}"><b>${TRW[i]}</b><span>${c.getDate()}</span></button><div class="wev">${ev.map(e=>cchip(e,1)).join('')||('<span class="none">'+T('Boş')+'</span>')}</div><button class="wadd" data-day="${+c}" aria-label="${T('Görev ekle')}">${I('plus')}</button></div>`}).join('')}</div>`}
+ else if(v==='d'){label=d.toLocaleDateString(LOC,{day:'numeric',month:'long',weekday:'long'});const en=new Date(d);en.setDate(d.getDate()+1);
   const ev=calEvents(+d,+en),H=56,grp={};ev.forEach(e=>(grp[new Date(e.t).getHours()]=grp[new Date(e.t).getHours()]||[]).push(e));
-  let ev2='';for(const h in grp)grp[h].forEach((e,i,a)=>{const x=new Date(e.t);ev2+=`<button class="tev${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)};top:${(x.getHours()+x.getMinutes()/60)*H+2}px;left:calc(52px + (100% - 56px) * ${i}/${a.length});width:calc((100% - 56px) / ${a.length} - 4px)"><b>${esc(e.n.title||'Başlıksız')}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}</span></button>`});
+  let ev2='';for(const h in grp)grp[h].forEach((e,i,a)=>{const x=new Date(e.t);ev2+=`<button class="tev${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)};top:${(x.getHours()+x.getMinutes()/60)*H+2}px;left:calc(52px + (100% - 56px) * ${i}/${a.length});width:calc((100% - 56px) / ${a.length} - 4px)"><b>${esc(e.n.title||T('Başlıksız'))}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}</span></button>`});
   const now=new Date();
-  body=`<button class="srow dayadd" data-day="${+d}">${I('plus')}Bu güne görev ekle<span class="chk">${ev.length} görev</span></button>
+  body=`<button class="srow dayadd" data-day="${+d}">${I('plus')}${T('Bu güne görev ekle')}<span class="chk">${EN?pl(ev.length,'task','tasks'):ev.length+' görev'}</span></button>
   <div class="tlw"><div class="tl" style="height:${24*H}px">${Array.from({length:24},(_,h)=>`<div class="hr" data-hr="${h}" style="top:${h*H}px;height:${H}px"><span>${String(h).padStart(2,'0')}:00</span></div>`).join('')}
   ${isToday(d)?`<div class="nowl" style="top:${(now.getHours()+now.getMinutes()/60)*H}px"></div>`:''}${ev2}</div></div>`}
  else{label=String(y);const st=new Date(y,0,1),en=new Date(y+1,0,1),bd=byDay(calEvents(+st,+en));
   body=`<div class="ygrid">${Array.from({length:12},(_,mi)=>{const f=new Date(y,mi,1),off=(f.getDay()+6)%7,nd=new Date(y,mi+1,0).getDate();
    return`<div class="ym"><button class="ymh" data-mon="${mi}">${TRM(mi)}</button><div class="ymd">${TRW.map(w=>`<i>${w[0]}</i>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:nd},(_,k)=>{const c=new Date(y,mi,k+1);return`<button data-goday="${+c}" class="${bd[dk(c)]?'has':''}${isToday(c)?' today':''}">${k+1}</button>`}).join('')}</div></div>`}).join('')}</div>`}
- $('#home').innerHTML=`<div class="calh"><h1>${esc(label)}</h1><div class="calnav"><button class="ib" data-nav="-1" aria-label="Önceki">${I('back')}</button><button class="tbtn" data-nav="0">Bugün</button><button class="ib nxt" data-nav="1" aria-label="Sonraki">${I('back')}</button></div></div>
- <div class="seg">${[['d','Gün'],['w','Hafta'],['m','Ay'],['y','Yıl']].map(([k,l])=>`<button data-cv="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}</div><div class="calb cv-${v}">${body}</div>`;
+ $('#home').innerHTML=`<div class="calh"><h1>${esc(label)}</h1><div class="calnav"><button class="ib" data-nav="-1" aria-label="${T('Önceki')}">${I('back')}</button><button class="tbtn" data-nav="0">${T('Bugün')}</button><button class="ib nxt" data-nav="1" aria-label="${T('Sonraki')}">${I('back')}</button></div></div>
+ <div class="seg">${[['d',T('Gün')],['w',T('Hafta')],['m',T('Ay')],['y',T('Yıl')]].map(([k,l])=>`<button data-cv="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}</div><div class="calb cv-${v}">${body}</div>`;
  if(keep!=null&&$('.tlw'))$('.tlw').scrollTop=keep;
  if(v==='d'&&!CV.scrolled){CV.scrolled=1;const h=isToday(d)?Math.max(0,new Date().getHours()-1):8;requestAnimationFrame(()=>{const t=$('.tlw');if(t)t.scrollTop=h*56-10})}
 }
@@ -667,14 +679,14 @@ function calClick(e){const b=e.target.closest('[data-cv],[data-nav],[data-goday]
 function daySheet(ts,hour){
  const day=d0(ts),en=new Date(day);en.setDate(day.getDate()+1);const ev=calEvents(+day,+en);let typ='text',rep='',dest=daySheet.dest||'';if(dest&&!space(dest))dest='';const sps=me?SH.spaces.filter(canEdit):[];
  const p=x=>String(x).padStart(2,'0'),tm=hour!=null?p(hour)+':00':(isToday(day)&&new Date().getHours()>=8?p(Math.min(23,new Date().getHours()+1))+':00':'09:00');
- sheet(`<h4>${day.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}</h4>
- <div class="dlist">${ev.map(evRow).join('')||'<div class="hint">Bu gün için görev yok.</div>'}</div>
- <form class="cadd" id="caddf"><input id="ctitle" placeholder="Yeni görev, plan, not…" enterkeyhint="done" autocomplete="off"><input type="time" id="ctime" value="${tm}" aria-label="Saat"></form>
- <div class="repc" id="ctyp"><button data-ty="text" class="on">${I('text')}Görev</button><button data-ty="check">${I('list')}Yapılacaklar listesi</button></div>
+ sheet(`<h4>${day.toLocaleDateString(LOC,{day:'numeric',month:'long',weekday:'long'})}</h4>
+ <div class="dlist">${ev.map(evRow).join('')||('<div class="hint">'+T('Bu gün için görev yok.')+'</div>')}</div>
+ <form class="cadd" id="caddf"><input id="ctitle" placeholder="${T('Yeni görev, plan, not…')}" enterkeyhint="done" autocomplete="off"><input type="time" id="ctime" value="${tm}" aria-label="${T('Saat')}"></form>
+ <div class="repc" id="ctyp"><button data-ty="text" class="on">${I('text')}${T('Görev')}</button><button data-ty="check">${I('list')}${T('Yapılacaklar listesi')}</button></div>
  <div class="repc" id="crep">${REPS.map(([k,l])=>`<button data-rp="${k}" class="${k?'':'on'}">${l}</button>`).join('')}</div>
- ${sps.length?`<div class="hint">Kimin takvimine</div><div class="repc" id="cdst"><button data-ds="" class="${dest?'':'on'}">Sadece ben</button>${sps.map(x=>`<button data-ds="${x.id}" class="${dest===x.id?'on':''}">👥 ${esc(x.name)}</button>`).join('')}</div>`:''}
- <button class="pbtn wide" data-cadd>${I('plus')}Ekle</button>
- ${CV.v!=='d'||V.f!=='cal'?`<button class="srow" data-goday="${+day}">${I('cal')}Gün görünümünde aç</button>`:''}`,
+ ${sps.length?`<div class="hint">${T('Kimin takvimine')}</div><div class="repc" id="cdst"><button data-ds="" class="${dest?'':'on'}">${T('Sadece ben')}</button>${sps.map(x=>`<button data-ds="${x.id}" class="${dest===x.id?'on':''}">👥 ${esc(x.name)}</button>`).join('')}</div>`:''}
+ <button class="pbtn wide" data-cadd>${I('plus')}${T('Ekle')}</button>
+ ${CV.v!=='d'||V.f!=='cal'?`<button class="srow" data-goday="${+day}">${I('cal')}${T('Gün görünümünde aç')}</button>`:''}`,
  b=>{if(b.dataset.ty){typ=b.dataset.ty;$('#ctyp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.rp!==undefined){rep=b.dataset.rp;$('#crep').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.ds!==undefined){dest=daySheet.dest=b.dataset.ds;$('#cdst').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
@@ -684,34 +696,34 @@ function daySheet(ts,hour){
   if('cadd'in b.dataset)add()});
  $('#caddf').onsubmit=e=>{e.preventDefault();add()};
  if(hour!=null||!ev.length)setTimeout(()=>$('#ctitle')?.focus(),120);
- function add(){const ti=$('#ctitle').value.trim();if(!ti){$('#ctitle').focus();return toast('Önce bir başlık yaz')}
+ function add(){const ti=$('#ctitle').value.trim();if(!ti){$('#ctitle').focus();return toast(T('Önce bir başlık yaz'))}
   const[h,mi]=($('#ctime').value||'09:00').split(':').map(Number),at=new Date(day);at.setHours(h,mi,0,0);const t=+at;
   const blk={id:uid(),...(typ==='check'?{type:'check',items:[{t:'',d:false}]}:{type:'text',text:''})};let n;
   if(dest){n=normNote({id:uid()+uid(),pos:Date.now(),spaceId:dest,color:rcol(),title:ti,blocks:[blk],due:t,dueRep:rep,createdBy:meRef(),updatedBy:meRef()});(SH.notes[dest]=SH.notes[dest]||[]).push(n);shWrite(n,true);(S.dn=S.dn||{})[n.id+':'+t]=1;save()}
   else{n={id:uid(),title:ti,folderId:'',tagIds:[],pinned:false,color:rcol(),created:Date.now(),updated:Date.now(),blocks:[blk]};S.notes.push(n);setRem(n,t,rep);if(t<=Date.now()&&!rep)S.rem[n.id].done=true;save()}
-  if(ls.get('gcal')==='1')openGcal(n,t,rep);askNotify();toast(`Eklendi: ${hm(t)}${rep?' · '+repL(rep):''}`);
+  if(ls.get('gcal')==='1')openGcal(n,t,rep);askNotify();toast(`${T('Eklendi:')} ${hm(t)}${rep?' · '+repL(rep):''}`);
   if(typ==='check'){closeSheet();openNote(n.id);setTimeout(()=>$('.ck input[type=text]')?.focus(),300);return}
   daySheet(ts,hour);renderAll()}
 }
 function todayChips(){const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
- return`<div class="chips" id="chips">${chip('today','Bugün','☀️ ')}${chip('all','Tümü')}${chip('pinned','Sabitli',I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`}
+ return`<div class="chips" id="chips">${chip('today',T('Bugün'),'☀️ ')}${chip('all',T('Tümü'))}${chip('pinned',T('Sabitli'),I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`}
 function renderToday(){const t0=+d0(Date.now()),t1=t0+DAY,now=new Date();
  const today=calEvents(t0,t1),late=calEvents(t0-14*DAY,t0).filter(e=>!e.ok&&!e.r.rep),habits=[];const hs=new Set();
  calEvents(t0,t0+7*DAY).forEach(e=>{if(e.r.rep&&!hs.has(e.n.id)){hs.add(e.n.id);habits.push(e)}});
  const asg=mine(),pins=live().filter(n=>n.pinned).slice(0,6),done=today.filter(e=>e.ok).length;
- const greet=now.getHours()<6?'İyi geceler':now.getHours()<12?'Günaydın':now.getHours()<18?'İyi günler':'İyi akşamlar';
+ const greet=now.getHours()<6?T('İyi geceler'):now.getHours()<12?T('Günaydın'):now.getHours()<18?T('İyi günler'):T('İyi akşamlar');
  const sec=(h,html)=>html?`<h2>${h}</h2>${html}`:'';
- $('#home').innerHTML=`${todayChips()}<h1>${greet}${me?', '+esc(me.name.split(' ')[0]):''}</h1><p class="sub">${now.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}${today.length?` · ${done}/${today.length} görev bitti`:''}</p>
+ $('#home').innerHTML=`${todayChips()}<h1>${greet}${me?', '+esc(me.name.split(' ')[0]):''}</h1><p class="sub">${now.toLocaleDateString(LOC,{day:'numeric',month:'long',weekday:'long'})}${today.length?` · ${done}/${today.length} ${T('görev bitti')}`:''}</p>
  ${today.length?`<div class="tprog"><i style="width:${Math.round(done/today.length*100)}%"></i></div>`:''}
- <div class="tday">${sec('⏰ Geciken',late.length?`<div class="dlist">${late.map(evRow).join('')}</div>`:'')}
- ${sec('📅 Bugün',`<div class="dlist">${today.map(evRow).join('')||'<div class="hint">Bugün için görev yok.</div>'}</div><button class="srow dayadd" data-tadd>${I('plus')}Bugüne görev ekle</button>`)}
- ${sec('🔥 Alışkanlıklar',habits.length?`<div class="habs">${habits.map(e=>{const st=streak(e.r);return`<button class="hab" data-open="${e.n.id}" style="${cst(e.n)}"><b>${st}</b><span>${esc(e.n.title||'Alışkanlık')}</span><small>${repL(e.r.rep)} · seri</small></button>`}).join('')}</div>`:'')}
- ${sec('📌 Sana atananlar',asg.length?`<div class="grid">${asg.map(cardHTML).join('')}</div>`:'')}
- ${sec(I('pin')+' Sabitli notlar',pins.length?`<div class="grid">${pins.map(cardHTML).join('')}</div>`:'')}</div>`}
+ <div class="tday">${sec(T('⏰ Geciken'),late.length?`<div class="dlist">${late.map(evRow).join('')}</div>`:'')}
+ ${sec(T('📅 Bugün'),`<div class="dlist">${today.map(evRow).join('')||('<div class="hint">'+T('Bugün için görev yok.')+'</div>')}</div><button class="srow dayadd" data-tadd>${I('plus')}${T('Bugüne görev ekle')}</button>`)}
+ ${sec(T('🔥 Alışkanlıklar'),habits.length?`<div class="habs">${habits.map(e=>{const st=streak(e.r);return`<button class="hab" data-open="${e.n.id}" style="${cst(e.n)}"><b>${st}</b><span>${esc(e.n.title||T('Alışkanlık'))}</span><small>${repL(e.r.rep)} ${T('· seri')}</small></button>`}).join('')}</div>`:'')}
+ ${sec(T('📌 Sana atananlar'),asg.length?`<div class="grid">${asg.map(cardHTML).join('')}</div>`:'')}
+ ${sec(I('pin')+T(' Sabitli notlar'),pins.length?`<div class="grid">${pins.map(cardHTML).join('')}</div>`:'')}</div>`}
 function renderMainShell(){
  $('#main').innerHTML=`<div class="top">
-  <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="Notlarda ara" value="${esc(V.q)}"></label>
-  <button class="new" id="newBtn">${I('plus')}<span>Yeni not</span></button>${me?`<button class="meav" id="meBtn" title="${esc(me.email)}">${av(me.email,me.name)}</button>`:''}</div><div class="home" id="home"></div>`;
+  <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="${T('Notlarda ara')}" value="${esc(V.q)}"></label>
+  <button class="new" id="newBtn">${I('plus')}<span>${T('Yeni not')}</span></button>${me?`<button class="meav" id="meBtn" title="${esc(me.email)}">${av(me.email,me.name)}</button>`:''}</div><div class="home" id="home"></div>`;
  $('#q').oninput=e=>{V.q=e.target.value;if(V.f==='cal'){V.f='all';renderSide()}renderHome()};
  $('#newBtn').onclick=quickSheet;$('#meBtn')&&($('#meBtn').onclick=settingsSheet);
  const home=$('#home');let lp=null,lpFired=false,sx=0,sy=0;
@@ -731,7 +743,7 @@ function renderMainShell(){
  function dend(commit){const d=dr;dr=null;clearInterval(d.iv);d.c.classList.remove('lift','drag');d.c.style.transform='';d.chip?.classList.remove('dropon');
   if(!d.moved){if(commit)menuFor(d.id);return}if(!commit){renderHome();return}
   const n0=note(d.id);
-  if(d.chip&&n0&&!n0.spaceId){const fid=d.chip.dataset.f.slice(2);n0.folderId=fid;save();renderAll();return toast('“'+(n0.title||'Not')+'” '+(folder(fid)?.name||'klasör')+' klasörüne taşındı')}
+  if(d.chip&&n0&&!n0.spaceId){const fid=d.chip.dataset.f.slice(2);n0.folderId=fid;save();renderAll();return toast(EN?'Moved “'+(n0.title||'Note')+'” to '+(folder(fid)?.name||'folder'):'“'+(n0.title||'Not')+'” '+(folder(fid)?.name||'klasör')+' klasörüne taşındı')}
   const base=Date.now(),grids=[...home.querySelectorAll('.grid')];let i=0;
   grids.forEach(g=>[...g.querySelectorAll('.card[data-open]')].forEach(c=>{const n=note(c.dataset.open);if(!n)return;const np=base-(i++)*1000;
    const pin=g.dataset.sec==='pin'?true:g.dataset.sec==='rest'?false:n.pinned;if(n.pos!==np||n.pinned!==pin){n.pos=np;n.pinned=pin;if(n.spaceId)shWrite(n,true)}}));
@@ -768,12 +780,12 @@ function sheet(html,onClick,onClose){
 }
 function closeSheet(fromPop){const bg=$('#sheetbg');if(!bg)return;bg._close&&bg._close();bg.remove();if(!fromPop&&bg._hist)dropLayer()}
 function quickSheet(){
- sheet(`<h4>Yeni not</h4><div class="qgrid">
-  <button class="qbtn" data-q="text">${I('text')}Yazı</button><button class="qbtn" data-q="check">${I('list')}Liste</button><button class="qbtn" data-q="draw">${I('pen')}Çizim</button>
-  <button class="qbtn" data-q="rec">${I('rec')}Ses kaydı</button><button class="qbtn hot" data-q="dict">${I('mic')}Sesle yaz</button><button class="qbtn" data-q="ocr">${I('scan')}Fotoğraftan yazı</button></div>
-  <button class="srow tplrow" data-q="tpl">${I('tpl')}Şablondan başla<span class="chk">${TPL.length} şablon ›</span></button>
-  <button class="srow tplrow shrow" data-q="space">${I('users')}Ortak alan oluştur ve davet et<span class="chk">›</span></button>
-  ${me?SH.spaces.filter(canEdit).map(sp=>`<button class="srow" data-qs="${sp.id}">${I('users')}${esc(sp.name)} alanına not ekle<span class="chk">${sp.members.length} kişi</span></button>`).join(''):''}`,
+ sheet(`<h4>${T('Yeni not')}</h4><div class="qgrid">
+  <button class="qbtn" data-q="text">${I('text')}${T('Yazı')}</button><button class="qbtn" data-q="check">${I('list')}${T('Liste')}</button><button class="qbtn" data-q="draw">${I('pen')}${T('Çizim')}</button>
+  <button class="qbtn" data-q="rec">${I('rec')}${T('Ses kaydı')}</button><button class="qbtn hot" data-q="dict">${I('mic')}${T('Sesle yaz')}</button><button class="qbtn" data-q="ocr">${I('scan')}${T('Fotoğraftan yazı')}</button></div>
+  <button class="srow tplrow" data-q="tpl">${I('tpl')}${T('Şablondan başla')}<span class="chk">${TPL.length} ${EN?'templates':'şablon'} ›</span></button>
+  <button class="srow tplrow shrow" data-q="space">${I('users')}${T('Ortak alan oluştur ve davet et')}<span class="chk">›</span></button>
+  ${me?SH.spaces.filter(canEdit).map(sp=>`<button class="srow" data-qs="${sp.id}">${I('users')}${EN?'Add a note to '+esc(sp.name):esc(sp.name)+' alanına not ekle'}<span class="chk">${EN?pl(sp.members.length,'person','people'):sp.members.length+' kişi'}</span></button>`).join(''):''}`,
  b=>{if(b.dataset.qs){closeSheet();V.f='s:'+b.dataset.qs;renderAll();return newNote('text',true)}const t=b.dataset.q;if(!t)return;if(t==='tpl')return tplSheet();if(t==='space')return spaceNewSheet();closeSheet();
   if(t==='ocr'){newNote('text',false);return ocrInto(cur)}
   newNote(t==='check'||t==='draw'?t:'text',t==='text'||t==='blank');
@@ -781,19 +793,19 @@ function quickSheet(){
 }
 function noteMenu(id){
  const n=note(id);if(!n)return;
- if(n.spaceId&&!canEdit(space(n.spaceId)))return toast('Bu alanda sadece görüntüleme yetkin var');
+ if(n.spaceId&&!canEdit(space(n.spaceId)))return toast(T('Bu alanda sadece görüntüleme yetkin var'));
  const shareTo=!n.spaceId&&me?SH.spaces.filter(canEdit):[];
- sheet(`<h4>${esc(n.title||'Başlıksız not')}</h4>
-  <button class="srow" data-m="pin">${I('pin')}${n.pinned?'Sabitlemeyi kaldır':'Sabitle'}</button>
-  ${shareTo.length?`<div class="hint">Ortak alana paylaş</div>${shareTo.map(x=>`<button class="srow" data-cp="${x.id}">${I('users')}${esc(x.name)}</button>`).join('')}`:''}
-  ${n.spaceId?'':`<div class="hint">Klasöre taşı</div>
-  <button class="srow" data-mf="">${I('folder')}Klasörsüz${!n.folderId?'<span class="chk">✓</span>':''}</button>`}
+ sheet(`<h4>${esc(n.title||T('Başlıksız not'))}</h4>
+  <button class="srow" data-m="pin">${I('pin')}${n.pinned?T('Sabitlemeyi kaldır'):T('Sabitle')}</button>
+  ${shareTo.length?`<div class="hint">${T('Ortak alana paylaş')}</div>${shareTo.map(x=>`<button class="srow" data-cp="${x.id}">${I('users')}${esc(x.name)}</button>`).join('')}`:''}
+  ${n.spaceId?'':`<div class="hint">${T('Klasöre taşı')}</div>
+  <button class="srow" data-mf="">${I('folder')}${T('Klasörsüz')}${!n.folderId?'<span class="chk">✓</span>':''}</button>`}
   ${n.spaceId?'':S.folders.map(f=>`<button class="srow" data-mf="${f.id}"><span class="dot" style="background:${f.color}"></span>${esc(f.name)}${n.folderId===f.id?'<span class="chk">✓</span>':''}</button>`).join('')}
-  <div class="hint">Renk</div>${swatches(n,'data-mc')}
-  ${isTWA()?`<button class="srow" data-m="widget">${I('plus')}Ana ekrana widget olarak ekle</button>`:''}
-  ${n.spaceId?'':`<button class="srow" data-m="lock">${I('lock')}${n.locked?'Kilidi kaldır':'Notu kilitle'}</button>`}
-  <button class="srow" data-m="rem">${I('bell')}Hatırlatıcı${rem(n.id)&&!rem(n.id).done?`<span class="chk">${fmtWhen(rem(n.id).at)}</span>`:''}</button>
-  <button class="srow red" data-m="del">${I('trash')}Çöp kutusuna taşı</button>`,
+  <div class="hint">${T('Renk')}</div>${swatches(n,'data-mc')}
+  ${isTWA()?`<button class="srow" data-m="widget">${I('plus')}${T('Ana ekrana widget olarak ekle')}</button>`:''}
+  ${n.spaceId?'':`<button class="srow" data-m="lock">${I('lock')}${n.locked?T('Kilidi kaldır'):T('Notu kilitle')}</button>`}
+  <button class="srow" data-m="rem">${I('bell')}${T('Hatırlatıcı')}${rem(n.id)&&!rem(n.id).done?`<span class="chk">${fmtWhen(rem(n.id).at)}</span>`:''}</button>
+  <button class="srow red" data-m="del">${I('trash')}${T('Çöp kutusuna taşı')}</button>`,
  b=>{
   if(b.dataset.m==='pin')n.pinned=!n.pinned;
   else if(b.dataset.cp){copyToSpace(n,b.dataset.cp);closeSheet();return}
@@ -804,7 +816,7 @@ function noteMenu(id){
   else if(b.dataset.m==='widget'){closeSheet();return sendWidget(n,'pin')}
   else if(b.dataset.m==='del'){trashNote(n);closeSheet();renderAll();return}
   else if(0){
-   if(n.spaceId)delShared(n);else{n.blocks.filter(x=>x.type==='audio').forEach(x=>blobDel(x.blobId));S.notes=S.notes.filter(x=>x!==n);save()}closeSheet();renderAll();toast('Not silindi');return}
+   if(n.spaceId)delShared(n);else{n.blocks.filter(x=>x.type==='audio').forEach(x=>blobDel(x.blobId));S.notes=S.notes.filter(x=>x!==n);save()}closeSheet();renderAll();toast(T('Not silindi'));return}
   else return;
   n.updated=Date.now();if(n.spaceId)shWrite(n,true);else save();closeSheet();renderAll();
  });
@@ -819,34 +831,37 @@ function foldersSheet(){
 let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
 function settingsSheet(){
  const th=ls.get('theme')||'auto',ios=/iphone|ipad/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches;
- sheet(`<h4>Ayarlar</h4><div class="hint">Görünüm</div>
-  ${[['auto','Otomatik (telefona uyar)'],['light','Açık'],['dark','Koyu']].map(([k,l])=>`<button class="srow" data-th="${k}">${l}${th===k?'<span class="chk">✓</span>':''}</button>`).join('')}
-  <div class="hint">Renk teması</div>
+ sheet(`<h4>${T('Ayarlar')}</h4><div class="hint">${EN?'Language':'Dil'}</div>
+  ${[['tr','Türkçe'],['en','English']].map(([k,l])=>`<button class="srow" data-lang="${k}">${l}${LANG===k?'<span class="chk">✓</span>':''}</button>`).join('')}
+  <div class="hint">${T('Görünüm')}</div>
+  ${[['auto',T('Otomatik (telefona uyar)')],['light',EN?'Light':'Açık'],['dark',T('Koyu')]].map(([k,l])=>`<button class="srow" data-th="${k}">${l}${th===k?'<span class="chk">✓</span>':''}</button>`).join('')}
+  <div class="hint">${T('Renk teması')}</div>
   <div class="pals">${PALS.map(([k,l,h,bg])=>`<button data-pal="${k}" class="${(ls.get('pal')||'kum')===k?'on':''}"><i style="background:linear-gradient(135deg,${h},${bg})"></i>${l}</button>`).join('')}</div>
-  <div class="hint">Bildirimler</div>
-  ${NTOK?(ls.get('nperm')==='0'?'<div class="hint">Notova\'nın bildirim izni kapalı. Telefonun <b>Ayarlar → Uygulamalar → Notova → Bildirimler</b> bölümünden aç, sonra Notova\'yı kapatıp yeniden aç.</div>':'<div class="hint">Açık: bildirimler doğrudan Notova uygulamasına gelir (uygulama kapalıyken de).</div><button class="srow" data-s="pushchk">'+I('bell')+'Bildirim kaydını kontrol et</button>'):!('Notification'in window)?'<div class="hint">Bu tarayıcı bildirim desteklemiyor.</div>':Notification.permission==='granted'?'<div class="hint">Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.</div><button class="srow" data-s="pushchk">'+I('bell')+'Uygulama kapalıyken bildirimi kontrol et</button>':Notification.permission==='denied'?'<div class="hint">Bildirim izni kapalı. Telefonun <b>Ayarlar → Uygulamalar → Notova → Bildirimler</b> bölümünden aç, sonra uygulamayı kapatıp yeniden aç.</div>':`<button class="srow" data-s="notify">${I('bell')}Bildirimleri aç</button>`}
-  <div class="hint">Bulut eşitleme</div><div class="srow syncrow">${I('up')}<span id="syncst">${syncLine()}</span></div>
-  <div class="hint">Not kilidi</div>
-  <button class="srow" data-s="pin">${I('lock')}${S.lock?.pin?'PIN’i değiştir':'Kilit PIN’i belirle'}</button>
-  ${S.lock?.pin&&window.PublicKeyCredential?`<button class="srow" data-s="bio">${I('finger')}Parmak izi ile aç<span class="chk">${S.lock.cred?'Açık':'Kapalı'}</span></button>`:''}
-  <div class="hint">Google Takvim</div>
-  <button class="srow" data-s="gcal">${I('cal')}Hatırlatıcıları Google Takvime de ekle<span class="chk">${ls.get('gcal')==='1'?'Açık':'Kapalı'}</span></button>
-  <div class="hint">Açıkken her hatırlatıcıda takvim dolu açılır, Kaydet’e basarsın. Tek tek eklemek için hatırlatıcı ekranındaki düğmeyi kullan.</div>
-  <div class="hint">Hesap ve ortak alanlar</div>
-  ${me?`<div class="hint">${esc(me.name)} · ${esc(me.email)}</div><button class="srow" data-s="signout">${I('out')}Çıkış yap</button>`:sharedHint().replace('class="nav"','class="srow"')}
-  <div class="hint">Uygulama</div>
-  <div class="hint">Tarayıcı: ${/SamsungBrowser/.test(navigator.userAgent)?'Samsung Internet':/Chrome\//.test(navigator.userAgent)?'Chrome':'diğer'} · sürüm 2026-12-08b</div>
-  ${standalone?'<div class="hint">Uygulama olarak yüklü.</div>':installEv?`<button class="srow" data-s="install">${I('down')}Ana ekrana yükle</button>`:`<div class="hint">${ios?'Safari’de Paylaş → “Ana Ekrana Ekle” ile uygulama gibi kurabilirsin.':'Chrome menüsünden “Ana ekrana ekle / Uygulamayı yükle” ile kurabilirsin.'}</div>`}
-  <div class="hint">Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.</div>`,
+  <div class="hint">${T('Bildirimler')}</div>
+  ${NTOK?(ls.get('nperm')==='0'?('<div class="hint">'+T('Noteberry\'nin bildirim izni kapalı. Telefonun ')+'<b>'+T('Ayarlar → Uygulamalar → Noteberry → Bildirimler')+'</b>'+(EN?'':' ')+T('bölümünden aç, sonra Noteberry\'yi kapatıp yeniden aç.')+'</div>'):('<div class="hint">'+T('Açık: bildirimler doğrudan Noteberry uygulamasına gelir (uygulama kapalıyken de).')+'</div>'+'<button class="srow" data-s="pushchk">')+I('bell')+(T('Bildirim kaydını kontrol et')+'</button>')):!('Notification'in window)?('<div class="hint">'+T('Bu tarayıcı bildirim desteklemiyor.')+'</div>'):Notification.permission==='granted'?('<div class="hint">'+T('Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.')+'</div>'+'<button class="srow" data-s="pushchk">')+I('bell')+(T('Uygulama kapalıyken bildirimi kontrol et')+'</button>'):Notification.permission==='denied'?('<div class="hint">'+T('Bildirim izni kapalı. Telefonun ')+'<b>'+T('Ayarlar → Uygulamalar → Noteberry → Bildirimler')+'</b>'+(EN?'':' ')+T('bölümünden aç, sonra uygulamayı kapatıp yeniden aç.')+'</div>'):`<button class="srow" data-s="notify">${I('bell')}${T('Bildirimleri aç')}</button>`}
+  <div class="hint">${T('Bulut eşitleme')}</div><div class="srow syncrow">${I('up')}<span id="syncst">${syncLine()}</span></div>
+  <div class="hint">${T('Not kilidi')}</div>
+  <button class="srow" data-s="pin">${I('lock')}${S.lock?.pin?T('PIN’i değiştir'):T('Kilit PIN’i belirle')}</button>
+  ${S.lock?.pin&&window.PublicKeyCredential?`<button class="srow" data-s="bio">${I('finger')}${T('Parmak izi ile aç')}<span class="chk">${S.lock.cred?T('Açık'):T('Kapalı')}</span></button>`:''}
+  <div class="hint">${T('Google Takvim')}</div>
+  <button class="srow" data-s="gcal">${I('cal')}${T('Hatırlatıcıları Google Takvime de ekle')}<span class="chk">${ls.get('gcal')==='1'?T('Açık'):T('Kapalı')}</span></button>
+  <div class="hint">${T('Açıkken her hatırlatıcıda takvim dolu açılır, Kaydet’e basarsın. Tek tek eklemek için hatırlatıcı ekranındaki düğmeyi kullan.')}</div>
+  <div class="hint">${T('Hesap ve ortak alanlar')}</div>
+  ${me?`<div class="hint">${esc(me.name)} · ${esc(me.email)}</div><button class="srow" data-s="signout">${I('out')}${T('Çıkış yap')}</button>`:sharedHint().replace('class="nav"','class="srow"')}
+  <div class="hint">${T('Uygulama')}</div>
+  <div class="hint">${T('Tarayıcı:')} ${/SamsungBrowser/.test(navigator.userAgent)?'Samsung Internet':/Chrome\//.test(navigator.userAgent)?'Chrome':T('diğer')} · ${EN?'version':'sürüm'} 2026-12-12</div>
+  ${standalone?('<div class="hint">'+T('Uygulama olarak yüklü.')+'</div>'):installEv?`<button class="srow" data-s="install">${I('down')}${T('Ana ekrana yükle')}</button>`:`<div class="hint">${ios?T('Safari’de Paylaş → “Ana Ekrana Ekle” ile uygulama gibi kurabilirsin.'):T('Chrome menüsünden “Ana ekrana ekle / Uygulamayı yükle” ile kurabilirsin.')}</div>`}
+  <div class="hint">${T('Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.')}</div>`,
  async b=>{
   if('signin'in b.dataset){closeSheet();return signIn()}
-  if(b.dataset.s==='pushchk'){closeSheet();toast('Kontrol ediliyor…');const r=await pushSetup(true);toast(r==='ok'?'Bu telefon kapalıyken bildirime kayıtlı ✓':'Kayıt olmadı: '+r);return}
-  if(b.dataset.s==='notify'){closeSheet();const ok=await askNotify();toast(ok?'Bildirimler açıldı':'Bildirim izni verilmedi');return}
+  if(b.dataset.s==='pushchk'){closeSheet();toast(T('Kontrol ediliyor…'));const r=await pushSetup(true);toast(r==='ok'?T('Bu telefon kapalıyken bildirime kayıtlı ✓'):T('Kayıt olmadı: ')+r);return}
+  if(b.dataset.s==='notify'){closeSheet();const ok=await askNotify();toast(ok?T('Bildirimler açıldı'):T('Bildirim izni verilmedi'));return}
   if(b.dataset.s==='pin'){return pinSetup()}
-  if(b.dataset.s==='bio'){if(S.lock.cred){delete S.lock.cred;save();b.querySelector('.chk').textContent='Kapalı';return}const ok=await bioSetup();b.querySelector('.chk').textContent=ok?'Açık':'Kapalı';return}
-  if(b.dataset.s==='gcal'){const on=ls.get('gcal')!=='1';ls.set('gcal',on?'1':'0');b.querySelector('.chk').textContent=on?'Açık':'Kapalı';toast(on?'Hatırlatıcılar Google Takvime de eklenecek':'Google Takvim kapatıldı');return}
+  if(b.dataset.s==='bio'){if(S.lock.cred){delete S.lock.cred;save();b.querySelector('.chk').textContent=T('Kapalı');return}const ok=await bioSetup();b.querySelector('.chk').textContent=ok?T('Açık'):T('Kapalı');return}
+  if(b.dataset.s==='gcal'){const on=ls.get('gcal')!=='1';ls.set('gcal',on?'1':'0');b.querySelector('.chk').textContent=on?T('Açık'):T('Kapalı');toast(on?T('Hatırlatıcılar Google Takvime de eklenecek'):T('Google Takvim kapatıldı'));return}
   if(b.dataset.s==='signout'){closeSheet();try{google.accounts.id.disableAutoSelect()}catch(e){}auth?.signOut();return}
   if(b.dataset.pal){applyPal(b.dataset.pal);document.querySelectorAll('.pals button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.lang){if(b.dataset.lang!==LANG){ls.set('lang',b.dataset.lang);location.reload()}return}
   if(b.dataset.th){applyTheme(b.dataset.th);closeSheet();renderAll();if(cur)renderBlocks()}
   else if(b.dataset.s==='install'&&installEv){installEv.prompt();installEv=null;closeSheet()}
  });
@@ -858,13 +873,19 @@ $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]')
 const renderAll=()=>{renderSide();renderHome()};
 /* ---------- giriş sayfası ---------- */
 const LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><linearGradient id=\"lg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5b8cff\"/><stop offset=\"1\" stop-color=\"#9b5cff\"/></linearGradient></defs><rect width=\"512\" height=\"512\" fill=\"url(#lg)\"/><rect x=\"120\" y=\"110\" width=\"272\" height=\"300\" rx=\"56\" fill=\"#fff\"/><path d=\"M392 300v54a56 56 0 0 1-56 56h-54z\" fill=\"#ffd34d\"/><path d=\"M190 300v-80a40 40 0 0 1 80 0v34l26 28 40-56\" fill=\"none\" stroke=\"#6b6bff\" stroke-width=\"34\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+function langGate(){return new Promise(()=>{const g=$('#gate');g.hidden=false;
+ const tr=/^tr/i.test(navigator.language||'');
+ g.innerHTML=`<div class="glogo">${LOGO}</div><h1>${APP_NAME}</h1><p class="gsub">Dilini seç<br>Choose your language</p>
+ <div class="glang">${[['tr','Türkçe','Uygulama Türkçe devam eder'],['en','English','Continue in English']].sort((a,b)=>tr?0:(a[0]==='en'?-1:1)).map(([k,l,d])=>`<button class="gbtn glb" data-l="${k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
+ <p class="gnote">Sonra Ayarlar’dan değiştirebilirsin · You can change it later in Settings</p>`;
+ g.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;ls.set('lang',b.dataset.l);location.reload()}})}
 function gate(state){const g=$('#gate');if(state==='hide'){g.hidden=true;return}g.hidden=false;
- const head=`<div class="glogo">${LOGO}</div><h1>Notova</h1>`;
+ const head=`<div class="glogo">${LOGO}</div><h1>Noteberry</h1>`;
  if(state==='loading'){g.innerHTML=head+'<div class="spin" style="margin-top:20px"></div>';return}
- g.innerHTML=head+`<p class="gsub">Notların, listelerin ve ailenle ortak alanların. Hepsi tek yerde, hesabına bağlı.</p>
- <div class="gfeat"><div><i style="background:#e3edfb">${I('list')}</i>Liste, yazı, çizim ve sesle not</div><div><i style="background:#e1f4e8">${I('users')}</i>Ailenle, arkadaşlarınla ortak listeler</div><div><i style="background:#fff5d1">${I('bell')}</i>Hatırlatıcı ve Google Takvim</div></div>
- ${state==='error'?'<p class="gsub" style="margin:-10px 0 16px">Bağlanılamadı. İnternetini kontrol edip tekrar dene.</p><button class="gbtn" data-retry>Tekrar dene</button>':`<button class="gbtn" data-signin>${GLOGO}Google ile devam et</button>`}
- <p class="gnote">Notlarını sadece giriş yaptığın hesapta görürsün. Çıkış yapınca bu cihazda kimse göremez.</p>`;
+ g.innerHTML=head+`<p class="gsub">${T('Notların, listelerin ve ailenle ortak alanların. Hepsi tek yerde, hesabına bağlı.')}</p>
+ <div class="gfeat"><div><i style="background:#e3edfb">${I('list')}</i>${T('Liste, yazı, çizim ve sesle not')}</div><div><i style="background:#e1f4e8">${I('users')}</i>${T('Ailenle, arkadaşlarınla ortak listeler')}</div><div><i style="background:#fff5d1">${I('bell')}</i>${T('Hatırlatıcı ve Google Takvim')}</div></div>
+ ${state==='error'?('<p class="gsub" style="margin:-10px 0 16px">'+T('Bağlanılamadı. İnternetini kontrol edip tekrar dene.')+'</p>'+'<button class="gbtn" data-retry>'+T('Tekrar dene')+'</button>'):`<button class="gbtn" data-signin>${GLOGO}${T('Google ile devam et')}</button>`}
+ <p class="gnote">${T('Notlarını sadece giriş yaptığın hesapta görürsün. Çıkış yapınca bu cihazda kimse göremez.')}</p>`;
  g.onclick=e=>{if(e.target.closest('[data-signin]'))signIn();else if(e.target.closest('[data-retry]'))location.reload()}}
 /* ---------- not kilidi ---------- */
 const unlocked=new Set();
@@ -873,51 +894,51 @@ const isLocked=n=>!!(n&&n.locked&&!n.spaceId&&!unlocked.has(n.id));
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('notiko:'+t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function pinSheet(title,hint){return new Promise(res=>{let done=false;
- sheet(`<h4>${title}</h4><div class="hint">${hint}</div><form id="pinf"><div class="pin6"><input id="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" required></div><button class="pbtn" style="width:100%">Tamam</button></form>`,null,()=>{if(!done)res(null)});
+ sheet(`<h4>${title}</h4><div class="hint">${hint}</div><form id="pinf"><div class="pin6"><input id="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" required></div><button class="pbtn" style="width:100%">${T('Tamam')}</button></form>`,null,()=>{if(!done)res(null)});
  setTimeout(()=>$('#pinin')?.focus(),80);
- $('#pinf').onsubmit=e=>{e.preventDefault();const v=$('#pinin').value.trim();if(!/^\d{4,6}$/.test(v))return toast('4 ile 6 haneli bir sayı gir');done=true;closeSheet();res(v)}})}
-async function pinSetup(){const a=await pinSheet('Kilit PIN’i','4-6 haneli bir PIN seç. Kilitli notları açmak için kullanacaksın.');if(!a)return false;
- const b=await pinSheet('PIN’i tekrar gir','Aynı PIN’i bir kez daha yaz.');if(!b)return false;if(a!==b){toast('PIN’ler aynı değil, tekrar dene');return false}
- S.lock=S.lock||{};S.lock.pin=await sha(a);save();toast('PIN kaydedildi');if(window.PublicKeyCredential&&!S.lock.cred)setTimeout(()=>bioSetup(true),300);return true}
+ $('#pinf').onsubmit=e=>{e.preventDefault();const v=$('#pinin').value.trim();if(!/^\d{4,6}$/.test(v))return toast(T('4 ile 6 haneli bir sayı gir'));done=true;closeSheet();res(v)}})}
+async function pinSetup(){const a=await pinSheet(T('Kilit PIN’i'),T('4-6 haneli bir PIN seç. Kilitli notları açmak için kullanacaksın.'));if(!a)return false;
+ const b=await pinSheet(T('PIN’i tekrar gir'),T('Aynı PIN’i bir kez daha yaz.'));if(!b)return false;if(a!==b){toast(T('PIN’ler aynı değil, tekrar dene'));return false}
+ S.lock=S.lock||{};S.lock.pin=await sha(a);save();toast(T('PIN kaydedildi'));if(window.PublicKeyCredential&&!S.lock.cred)setTimeout(()=>bioSetup(true),300);return true}
 async function bioSetup(ask){try{
-  if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.()))return ask?false:(toast('Bu cihazda parmak izi kullanılamıyor'),false);
-  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Notova'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:me?.email||'notiko',displayName:me?.name||'Notova'},
+  if(!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.()))return ask?false:(toast(T('Bu cihazda parmak izi kullanılamıyor')),false);
+  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Noteberry'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:me?.email||'notiko',displayName:me?.name||'Noteberry'},
    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
-  S.lock.cred=b64u(c.rawId);save();toast('Parmak izi ile açma hazır');return true}catch(e){if(!ask)toast('Parmak izi ayarlanamadı');return false}}
+  S.lock.cred=b64u(c.rawId);save();toast(T('Parmak izi ile açma hazır'));return true}catch(e){if(!ask)toast(T('Parmak izi ayarlanamadı'));return false}}
 async function askUnlock(n){
  if(S.lock?.cred&&window.PublicKeyCredential){try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:ub64(S.lock.cred)}],userVerification:'required',timeout:60000}});unlocked.add(n.id);return true}catch(e){}}
  if(!S.lock?.pin){unlocked.add(n.id);return true}
- const v=await pinSheet('Kilitli not','Açmak için PIN’ini gir.');if(!v)return false;
- if(await sha(v)===S.lock.pin){unlocked.add(n.id);return true}toast('PIN yanlış');return false}
+ const v=await pinSheet(T('Kilitli not'),T('Açmak için PIN’ini gir.'));if(!v)return false;
+ if(await sha(v)===S.lock.pin){unlocked.add(n.id);return true}toast(T('PIN yanlış'));return false}
 async function toggleLock(n){closeSheet();
- if(n.locked){if(!(await askUnlock(n)))return;n.locked=false;n.updated=Date.now();save();renderAll();toast('Kilit kaldırıldı');return}
+ if(n.locked){if(!(await askUnlock(n)))return;n.locked=false;n.updated=Date.now();save();renderAll();toast(T('Kilit kaldırıldı'));return}
  if(!S.lock?.pin&&!(await pinSetup()))return;
- n.locked=true;unlocked.delete(n.id);n.updated=Date.now();save();if(cur===n)closeNote();else renderAll();toast('Not kilitlendi')}
+ n.locked=true;unlocked.delete(n.id);n.updated=Date.now();save();if(cur===n)closeNote();else renderAll();toast(T('Not kilitlendi'))}
 /* ---------- fotoğraftan yazı (Tesseract) ---------- */
 let ocrW=null;
 async function ocrInto(n){if(!n)return;
  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
- inp.onchange=async()=>{const f=inp.files[0];if(!f)return;toast('Yazı okunuyor… ilk seferde biraz sürebilir');
+ inp.onchange=async()=>{const f=inp.files[0];if(!f)return;toast(T('Yazı okunuyor… ilk seferde biraz sürebilir'));
   try{if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-   ocrW=ocrW||await Tesseract.createWorker('tur',1,{logger:m=>{if(m.status==='recognizing text')toast('Yazı okunuyor… %'+Math.round(m.progress*100))}});
+   ocrW=ocrW||await Tesseract.createWorker(EN?'eng':'tur',1,{logger:m=>{if(m.status==='recognizing text')toast(EN?'Reading text… '+Math.round(m.progress*100)+'%':'Yazı okunuyor… %'+Math.round(m.progress*100))}});
    const {data}=await ocrW.recognize(f);const t=(data.text||'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
-   if(!t)return toast('Resimde okunabilir yazı bulunamadı');
-   if(cur!==n)openNote(n.id);const b=addBlock('text');b.text=t;touch();renderBlocks();toast('Yazı eklendi, düzenleyebilirsin')}
-  catch(e){console.warn(e);toast('Yazı okunamadı. İnternet bağlantını kontrol et.')}};
+   if(!t)return toast(T('Resimde okunabilir yazı bulunamadı'));
+   if(cur!==n)openNote(n.id);const b=addBlock('text');b.text=t;touch();renderBlocks();toast(T('Yazı eklendi, düzenleyebilirsin'))}
+  catch(e){console.warn(e);toast(T('Yazı okunamadı. İnternet bağlantını kontrol et.'))}};
  inp.click()}
 /* ---------- şablonlar ---------- */
 const ck=a=>({type:'check',items:a.map(t=>({t,d:false}))}),txb=t=>({type:'text',text:t});
 const TPL=[
- {k:'shop',name:'Alışveriş listesi',color:'g',title:'Alışveriş',blocks:[ck(['Süt','Ekmek','Yumurta','Meyve','Sebze'])]},
- {k:'todo',name:'Yapılacaklar',color:'b',title:'Bugün yapılacaklar',blocks:[ck(['','',''])]},
- {k:'week',name:'Haftalık plan',color:'v',title:'Bu hafta',blocks:['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Hafta sonu'].flatMap(d=>[txb(d+':'),ck([''])])},
- {k:'meet',name:'Toplantı notu',color:'a',title:'Toplantı',blocks:[txb('Tarih: \nKatılanlar: \nGündem:'),txb('Konuşulanlar:'),txb('Kararlar:'),ck(['Görev (@kişi)'])]},
- {k:'lesson',name:'Ders notu',color:'u',title:'Ders: ',blocks:[txb('Konu:'),txb('Önemli noktalar:'),ck(['Tekrar et','Soru çöz']),txb('Sorular:')]},
- {k:'travel',name:'Seyahat çantası',color:'o',title:'Çanta listesi',blocks:[ck(['Kimlik / pasaport','Şarj aleti','Kıyafet','Diş fırçası','İlaçlar','Kulaklık'])]},
- {k:'recipe',name:'Tarif',color:'y',title:'Tarif: ',blocks:[txb('Kaç kişilik:  · Süre: '),txb('Malzemeler:'),ck(['']),txb('Yapılışı:\n1. ')]},
- {k:'goal',name:'Hedef takibi',color:'m',title:'Hedefim',blocks:[txb('Neden önemli:'),ck(['1. adım','2. adım','3. adım']),txb('Son tarih:')]}];
+ {k:'shop',name:T('Alışveriş listesi'),color:'g',title:T('Alışveriş'),blocks:[ck([T('Süt'),T('Ekmek'),T('Yumurta'),T('Meyve'),T('Sebze')])]},
+ {k:'todo',name:T('Yapılacaklar'),color:'b',title:T('Bugün yapılacaklar'),blocks:[ck(['','',''])]},
+ {k:'week',name:T('Haftalık plan'),color:'v',title:T('Bu hafta'),blocks:[T('Pazartesi'),T('Salı'),T('Çarşamba'),T('Perşembe'),T('Cuma'),T('Hafta sonu')].flatMap(d=>[txb(d+':'),ck([''])])},
+ {k:'meet',name:T('Toplantı notu'),color:'a',title:T('Toplantı'),blocks:[txb(EN?'Date: \nAttendees: \nAgenda:':'Tarih: \nKatılanlar: \nGündem:'),txb(T('Konuşulanlar:')),txb(T('Kararlar:')),ck([T('Görev (@kişi)')])]},
+ {k:'lesson',name:T('Ders notu'),color:'u',title:T('Ders: '),blocks:[txb(T('Konu:')),txb(T('Önemli noktalar:')),ck([T('Tekrar et'),T('Soru çöz')]),txb(T('Sorular:'))]},
+ {k:'travel',name:T('Seyahat çantası'),color:'o',title:T('Çanta listesi'),blocks:[ck([T('Kimlik / pasaport'),T('Şarj aleti'),T('Kıyafet'),T('Diş fırçası'),T('İlaçlar'),T('Kulaklık')])]},
+ {k:'recipe',name:T('Tarif'),color:'y',title:T('Tarif: '),blocks:[txb(T('Kaç kişilik:  · Süre: ')),txb(T('Malzemeler:')),ck(['']),txb(T('Yapılışı:\n1. '))]},
+ {k:'goal',name:T('Hedef takibi'),color:'m',title:T('Hedefim'),blocks:[txb(T('Neden önemli:')),ck([T('1. adım'),T('2. adım'),T('3. adım')]),txb(T('Son tarih:'))]}];
 const tplBlocks=t=>JSON.parse(JSON.stringify(t.blocks)).map(b=>({id:uid(),...b}));
-function tplSheet(){sheet(`<h4>Şablonlar</h4>${TPL.map(t=>`<button class="srow" data-tp="${t.k}"><span class="dot" style="${colVars(t.color)};background:linear-gradient(135deg,var(--pas),var(--tint))"></span>${t.name}</button>`).join('')}`,
+function tplSheet(){sheet(`<h4>${T('Şablonlar')}</h4>${TPL.map(t=>`<button class="srow" data-tp="${t.k}"><span class="dot" style="${colVars(t.color)};background:linear-gradient(135deg,var(--pas),var(--tint))"></span>${t.name}</button>`).join('')}`,
  b=>{const t=TPL.find(x=>x.k===b.dataset.tp);if(!t)return;closeSheet();newNote('text',false,t)})}
 /* ---------- Android widget köprüsü ---------- */
 const isTWA=()=>ls.get('twa')==='1';
@@ -925,9 +946,9 @@ const wList=()=>{try{return JSON.parse(ls.get('wnotes')||'[]')}catch(e){return[]
 function pastelHex(c){if(!c)return'#ffffff';if(c[0]!=='#')return(PAL[c]||[])[1]||'#ffffff';const v=parseInt(c.slice(1),16),m=x=>Math.round(x*.3+255*.7);return'#'+[v>>16,v>>8&255,v&255].map(m).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function widgetBody(n){return n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?ord(b).map(j=>b.items[j]).map(i=>(i.d?'☑ ':'☐ ')+i.t).join('\n'):'').filter(Boolean).join('\n').slice(0,900)}
 function sendWidget(n,a){
- const q=new URLSearchParams({a,id:n.id,t:n.title||'Başlıksız not',b:widgetBody(n),c:pastelHex(n.color)});
- if(a==='pin'){const w=wList();if(!w.includes(n.id)){w.push(n.id);ls.set('wnotes',JSON.stringify(w))}toast('Ana ekrana ekleniyor…')}
- location.href=`intent://widget?${q}#Intent;scheme=notla;package=com.enessen.defter;end`}
+ const q=new URLSearchParams({a,id:n.id,t:n.title||T('Başlıksız not'),b:widgetBody(n),c:pastelHex(n.color)});
+ if(a==='pin'){const w=wList();if(!w.includes(n.id)){w.push(n.id);ls.set('wnotes',JSON.stringify(w))}toast(T('Ana ekrana ekleniyor…'))}
+ location.href=`intent://widget?${q}#Intent;scheme=notla;package=${ls.get('pkg')||'com.enessen.noteberry'};end`}
 /* ---------- ilk açılış ipuçları ---------- */
 const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
 const pick=sel=>[].concat(sel).map(x=>$(x)).find(vis);
@@ -942,27 +963,27 @@ function tour(key,steps){
   const below=r.top+r.height/2<innerHeight*.55,left=Math.min(Math.max(12,r.left+r.width/2-W/2),innerWidth-W-12);
   ov.innerHTML=`<div class="tring" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px"></div>
    <div class="tbub" style="left:${left}px;${below?`top:${r.bottom+pad+12}px`:`bottom:${innerHeight-r.top+pad+12}px`}"><b>${st.t}</b><p>${st.d}</p>
-   <div class="tnav"><span>${i+1} / ${list.length}</span>${i<list.length-1?'<button data-tk="skip">Geç</button>':''}<button class="pbtn" data-tk="next">${i<list.length-1?'İleri':'Anladım'}</button></div></div>`}
+   <div class="tnav"><span>${i+1} / ${list.length}</span>${i<list.length-1?('<button data-tk="skip">'+T('Geç')+'</button>'):''}<button class="pbtn" data-tk="next">${i<list.length-1?T('İleri'):T('Anladım')}</button></div></div>`}
  ov.onclick=e=>{if(e.target.closest('[data-tk=skip]'))return end();i++;i<list.length?show():end()};
  addEventListener('resize',show);show();
 }
 const homeTour=()=>{if(!cur&&!$('#sheetbg'))tour('home',[
- {el:['[data-tab=new]','#newBtn'],t:'Yeni not',d:'Yazı, liste, çizim ya da sesle not için buraya dokun.'},
- {el:'.card',t:'Notların',d:'Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.'},
- {el:'#signcard',t:'Birlikte kullan',d:'Google ile giriş yap, ailenle ya da arkadaşlarınla aynı listeyi kullan.'},
- {el:'[data-tab=folders]',t:'Menü',d:'Klasörler, hatırlatıcılar, çöp kutusu ve ortak alanlar burada.'}])};
+ {el:['[data-tab=new]','#newBtn'],t:T('Yeni not'),d:T('Yazı, liste, çizim ya da sesle not için buraya dokun.')},
+ {el:'.card',t:T('Notların'),d:T('Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.')},
+ {el:'#signcard',t:T('Birlikte kullan'),d:T('Google ile giriş yap, ailenle ya da arkadaşlarınla aynı listeyi kullan.')},
+ {el:'[data-tab=folders]',t:T('Menü'),d:T('Klasörler, hatırlatıcılar, çöp kutusu ve ortak alanlar burada.')}])};
 const edTour=()=>tour('editor',[
- {el:'.edtop .donebtn',t:'Bitti',d:'Yazmayı bitirince buraya bas. Not kendiliğinden kaydedilir.'},
- {el:'[data-a=remind]',t:'Hatırlatıcı',d:'Zamanı seç, istersen Google Takvime de ekle.'},
- {el:'[data-a=sharenote]',t:'Paylaş',d:'Notu ailene ya da grubuna gönder.'},
- {el:'#dock',t:'Ekle',d:'Alttan liste, çizim, resim ve sesle yazma ekleyebilirsin.'}]);
+ {el:'.edtop .donebtn',t:T('Bitti'),d:T('Yazmayı bitirince buraya bas. Not kendiliğinden kaydedilir.')},
+ {el:'[data-a=remind]',t:T('Hatırlatıcı'),d:T('Zamanı seç, istersen Google Takvime de ekle.')},
+ {el:'[data-a=sharenote]',t:T('Paylaş'),d:T('Notu ailene ya da grubuna gönder.')},
+ {el:'#dock',t:T('Ekle'),d:T('Alttan liste, çizim, resim ve sesle yazma ekleyebilirsin.')}]);
 
 /* ---------- editor ---------- */
 let cur=null,ctrls={},rec=null,dictTarget=null;
 function newNote(type='text',focusTitle=true,tpl){
  const fid=V.f.startsWith('f:')?V.f.slice(2):'',tid=V.f.startsWith('t:')?[V.f.slice(2)]:[];
  const blk=type==='check'?{type,items:[{t:'',d:false}]}:type==='draw'?{type,h:1000,strokes:[]}:{type:'text',text:''};
- if(V.f.startsWith('s:')){const sid=V.f.slice(2);if(!canEdit(space(sid)))return toast('Bu alanda sadece görüntüleme yetkin var');
+ if(V.f.startsWith('s:')){const sid=V.f.slice(2);if(!canEdit(space(sid)))return toast(T('Bu alanda sadece görüntüleme yetkin var'));
   if(blk.items)blk.items[0].by=me.name;
   const n=normNote({id:uid()+uid(),pos:Date.now(),spaceId:sid,color:tpl?.color||rcol(),title:tpl?.title||'',blocks:tpl?tplBlocks(tpl):[{id:uid(),...blk}],createdBy:meRef(),updatedBy:meRef()});
   (SH.notes[sid]=SH.notes[sid]||[]).push(n);shWrite(n,true);openNote(n.id,focusTitle);if(type==='check')$('.ck input[type=text]')?.focus();return}
@@ -989,19 +1010,19 @@ function showEditor(id,focusTitle){
  cur._wsig=widgetBody(cur)+cur.title+cur.color;
  const n=cur;ctrls={};const sp=n.spaceId?space(n.spaceId):null,ro=isRO();
  const tn=tint(n);$('#edroot').innerHTML=`<div class="ed${tn.cls}${ro?' ro':''}"${tn.st} id="ed">
-  <div class="edtop"><button class="ib" data-a="close" aria-label="Geri">${I('back')}</button>
-   ${sp?`<span class="chip spchip">${I('users')}${esc(sp.name)}</span>`:`<select id="fsel" aria-label="Klasör"><option value="">Klasör</option>${S.folders.map(f=>`<option value="${f.id}" ${f.id===n.folderId?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`}
-   <span class="sp"></span><span class="saved" id="saved">${sp?(ro?'Sadece görüntüleme':'Ortak alanda'):'Cihaza kaydedildi'}</span>
-   <button class="ib shbtn" data-a="sharenote" aria-label="Paylaş" title="Paylaş">${I('share')}<span>Paylaş</span></button>
-   <button class="ib ${rem(n.id)&&!rem(n.id).done?'on':''}" data-a="remind" aria-label="Hatırlatıcı" title="Hatırlatıcı">${I('bell')}</button><button class="ib ${n.pinned?'on':''}" data-a="pin" aria-label="Sabitle" title="Sabitle">${I('pin')}</button>
-   <button class="ib" data-a="more" aria-label="Diğer">${I('dots')}</button><button class="donebtn" data-a="close" aria-label="Bitti">${I('check')}<span>Bitti</span></button></div>
+  <div class="edtop"><button class="ib" data-a="close" aria-label="${T('Geri')}">${I('back')}</button>
+   ${sp?`<span class="chip spchip">${I('users')}${esc(sp.name)}</span>`:`<select id="fsel" aria-label="${T('Klasör')}"><option value="">${T('Klasör')}</option>${S.folders.map(f=>`<option value="${f.id}" ${f.id===n.folderId?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`}
+   <span class="sp"></span><span class="saved" id="saved">${sp?(ro?T('Sadece görüntüleme'):T('Ortak alanda')):T('Cihaza kaydedildi')}</span>
+   <button class="ib shbtn" data-a="sharenote" aria-label="${T('Paylaş')}" title="${T('Paylaş')}">${I('share')}<span>${T('Paylaş')}</span></button>
+   <button class="ib ${rem(n.id)&&!rem(n.id).done?'on':''}" data-a="remind" aria-label="${T('Hatırlatıcı')}" title="${T('Hatırlatıcı')}">${I('bell')}</button><button class="ib ${n.pinned?'on':''}" data-a="pin" aria-label="${T('Sabitle')}" title="${T('Sabitle')}">${I('pin')}</button>
+   <button class="ib" data-a="more" aria-label="${T('Diğer')}">${I('dots')}</button><button class="donebtn" data-a="close" aria-label="${T('Bitti')}">${I('check')}<span>${T('Bitti')}</span></button></div>
   <div class="edbody" id="edbody"><div class="edin">
-   <input class="ttl" id="ttl" placeholder="Başlık" value="${esc(n.title)}"${ro?' readonly':''}>
+   <input class="ttl" id="ttl" placeholder="${T('Başlık')}" value="${esc(n.title)}"${ro?' readonly':''}>
    <div class="dline" id="dline"></div>${sp?'<div class="byline" id="byline"></div>':''}<div class="tags" id="tags"${sp?' hidden':''}></div><div id="blocks"></div><div class="partial" id="partial" hidden></div>${sp?'<div id="social" class="social"></div>':''}</div></div>
   <div class="dock" id="dock">
-   <button data-add="text">${I('text')}<span>Metin</span></button><button data-add="check">${I('list')}<span>Liste</span></button>
-   <button data-add="draw">${I('pen')}<span>Çizim</span></button><button data-a="attach">${I('clip')}<span>Ekle</span></button>${sp?'':`<button data-a="rec" id="recBtn">${I('rec')}<span>Ses kaydı</span></button>`}
-   <button data-a="dict" id="dictBtn">${I('mic')}<span>Dikte</span></button></div></div>`;
+   <button data-add="text">${I('text')}<span>${T('Metin')}</span></button><button data-add="check">${I('list')}<span>${T('Liste')}</span></button>
+   <button data-add="draw">${I('pen')}<span>${T('Çizim')}</span></button><button data-a="attach">${I('clip')}<span>${T('Ekle')}</span></button>${sp?'':`<button data-a="rec" id="recBtn">${I('rec')}<span>${T('Ses kaydı')}</span></button>`}
+   <button data-a="dict" id="dictBtn">${I('mic')}<span>${T('Dikte')}</span></button></div></div>`;
  renderDline();if(!sp)renderTags();renderBlocks();renderByline();openSocial(n);if(!ro)setTimeout(edTour,700);
  $('#ttl').oninput=e=>{n.title=e.target.value;touch()};
  const fsel=$('#fsel');if(fsel)fsel.onchange=e=>{n.folderId=e.target.value;touch()};
@@ -1010,9 +1031,9 @@ function showEditor(id,focusTitle){
 }
 function renderTags(){
  const n=cur;
- $('#tags').innerHTML=S.tags.map(t=>`<button class="chip ${n.tagIds.includes(t.id)?'on':''}" data-tag="${t.id}">#${esc(t.name)}</button>`).join('')+`<input id="newtag" placeholder="+ etiket ekle" aria-label="Yeni etiket">`;
+ $('#tags').innerHTML=S.tags.map(t=>`<button class="chip ${n.tagIds.includes(t.id)?'on':''}" data-tag="${t.id}">#${esc(t.name)}</button>`).join('')+`<input id="newtag" placeholder="${T('+ etiket ekle')}" aria-label="${T('Yeni etiket')}">`;
  $('#newtag').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const v=e.target.value.trim().replace(/^#/,'');if(!v)return;
-  let t=S.tags.find(x=>x.name.toLocaleLowerCase('tr')===v.toLocaleLowerCase('tr'));
+  let t=S.tags.find(x=>x.name.toLocaleLowerCase(LANG)===v.toLocaleLowerCase(LANG));
   if(!t){t={id:uid(),name:v,color:FCOL[S.tags.length%FCOL.length]};S.tags.push(t)}
   if(!n.tagIds.includes(t.id))n.tagIds.push(t.id);touch();renderTags();$('#newtag').focus()};
 }
@@ -1023,7 +1044,7 @@ function edClick(e){
  if(a==='pin'){n.pinned=!n.pinned;$('.edtop [data-a=pin]')?.classList.toggle('on',n.pinned);if($('#pop')){$('#pop').remove();dropLayer()}touch();return}
  if(a==='more'){const ex=$('#pop');if(ex){ex.remove();dropLayer();return}pushLayer();
   const p=document.createElement('div');p.className='pop';p.id='pop';
-  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">Not rengi</div>${swatches(n,'data-col')}<button class="prow" data-a="pin">${n.pinned?'Sabitlemeyi kaldır':'Sabitle'}</button><button class="prow" data-a="ocr">Fotoğraftan yazı ekle</button>${n.spaceId?'':`<button class="prow" data-a="lock">${n.locked?'Kilidi kaldır':'Notu kilitle'}</button>`}<button class="del" data-a="delnote">Çöp kutusuna taşı</button>`;
+  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">${T('Not rengi')}</div>${swatches(n,'data-col')}<button class="prow" data-a="pin">${n.pinned?T('Sabitlemeyi kaldır'):T('Sabitle')}</button><button class="prow" data-a="ocr">${T('Fotoğraftan yazı ekle')}</button>${n.spaceId?'':`<button class="prow" data-a="lock">${n.locked?T('Kilidi kaldır'):T('Notu kilitle')}</button>`}<button class="del" data-a="delnote">${T('Çöp kutusuna taşı')}</button>`;
   $('#ed').appendChild(p);p.querySelector('[data-ccol]').oninput=e=>{n.color=e.target.value;touch();setEdCol(n)};return}
  if(b.dataset.col!==undefined){n.color=b.dataset.col;touch();setEdCol(n);$('#pop')?.remove();dropLayer();return}
  if(a==='ocr'){$('#pop')?.remove();dropLayer();return ocrInto(n)}
@@ -1039,7 +1060,7 @@ function edClick(e){
  const bid=b.closest('[data-bid]')?.dataset.bid;if(!bid)return;const i=n.blocks.findIndex(x=>x.id===bid),blk=n.blocks[i];
  if(a==='bup'&&i>0){[n.blocks[i-1],n.blocks[i]]=[n.blocks[i],n.blocks[i-1]];touch();renderBlocks()}
  else if(a==='bdown'&&i<n.blocks.length-1){[n.blocks[i+1],n.blocks[i]]=[n.blocks[i],n.blocks[i+1]];touch();renderBlocks()}
- else if(a==='bdel'){if(b.dataset.sure||(blk.type==='text'&&!blk.text)){if(blk.type==='audio')blobDel(blk.blobId);n.blocks.splice(i,1);touch();renderBlocks()}else{b.dataset.sure=1;b.style.color='var(--danger)';toast('Bloğu silmek için tekrar bas')}}
+ else if(a==='bdel'){if(b.dataset.sure||(blk.type==='text'&&!blk.text)){if(blk.type==='audio')blobDel(blk.blobId);n.blocks.splice(i,1);touch();renderBlocks()}else{b.dataset.sure=1;b.style.color='var(--danger)';toast(T('Bloğu silmek için tekrar bas'))}}
  else if(a==='clrchk'){blk.items=blk.items.filter(x=>!x.d);if(!blk.items.length)blk.items.push({t:'',d:false});touch();renderBlocks()}
  else if(ctrls[bid])ctrls[bid].click(b);
 }
@@ -1050,18 +1071,18 @@ function addBlock(type,extra){
  el?.querySelector('textarea,input[type=text]')?.focus();return b;
 }
 const ord=b=>b.items.map((_,j)=>j).sort((x,y)=>(b.items[x].d?1:0)-(b.items[y].d?1:0)||x-y);
-const who=(it,j)=>(cur?.spaceId&&(it.as||!it.d)?`<button type="button" class="asb${it.as?' on':''}" data-asj="${j}" aria-label="Görevi ata" title="${it.as?esc(memberName(it.as)):'Görevi ata'}">${it.as?av(it.as):'👤'}</button>`:'')+(!cur?.spaceId?'':it.d&&it.dBy?`<small>✓ ${esc(it.dBy)}</small>`:(!it.d&&it.by&&it.by!==cur.createdBy?.name?`<small>${esc(it.by)}</small>`:''));
+const who=(it,j)=>(cur?.spaceId&&(it.as||!it.d)?`<button type="button" class="asb${it.as?' on':''}" data-asj="${j}" aria-label="${T('Görevi ata')}" title="${it.as?esc(memberName(it.as)):T('Görevi ata')}">${it.as?av(it.as):'👤'}</button>`:'')+(!cur?.spaceId?'':it.d&&it.dBy?`<small>✓ ${esc(it.dBy)}</small>`:(!it.d&&it.by&&it.by!==cur.createdBy?.name?`<small>${esc(it.by)}</small>`:''));
 const newItem=()=>cur?.spaceId&&me?{t:'',d:false,by:me.name}:{t:'',d:false};
 const autosize=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 function renderBlocks(){
  Object.values(ctrls).forEach(c=>c.destroy&&c.destroy());ctrls={};
- const ctl=`<div class="bctl"><button class="ib" data-a="bup" aria-label="Yukarı">${I('up')}</button><button class="ib" data-a="bdown" aria-label="Aşağı">${I('down')}</button><button class="ib" data-a="bdel" aria-label="Bloğu sil">${I('trash')}</button></div>`;
+ const ctl=`<div class="bctl"><button class="ib" data-a="bup" aria-label="${T('Yukarı')}">${I('up')}</button><button class="ib" data-a="bdown" aria-label="${T('Aşağı')}">${I('down')}</button><button class="ib" data-a="bdel" aria-label="${T('Bloğu sil')}">${I('trash')}</button></div>`;
  $('#blocks').innerHTML=cur.blocks.map(b=>`<div class="blk" data-bid="${b.id}">${b.type==='text'?'':ctl}${
-  b.type==='text'?`<textarea class="tx" rows="1" placeholder="Yazmaya başla…">${esc(b.text)}</textarea>`:
-  b.type==='check'?`<div class="cks">${ord(b).map(j=>{const it=b.items[j];return`<label class="ck ${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''} data-j="${j}"><input type="text" value="${esc(it.t)}" data-j="${j}" placeholder="${cur.spaceId?'Madde (@isim ile ata)':'Madde'}">${who(it,j)}</label>`}).join('')}</div>${b.items.some(i=>i.d)?`<button class="clr" data-a="clrchk">İşaretlileri temizle (${b.items.filter(i=>i.d).length})</button>`:''}`:
+  b.type==='text'?`<textarea class="tx" rows="1" placeholder="${T('Yazmaya başla…')}">${esc(b.text)}</textarea>`:
+  b.type==='check'?`<div class="cks">${ord(b).map(j=>{const it=b.items[j];return`<label class="ck ${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''} data-j="${j}"><input type="text" value="${esc(it.t)}" data-j="${j}" placeholder="${cur.spaceId?T('Madde (@isim ile ata)'):T('Madde')}">${who(it,j)}</label>`}).join('')}</div>${b.items.some(i=>i.d)?`<button class="clr" data-a="clrchk">${EN?'Clear checked':'İşaretlileri temizle'} (${b.items.filter(i=>i.d).length})</button>`:''}`:
   b.type==='draw'?`<div class="draw"></div>`:
   b.type==='file'?fileHTML(b):
-  `<div class="au"><audio controls preload="metadata"></audio><small>${fmtDur(b.dur||0)} · ${new Date(b.at||Date.now()).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><textarea class="tr" rows="1" placeholder="Yazıya dökülen metin burada görünür, düzenleyebilirsin.">${esc(b.transcript||'')}</textarea></div>`}</div>`).join('');
+  `<div class="au"><audio controls preload="metadata"></audio><small>${fmtDur(b.dur||0)} · ${new Date(b.at||Date.now()).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><textarea class="tr" rows="1" placeholder="${T('Yazıya dökülen metin burada görünür, düzenleyebilirsin.')}">${esc(b.transcript||'')}</textarea></div>`}</div>`).join('');
  cur.blocks.forEach(b=>{
   const el=$(`[data-bid="${b.id}"]`);
   if(b.type==='text'){const t=el.querySelector('textarea');autosize(t);t.oninput=()=>{b.text=t.value;autosize(t);touch()};t.onfocus=()=>dictTarget=b.id}
@@ -1069,18 +1090,18 @@ function renderBlocks(){
   if(b.type==='draw')ctrls[b.id]=drawCtl(b,el.querySelector('.draw'));
   if(b.type==='file')wireFile(b,el,cur);
   if(b.type==='audio'){const t=el.querySelector('.tr');autosize(t);t.oninput=()=>{b.transcript=t.value;autosize(t);touch()};
-   blobGet(b.blobId).then(bl=>bl||cloudBlob(b.blobId)).then(bl=>{if(bl)el.querySelector('audio').src=URL.createObjectURL(bl);else el.querySelector('small').textContent+=' · ses dosyası bu cihazda yok'})}
+   blobGet(b.blobId).then(bl=>bl||cloudBlob(b.blobId)).then(bl=>{if(bl)el.querySelector('audio').src=URL.createObjectURL(bl);else el.querySelector('small').textContent+=T(' · ses dosyası bu cihazda yok')})}
  });
  if(isRO())$('#blocks').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);
 }
 function wireCheck(b,el){
  el.addEventListener('change',e=>{const j=+e.target.dataset.j;if(e.target.type==='checkbox'){b.items[j].d=e.target.checked;if(cur?.spaceId&&me)b.items[j].dBy=e.target.checked?me.name:'';e.target.parentNode.classList.toggle('done',e.target.checked);touch();setTimeout(()=>{const ae=document.activeElement;if(cur&&$(`[data-bid="${b.id}"]`)&&!(ae&&(ae.type==='text'||ae.tagName==='TEXTAREA')))renderBlocks()},350)}});
  el.addEventListener('input',e=>{if(e.target.type==='text'){b.items[+e.target.dataset.j].t=e.target.value;touch()}});
- const asg=(j,rr)=>{if(!cur?.spaceId)return;const it=b.items[j];if(!it)return;const before=it.as;assignFrom(it,cur);if(it.as!==before){if(it.as)it.asBy=me?.email;else delete it.asBy;touch();if(it.as)toast('Atandı: '+memberName(it.as));if(rr)setTimeout(()=>{const ae=document.activeElement;if(cur&&!(ae&&ae.type==='text'))renderBlocks()},50)}};
+ const asg=(j,rr)=>{if(!cur?.spaceId)return;const it=b.items[j];if(!it)return;const before=it.as;assignFrom(it,cur);if(it.as!==before){if(it.as)it.asBy=me?.email;else delete it.asBy;touch();if(it.as)toast(T('Atandı: ')+memberName(it.as));if(rr)setTimeout(()=>{const ae=document.activeElement;if(cur&&!(ae&&ae.type==='text'))renderBlocks()},50)}};
  el.addEventListener('change',e=>{if(e.target.type==='text')asg(+e.target.dataset.j,true)});
  el.addEventListener('click',e=>{const bt=e.target.closest('[data-asj]');if(!bt)return;e.preventDefault();e.stopPropagation();if(isRO())return;const j=+bt.dataset.asj,it=b.items[j];if(!it)return;
-  const ms=members(cur);sheet(`<h4>Görevi kime atayalım?</h4><div class="hint">${esc(it.t.replace(/@\S+/,'').trim()||'Madde')}</div>${ms.map(m=>`<button class="srow" data-pm="${esc(m)}">${av(m)}${esc(memberName(m))}${it.as===m?'<span class="chk">✓</span>':''}</button>`).join('')}${it.as?`<button class="srow red" data-pm="">${I('clear')}Atamayı kaldır</button>`:''}`,x=>{if(!('pm'in x.dataset))return;const v=x.dataset.pm;
-   if(v){it.as=v;it.asBy=me?.email;it.asP=1;it.t=it.t.replace(/\s*@[\p{L}\p{N}._-]+/u,'');toast('Atandı: '+memberName(v))}else{delete it.as;delete it.asBy;delete it.asP;it.t=it.t.replace(/\s*@[\p{L}\p{N}._-]+/u,'')}
+  const ms=members(cur);sheet(`<h4>${T('Görevi kime atayalım?')}</h4><div class="hint">${esc(it.t.replace(/@\S+/,'').trim()||T('Madde'))}</div>${ms.map(m=>`<button class="srow" data-pm="${esc(m)}">${av(m)}${esc(memberName(m))}${it.as===m?'<span class="chk">✓</span>':''}</button>`).join('')}${it.as?`<button class="srow red" data-pm="">${I('clear')}${T('Atamayı kaldır')}</button>`:''}`,x=>{if(!('pm'in x.dataset))return;const v=x.dataset.pm;
+   if(v){it.as=v;it.asBy=me?.email;it.asP=1;it.t=it.t.replace(/\s*@[\p{L}\p{N}._-]+/u,'');toast(T('Atandı: ')+memberName(v))}else{delete it.as;delete it.asBy;delete it.asP;it.t=it.t.replace(/\s*@[\p{L}\p{N}._-]+/u,'')}
    touch();closeSheet();renderBlocks()})});
  el.addEventListener('keydown',e=>{if(e.target.type!=='text')return;const j=+e.target.dataset.j;
   if(e.key==='Enter'){e.preventDefault();b.items[j].t=e.target.value;asg(j,false);b.items.splice(j+1,0,newItem());touch();renderBlocks();$(`[data-bid="${b.id}"] input[type=text][data-j="${j+1}"]`)?.focus()}
@@ -1109,13 +1130,13 @@ function paint(ctx,s,k,W,H,dpr){
 function drawCtl(b,box){
  const redo=[];
  box.innerHTML=`<div class="dtb">
-  ${[['pen','Kalem'],['brush','Fırça'],['hl','Fosforlu'],['eraser','Silgi']].map(([t,l])=>`<button class="ib" data-tool="${t}" title="${l}" aria-label="${l}">${I(t)}</button>`).join('')}
-  <span class="sep"></span>${INKS.map(c=>`<button class="sw" data-ink="${c}" style="background:${c==='auto'?'var(--ink)':c}" aria-label="Renk"></button>`).join('')}
-  <label class="sw" style="overflow:hidden;position:relative;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" title="Özel renk"><input type="color" data-custom style="opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer"></label>
-  <span class="sep"></span><label class="rng">Kalınlık<input type="range" min="1" max="30" data-size></label><label class="rng">Opaklık<input type="range" min="10" max="100" data-op></label>
-  <span class="sep"></span><button class="ib" data-d="undo" title="Geri al" aria-label="Geri al">${I('undo')}</button><button class="ib" data-d="redo" title="Yinele" aria-label="Yinele">${I('redo')}</button>
-  <button class="ib" data-d="clear" title="Temizle" aria-label="Temizle">${I('clear')}</button><button class="ib" data-d="pen" title="Sadece kalem: parmakla kaydırılır" aria-label="Sadece kalem">${I('hand')}</button><button class="ib" data-d="fs" title="Tam ekran" aria-label="Tam ekran">${I('full')}</button></div>
-  <div class="cv"><canvas></canvas><canvas></canvas></div><button class="grow" data-d="grow">Alanı uzat</button>`;
+  ${[['pen',T('Kalem')],['brush',T('Fırça')],['hl',T('Fosforlu')],['eraser',T('Silgi')]].map(([t,l])=>`<button class="ib" data-tool="${t}" title="${l}" aria-label="${l}">${I(t)}</button>`).join('')}
+  <span class="sep"></span>${INKS.map(c=>`<button class="sw" data-ink="${c}" style="background:${c==='auto'?'var(--ink)':c}" aria-label="${T('Renk')}"></button>`).join('')}
+  <label class="sw" style="overflow:hidden;position:relative;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" title="${T('Özel renk')}"><input type="color" data-custom style="opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer"></label>
+  <span class="sep"></span><label class="rng">${T('Kalınlık')}<input type="range" min="1" max="30" data-size></label><label class="rng">${T('Opaklık')}<input type="range" min="10" max="100" data-op></label>
+  <span class="sep"></span><button class="ib" data-d="undo" title="${T('Geri al')}" aria-label="${T('Geri al')}">${I('undo')}</button><button class="ib" data-d="redo" title="${T('Yinele')}" aria-label="${T('Yinele')}">${I('redo')}</button>
+  <button class="ib" data-d="clear" title="${T('Temizle')}" aria-label="${T('Temizle')}">${I('clear')}</button><button class="ib" data-d="pen" title="${T('Sadece kalem: parmakla kaydırılır')}" aria-label="${T('Sadece kalem')}">${I('hand')}</button><button class="ib" data-d="fs" title="${T('Tam ekran')}" aria-label="${T('Tam ekran')}">${I('full')}</button></div>
+  <div class="cv"><canvas></canvas><canvas></canvas></div><button class="grow" data-d="grow">${T('Alanı uzat')}</button>`;
  const cv=box.querySelector('.cv'),[base,live]=cv.querySelectorAll('canvas'),bc=base.getContext('2d'),lc=live.getContext('2d');
  let W=0,H=0,k=1,dpr=1,curS=null;
  const sync=()=>{
@@ -1153,8 +1174,8 @@ function drawCtl(b,box){
   else if(btn.dataset.ink){pen.color=btn.dataset.ink;if(pen.tool==='eraser')pen.tool='pen';persist()}
   else if(btn.dataset.d==='undo'){if(b.strokes.length){redo.push(b.strokes.pop());full();touch()}}
   else if(btn.dataset.d==='redo'){if(redo.length){b.strokes.push(redo.pop());full();touch()}}
-  else if(btn.dataset.d==='clear'){if(btn.dataset.sure){redo.push(...b.strokes.splice(0).reverse());full();touch();delete btn.dataset.sure;btn.style.color=''}else{btn.dataset.sure=1;btn.style.color='var(--danger)';toast('Tümünü silmek için tekrar bas. Geri al ile dönebilirsin.')}}
-  else if(btn.dataset.d==='pen'){pen.penOnly=!pen.penOnly;persist();toast(pen.penOnly?'Sadece kalem: parmakla sayfa kayar, kalemle çizilir':'Parmakla da çizilebilir')}
+  else if(btn.dataset.d==='clear'){if(btn.dataset.sure){redo.push(...b.strokes.splice(0).reverse());full();touch();delete btn.dataset.sure;btn.style.color=''}else{btn.dataset.sure=1;btn.style.color='var(--danger)';toast(T('Tümünü silmek için tekrar bas. Geri al ile dönebilirsin.'))}}
+  else if(btn.dataset.d==='pen'){pen.penOnly=!pen.penOnly;persist();toast(pen.penOnly?T('Sadece kalem: parmakla sayfa kayar, kalemle çizilir'):T('Parmakla da çizilebilir'))}
   else if(btn.dataset.d==='grow'){b.h+=300;size();touch()}
   else if(btn.dataset.d==='fs'){const on=box.classList.toggle('fs');btn.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';requestAnimationFrame(size)}
  }};
@@ -1170,35 +1191,35 @@ function appendText(t){
  if(!b){b=cur.blocks.slice().reverse().find(x=>x.type==='text');if(!b||cur.blocks[cur.blocks.length-1]!==b)b=addBlock('text');dictTarget=b.id}
  const ta=$(`[data-bid="${b.id}"] textarea`);b.text=(b.text?b.text.replace(/\s+$/,'')+' ':'')+t.trim();if(ta){ta.value=b.text;autosize(ta)}touch();
 }
-function dictUI(on){dictOn=on;const b=$('#dictBtn');if(b){b.classList.toggle('live',on);b.querySelector('span').textContent=on?'Dinliyor…':'Dikte'}if(!on)setPartial('')}
+function dictUI(on){dictOn=on;const b=$('#dictBtn');if(b){b.classList.toggle('live',on);b.querySelector('span').textContent=on?T('Dinliyor…'):T('Dikte')}if(!on)setPartial('')}
 function toggleDict(){
  if(dictOn)return stopDict();
  if(dict){dict.start({language:'tr'}).catch(err=>{dictUI(false);if(err?.code==='unavailable'){dict.start().catch(()=>{});return}
-  toast(err?.code==='not_granted'?'Mikrofon izni verilmedi. Klavyeyle devam edebilirsin.':'Dikte başlatılamadı.')});return}
- if(SR){sr=new SR();sr.lang='tr-TR';sr.continuous=true;sr.interimResults=true;
+  toast(err?.code==='not_granted'?T('Mikrofon izni verilmedi. Klavyeyle devam edebilirsin.'):T('Dikte başlatılamadı.'))});return}
+ if(SR){sr=new SR();sr.lang=LOC;sr.continuous=true;sr.interimResults=true;
   sr.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)appendText(r[0].transcript);else p+=r[0].transcript}setPartial(p)};
-  sr.onend=()=>{dictUI(false);sr=null};sr.onerror=e=>toast(e.error==='not-allowed'?'Mikrofon izni verilmedi.':'Dikte durdu: '+e.error);
-  try{sr.start();dictUI(true)}catch(e){toast('Dikte başlatılamadı.')}return}
- toast('Bu tarayıcı yazıya dökmeyi desteklemiyor. Chrome veya Edge dene.');
+  sr.onend=()=>{dictUI(false);sr=null};sr.onerror=e=>toast(e.error==='not-allowed'?T('Mikrofon izni verilmedi.'):T('Dikte durdu: ')+e.error);
+  try{sr.start();dictUI(true)}catch(e){toast(T('Dikte başlatılamadı.'))}return}
+ toast(T('Bu tarayıcı yazıya dökmeyi desteklemiyor. Chrome veya Edge dene.'));
 }
 function stopDict(){if(dict&&dictOn)dict.stop().catch(()=>{});if(sr)sr.stop();dictUI(false)}
 async function startRec(){
- if(cur?.spaceId)return toast('Ses kaydı ortak alanlarda henüz yok. Dikte ile konuşarak yazabilirsin.');
+ if(cur?.spaceId)return toast(T('Ses kaydı ortak alanlarda henüz yok. Dikte ile konuşarak yazabilirsin.'));
  if(dictOn)stopDict();
  let stream;
  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
- catch(e){toast('Ses kaydı için mikrofon açılamadı. Bu önizleme mikrofonu kapatıyor olabilir: uygulamayı dosya olarak tarayıcıda açınca çalışır. Yazıya dökme için Dikte’yi kullan.');return}
+ catch(e){toast(T('Ses kaydı için mikrofon açılamadı. Bu önizleme mikrofonu kapatıyor olabilir: uygulamayı dosya olarak tarayıcıda açınca çalışır. Yazıya dökme için Dikte’yi kullan.'));return}
  const mr=new MediaRecorder(stream),chunks=[],t0=Date.now();let transcript='',srr=null;
  mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}),id=uid();
   await blobPut(id,blob);if(!cur)return;addBlock('audio',{blobId:id,dur:(Date.now()-t0)/1000,at:t0,transcript:transcript.trim()});setPartial('')};
- if(SR){srr=new SR();srr.lang='tr-TR';srr.continuous=true;srr.interimResults=true;
+ if(SR){srr=new SR();srr.lang=LOC;srr.continuous=true;srr.interimResults=true;
   srr.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)transcript+=r[0].transcript+' ';else p+=r[0].transcript}setPartial(p)};
   try{srr.start()}catch(e){}}
  mr.start(250);
  const btn=$('#recBtn');btn.classList.add('rec');btn.innerHTML=I('stop')+'<span>0:00</span>';
  const tick=setInterval(()=>{const s=btn.querySelector('span');if(s)s.textContent=fmtDur((Date.now()-t0)/1000)},500);
- rec={stop(){clearInterval(tick);try{srr&&srr.stop()}catch(e){}mr.stop();btn.classList.remove('rec');btn.innerHTML=I('rec')+'<span>Ses kaydı</span>';rec=null}};
+ rec={stop(){clearInterval(tick);try{srr&&srr.stop()}catch(e){}mr.stop();btn.classList.remove('rec');btn.innerHTML=I('rec')+('<span>'+T('Ses kaydı')+'</span>');rec=null}};
 }
 function stopRec(){rec&&rec.stop()}
 
@@ -1213,8 +1234,8 @@ const allShared=()=>Object.values(SH.notes).flat();
 const canEdit=sp=>!!(sp&&me&&sp.members.includes(me.email)&&(sp.roles||{})[me.email]!=='view');
 const meRef=()=>({uid:me.uid,name:me.name,email:me.email});
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
-function memberName(e){if(me&&e===me.email)return me.name+' (sen)';const nm=SH.spaces.map(x=>(x.names||{})[e]).find(Boolean);if(nm)return nm;const n=allShared().find(x=>x.createdBy?.email===e||x.updatedBy?.email===e);const r=n&&(n.createdBy?.email===e?n.createdBy:n.updatedBy);return r?.name||e}
-function av(e,name){const s=String(name||memberName(e)||e||'?').replace(' (sen)','');let h=0;for(const c of String(e||s))h=(h*31+c.charCodeAt(0))>>>0;
+function memberName(e){if(me&&e===me.email)return me.name+T(' (sen)');const nm=SH.spaces.map(x=>(x.names||{})[e]).find(Boolean);if(nm)return nm;const n=allShared().find(x=>x.createdBy?.email===e||x.updatedBy?.email===e);const r=n&&(n.createdBy?.email===e?n.createdBy:n.updatedBy);return r?.name||e}
+function av(e,name){const s=String(name||memberName(e)||e||'?').replace(T(' (sen)'),'');let h=0;for(const c of String(e||s))h=(h*31+c.charCodeAt(0))>>>0;
  return`<span class="av" style="background:${FCOL[h%FCOL.length]}" title="${esc(s)}">${esc(s.trim().charAt(0).toLocaleUpperCase('tr')||'?')}</span>`}
 function normNote(d){
  const blocks=(d.blocks||[]).filter(b=>b.type!=='audio').map(b=>b.type==='draw'?{...b,strokes:(b.strokes||[]).map(s=>{const{p,...r}=s;if(s.pts)return s;const pts=[];for(let i=0;i<(p||[]).length;i+=3)pts.push([p[i],p[i+1],p[i+2]]);return{...r,pts}})}:b);
@@ -1232,7 +1253,7 @@ async function initFB(){
   firebase.initializeApp(FB_CFG);fs=firebase.firestore();auth=firebase.auth();
   if(window.FB_EMU){fs.useEmulator('127.0.0.1',8080);auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true});if(window.FB_PERS)try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
   else{try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
-  auth.getRedirectResult().catch(e=>toast('Giriş tamamlanamadı: '+(e.code||'')));
+  auth.getRedirectResult().catch(e=>toast(T('Giriş tamamlanamadı: ')+(e.code||'')));
   auth.onAuthStateChanged(async u=>{
    if(u&&u.email){me={uid:u.uid,name:u.displayName||u.email.split('@')[0],email:u.email.toLowerCase()};fbState='in';
     if(KEY!=='u:'+u.uid){clearTimeout(saveT);await loadState('u:'+u.uid)}gate('hide');startApp();listenSpaces();cloudStart();setTimeout(pushSetup,3000)}
@@ -1256,22 +1277,22 @@ function listenSpaces(){
 function resubAll(){if(!fs||!me)return;for(const id in SH.subs){try{SH.subs[id]()}catch(e){}delete SH.subs[id]}SH.spaces.forEach(x=>subNotes(x.id));if(!spacesUnsub)listenSpaces()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resubAll()});
 function subNotes(sid){SH.subs[sid]=fs.collection('spaces/'+sid+'/notes').onSnapshot(ns=>onNotes(sid,ns),e=>{console.warn(e);delete SH.subs[sid];setTimeout(()=>{if(me&&!SH.subs[sid]&&SH.spaces.some(x=>x.id===sid))subNotes(sid)},2500)})}
-function shNotifs(sid,ns){if(!SH.ready?.[sid]||!me)return;const old={};(SH.notes[sid]||[]).forEach(n=>old[n.id]=n);const spn=space(sid)?.name||'Ortak alan';
- ns.docChanges().forEach(ch=>{if(ch.type!=='modified'||ch.doc.metadata.hasPendingWrites)return;const d=ch.doc.data(),o=old[ch.doc.id];if(!o||d.updatedBy?.uid===me.uid)return;const who=d.updatedBy?.name||'Biri';
+function shNotifs(sid,ns){if(!SH.ready?.[sid]||!me)return;const old={};(SH.notes[sid]||[]).forEach(n=>old[n.id]=n);const spn=space(sid)?.name||T('Ortak alan');
+ ns.docChanges().forEach(ch=>{if(ch.type!=='modified'||ch.doc.metadata.hasPendingWrites)return;const d=ch.doc.data(),o=old[ch.doc.id];if(!o||d.updatedBy?.uid===me.uid)return;const who=d.updatedBy?.name||T('Biri');
   (d.blocks||[]).forEach((b,bi)=>{if(b.type!=='check')return;const ob=(o.blocks||[])[bi];(b.items||[]).forEach(it=>{const oi=ob?.items?.find(x=>x.t===it.t);
-   if(it.d&&oi&&!oi.d&&[it.asBy,d.createdBy?.email,it.as].includes(me.email))notify('✅ '+(it.dBy||who)+' görevi tamamladı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'done-'+ch.doc.id+it.t);
-   if(it.as===me.email&&!it.d&&(!oi||oi.as!==me.email))notify('📌 '+who+' sana görev atadı',it.t.replace(/@\S+/,'').trim()+' · '+spn,'as-'+ch.doc.id+it.t)})});
-  if(d.createdBy?.uid===me.uid&&d.ok&&!o.ok)notify('✅ '+(d.okBy||who)+' tamamladı',(d.title||'Görev')+' · '+spn,'ok-'+ch.doc.id);
-  if(d.due&&d.due!==o.due)notify('📅 '+who+' takvime ekledi',(d.title||'Görev')+' · '+new Date(d.due).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+spn,'due-'+ch.doc.id)})}
+   if(it.d&&oi&&!oi.d&&[it.asBy,d.createdBy?.email,it.as].includes(me.email))notify('✅ '+(it.dBy||who)+T(' görevi tamamladı'),it.t.replace(/@\S+/,'').trim()+' · '+spn,'done-'+ch.doc.id+it.t);
+   if(it.as===me.email&&!it.d&&(!oi||oi.as!==me.email))notify('📌 '+who+T(' sana görev atadı'),it.t.replace(/@\S+/,'').trim()+' · '+spn,'as-'+ch.doc.id+it.t)})});
+  if(d.createdBy?.uid===me.uid&&d.ok&&!o.ok)notify('✅ '+(d.okBy||who)+T(' tamamladı'),(d.title||T('Görev'))+' · '+spn,'ok-'+ch.doc.id);
+  if(d.due&&d.due!==o.due)notify('📅 '+who+T(' takvime ekledi'),(d.title||T('Görev'))+' · '+new Date(d.due).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+spn,'due-'+ch.doc.id)})}
 function onNotes(sid,ns){ns.docChanges().forEach(ch=>{if(!ch.doc.metadata.hasPendingWrites)SHP[ch.doc.id]=shp(ch.doc.data())});shNotifs(sid,ns);
- if(SH.ready?.[sid])ns.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites&&d.createdBy?.uid!==me?.uid&&!d.deletedAt&&d.created>Date.now()-6e5)notify((space(sid)?.name||'Ortak alan')+': '+(d.createdBy?.name||'Biri')+' not ekledi',d.title||'','n-'+ch.doc.id)});
+ if(SH.ready?.[sid])ns.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&!ch.doc.metadata.hasPendingWrites&&d.createdBy?.uid!==me?.uid&&!d.deletedAt&&d.created>Date.now()-6e5)notify((space(sid)?.name||T('Ortak alan'))+': '+(d.createdBy?.name||T('Biri'))+T(' not ekledi'),d.title||'','n-'+ch.doc.id)});
  if(!ns.metadata.fromCache)(SH.ready=SH.ready||{})[sid]=true;
  SH.notes[sid]=ns.docs.map(d=>{
   const data=d.data();
   if(cur&&cur.id===d.id&&cur.spaceId===sid){if(!d.metadata.hasPendingWrites&&!pendingW[d.id]&&data.updatedBy?.uid!==me?.uid)applyRemote(cur,data);return cur}
   return normNote({...data,id:d.id,spaceId:sid});
  });
- if(cur&&cur.spaceId===sid&&!SH.notes[sid].includes(cur)&&!pendingW[cur.id]){toast('Bu not başka biri tarafından silindi');cur=null;closeNote();return}
+ if(cur&&cur.spaceId===sid&&!SH.notes[sid].includes(cur)&&!pendingW[cur.id]){toast(T('Bu not başka biri tarafından silindi'));cur=null;closeNote();return}
  if(canEdit(space(sid)))SH.notes[sid].filter(n=>n.deletedAt&&n.deletedAt<Date.now()-30*DAY).forEach(purgeNote);
  if(!cur)renderAll();else renderSide();
  route();
@@ -1285,12 +1306,12 @@ const SHP={};const shp=d=>({ok:!!d.ok,due:d.due||0,blocks:(d.blocks||[]).map(b=>
 function pushPing(sid,nid,prev){if(!PUSH_URL)return;fetch(PUSH_URL+'/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid,nid,prev}),keepalive:true}).catch(()=>{})}
 function shWrite(n,now){
  if(!fs||!me)return;n.updatedBy=meRef();clearTimeout(pendingW[n.id]);
- const el=$('#saved');if(el&&cur===n)el.textContent='Paylaşılıyor…';
- const go=()=>{delete pendingW[n.id];const prev=SHP[n.id]||null,sid=n.spaceId,data=serialize(n);fs.doc(`spaces/${sid}/notes/${n.id}`).set(data).then(()=>{SHP[n.id]=shp(data);pushPing(sid,n.id,prev);const e=$('#saved');if(e&&cur===n)e.textContent='Ortak alanda'}).catch(e=>toast(e.code==='permission-denied'?'Bu alanda düzenleme yetkin yok':'Kaydedilemedi: '+(e.code||'')))};
+ const el=$('#saved');if(el&&cur===n)el.textContent=T('Paylaşılıyor…');
+ const go=()=>{delete pendingW[n.id];const prev=SHP[n.id]||null,sid=n.spaceId,data=serialize(n);fs.doc(`spaces/${sid}/notes/${n.id}`).set(data).then(()=>{SHP[n.id]=shp(data);pushPing(sid,n.id,prev);const e=$('#saved');if(e&&cur===n)e.textContent=T('Ortak alanda')}).catch(e=>toast(e.code==='permission-denied'?T('Bu alanda düzenleme yetkin yok'):T('Kaydedilemedi: ')+(e.code||'')))};
  if(now)go();else pendingW[n.id]=setTimeout(go,600);
 }
 function flushW(n){if(n&&pendingW[n.id]){clearTimeout(pendingW[n.id]);delete pendingW[n.id];shWrite(n,true)}}
-function delShared(n){SH.notes[n.spaceId]=(SH.notes[n.spaceId]||[]).filter(x=>x!==n);clearTimeout(pendingW[n.id]);delete pendingW[n.id];fs.doc(`spaces/${n.spaceId}/notes/${n.id}`).delete().catch(e=>toast('Silinemedi: '+(e.code||'')))}
+function delShared(n){SH.notes[n.spaceId]=(SH.notes[n.spaceId]||[]).filter(x=>x!==n);clearTimeout(pendingW[n.id]);delete pendingW[n.id];fs.doc(`spaces/${n.spaceId}/notes/${n.id}`).delete().catch(e=>toast(T('Silinemedi: ')+(e.code||'')))}
 /* ---------- bulut eşitleme: kişisel notlar users/{uid}/... ---------- */
 const CS={on:false,first:false,unN:null,unM:null,t:null,err:'',at:0};
 const hsh=str=>{let h=5381;for(let i=0;i<str.length;i++)h=(h*33^str.charCodeAt(i))>>>0;return h.toString(36)+'.'+str.length};
@@ -1298,15 +1319,15 @@ const strokesOut=b=>b.type==='draw'?{...b,strokes:(b.strokes||[]).map(s=>{const{
 const strokesIn=b=>b.type==='draw'?{...b,strokes:(b.strokes||[]).map(s=>{if(s.pts)return s;const{p,...r}=s,pts=[];for(let i=0;i<(p||[]).length;i+=3)pts.push([p[i],p[i+1],p[i+2]]);return{...r,pts}})}:b;
 function pSer(n){return JSON.parse(JSON.stringify({title:n.title||'',blocks:n.blocks.map(strokesOut),pinned:!!n.pinned,color:n.color||'',created:n.created||0,updated:n.updated||0,pos:n.pos??null,folderId:n.folderId||'',tagIds:n.tagIds||[],locked:!!n.locked,deletedAt:n.deletedAt||null}))}
 const pH=n=>hsh(JSON.stringify(pSer(n)));
-function pDe(id,d){const{u,gone,...x}=d;const n={...x,id,blocks:(x.blocks||[]).map(strokesIn),tagIds:x.tagIds||[]};if(n.pos==null)delete n.pos;if(!n.deletedAt)delete n.deletedAt;if(!n.locked)delete n.locked;if(id==='w1'&&/^(Defter’e|Notla’ya|Notiko’ya) hoş geldin$/.test(n.title||''))n.title='Notova’ya hoş geldin';return n}
+function pDe(id,d){const{u,gone,...x}=d;const n={...x,id,blocks:(x.blocks||[]).map(strokesIn),tagIds:x.tagIds||[]};if(n.pos==null)delete n.pos;if(!n.deletedAt)delete n.deletedAt;if(!n.locked)delete n.locked;if(id==='w1'&&/^((Defter’e|Notla’ya|Notiko’ya|Notova’ya) hoş geldin|Welcome to Notova)$/.test(n.title||''))n.title=T('Noteberry’ye hoş geldin');return n}
 const metaH=()=>JSON.stringify([S.folders,S.tags,S.rem||{}]);
 const uref=p=>fs.doc(`users/${me.uid}/${p}`);
 function cloudStop(){CS.unN&&CS.unN();CS.unM&&CS.unM();CS.unN=CS.unM=null;CS.on=false;CS.first=false;CS.mFirst=false;clearTimeout(CS.t)}
 function cloudErr(e){console.warn(e);CS.err=e.code==='permission-denied'?'rules':(e.code||'hata');renderSync()}
 function renderSync(){const el=$('#syncst');if(el)el.innerHTML=syncLine()}
-function syncLine(){if(!me)return'Giriş yapınca notların buluta eşitlenir.';if(CS.err==='rules')return'Bulut henüz açılmadı (Firebase kuralları yayınlanmalı). Notlar şimdilik bu cihazda.';
- if(CS.err)return'Eşitlenemedi ('+esc(CS.err)+'). İnternet gelince tekrar denenecek.';if(!CS.first)return'Bağlanıyor…';
- return'Açık · tüm cihazlarında aynı notlar'+(CS.at?' · son eşitleme '+new Date(CS.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'')}
+function syncLine(){if(!me)return T('Giriş yapınca notların buluta eşitlenir.');if(CS.err==='rules')return T('Bulut henüz açılmadı (Firebase kuralları yayınlanmalı). Notlar şimdilik bu cihazda.');
+ if(CS.err)return EN?'Could not sync ('+esc(CS.err)+'). Will retry when online.':'Eşitlenemedi ('+esc(CS.err)+'). İnternet gelince tekrar denenecek.';if(!CS.first)return T('Bağlanıyor…');
+ return T('Açık · tüm cihazlarında aynı notlar')+(CS.at?T(' · son eşitleme ')+new Date(CS.at).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')}
 function cloudStart(){cloudStop();if(!fs||!me||!S)return;CS.on=true;CS.err='';S.cloud=S.cloud||{};S.cloudU=S.cloudU||{};S.cloudF=S.cloudF||{};const uidNow=me.uid,mine=()=>CS.on&&me?.uid===uidNow&&S;
  CS.unN=fs.collection(`users/${uidNow}/notes`).onSnapshot({includeMetadataChanges:true},qs=>{if(!mine())return;let ch=false;
   const server=!qs.metadata.fromCache;
@@ -1332,7 +1353,7 @@ function cloudStart(){cloudStop();if(!fs||!me||!S)return;CS.on=true;CS.err='';S.
 function cloudKick(){if(!CS.on||!CS.first)return;clearTimeout(CS.t);CS.t=setTimeout(cloudPush,1200)}
 async function cloudPush(){if(!CS.on||!CS.first||!me||!S)return;const ps=[];
  const now=Date.now();
- for(const n of S.notes){const h=pH(n);if(h!==S.cloud[n.id]){S.cloud[n.id]=h;S.cloudU[n.id]=now;ps.push(uref('notes/'+n.id).set({...pSer(n),u:now}).catch(e=>{S.cloud[n.id]='';if(e.code==='invalid-argument'||/too large|exceeds/i.test(e.message||''))toast('“'+(n.title||'Not')+'” buluta sığmadı (çok büyük)');else cloudErr(e)}));upFiles(n)}}
+ for(const n of S.notes){const h=pH(n);if(h!==S.cloud[n.id]){S.cloud[n.id]=h;S.cloudU[n.id]=now;ps.push(uref('notes/'+n.id).set({...pSer(n),u:now}).catch(e=>{S.cloud[n.id]='';if(e.code==='invalid-argument'||/too large|exceeds/i.test(e.message||''))toast('“'+(n.title||T('Not'))+(EN?'” does not fit in the cloud (too large)':'” buluta sığmadı (çok büyük)'));else cloudErr(e)}));upFiles(n)}}
  const ids=new Set(S.notes.map(n=>n.id));for(const id in S.cloud)if(!ids.has(id)){delete S.cloud[id];S.cloudU[id]=now;ps.push(uref('notes/'+id).set({gone:true,u:now}).catch(cloudErr))}
  if(CS.mFirst){const h=metaH();if(h!==S._mh){S._mh=h;S.metaU=Date.now();ps.push(uref('meta/main').set(JSON.parse(JSON.stringify({folders:S.folders,tags:S.tags,rem:S.rem||{},u:S.metaU}))).catch(cloudErr))}}
  if(ps.length){saveQuiet();await Promise.all(ps);CS.at=Date.now();renderSync()}}
@@ -1346,9 +1367,9 @@ const GIS_ID='764338163601-tubu3i4jj44qjd0jcurk5t28o37g5i7n.apps.googleuserconte
 let gisReady=null;
 function gisInit(){if(!GIS_ID||!/github\.io$/.test(location.hostname))return Promise.resolve(false);
  return gisReady=gisReady||loadScript('https://accounts.google.com/gsi/client').then(()=>{google.accounts.id.initialize({client_id:GIS_ID,auto_select:true,use_fedcm_for_prompt:true,context:'signin',
-  callback:r=>auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential)).catch(e=>{toast('Giriş yapılamadı: '+(e.code||''));fbPopup()})});return true}).catch(()=>false)}
+  callback:r=>auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential)).catch(e=>{toast(T('Giriş yapılamadı: ')+(e.code||''));fbPopup()})});return true}).catch(()=>false)}
 async function signIn(){
- if(!auth)return toast(FB_OK?'Bağlantı kurulamadı, internetini kontrol et':'Ortak alanlar için uygulamayı kendi adresinden aç');
+ if(!auth)return toast(FB_OK?T('Bağlantı kurulamadı, internetini kontrol et'):T('Ortak alanlar için uygulamayı kendi adresinden aç'));
  if(await gisInit()){let shown=false;google.accounts.id.prompt(n=>{if(n.isDisplayMoment?.())shown=true;if(n.isNotDisplayed?.()||(n.isSkippedMoment?.()&&!shown&&n.getSkippedReason?.()!=='user_cancel'))fbPopup()});return}
  fbPopup();
 }
@@ -1356,110 +1377,110 @@ async function fbPopup(){
  const p=new firebase.auth.GoogleAuthProvider();
  try{await auth.signInWithPopup(p)}catch(e){
   if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);
-  if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')toast('Giriş yapılamadı: '+(e.code||''));
+  if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')toast(T('Giriş yapılamadı: ')+(e.code||''));
  }
 }
 function sharedHint(){
- if(fbState==='off')return`<div class="hint">Ortak alanlar için uygulamayı <a href="${APP_URL}">${APP_URL.replace('https://','')}</a> adresinden aç.</div>`;
- if(fbState==='loading')return`<div class="hint">Bağlanıyor…</div>`;
- if(fbState==='error')return`<div class="hint">Ortak alanlara bağlanılamadı. İnterneti kontrol edip sayfayı yenile.</div>`;
- if(fbState==='out')return`<button class="gbtn" data-signin style="margin:4px 6px">${GLOGO}Google ile devam et</button><div class="hint">Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.</div>`;
+ if(fbState==='off')return`<div class="hint">${EN?'To use shared spaces, open the app at ':'Ortak alanlar için uygulamayı '}<a href="${APP_URL}">${APP_URL.replace('https://','')}</a>${EN?'.':' adresinden aç.'}</div>`;
+ if(fbState==='loading')return`<div class="hint">${T('Bağlanıyor…')}</div>`;
+ if(fbState==='error')return`<div class="hint">${T('Ortak alanlara bağlanılamadı. İnterneti kontrol edip sayfayı yenile.')}</div>`;
+ if(fbState==='out')return`<button class="gbtn" data-signin style="margin:4px 6px">${GLOGO}${T('Google ile devam et')}</button><div class="hint">${T('Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.')}</div>`;
  return'';
 }
-function catSheet(key){const[k,id]=key.split(':'),o=(k==='f'?folder:tag)(id);if(!o)return;const list=k==='f'?S.folders:S.tags,nm=k==='f'?'Klasör':'Etiket';
+function catSheet(key){const[k,id]=key.split(':'),o=(k==='f'?folder:tag)(id);if(!o)return;const list=k==='f'?S.folders:S.tags,nm=k==='f'?T('Klasör'):T('Etiket');
  const used=S.notes.filter(n=>k==='f'?n.folderId===id:n.tagIds.includes(id)).length;
- sheet(`<h4>${nm}i düzenle</h4><div class="hint">Ad</div><form class="shf" id="catf"><input id="catn" value="${esc(o.name)}" maxlength="40" required><button class="pbtn">Kaydet</button></form>
- <div class="hint">Renk</div><div class="fcols">${FCOL.map(c=>`<button data-fc="${c}" class="${o.color===c?'on':''}" style="background:${c}" aria-label="Renk"></button>`).join('')}</div>
- <button class="srow red" data-catdel>${I('trash')}${nm}i sil<span class="chk">${used} not</span></button><div class="hint">Silince içindeki notlar silinmez, sadece ${k==='f'?'klasörsüz':'etiketsiz'} kalır.</div>`,
+ sheet(`<h4>${EN?'Edit '+nm.toLowerCase():nm+'i düzenle'}</h4><div class="hint">${T('Ad')}</div><form class="shf" id="catf"><input id="catn" value="${esc(o.name)}" maxlength="40" required><button class="pbtn">${T('Kaydet')}</button></form>
+ <div class="hint">${T('Renk')}</div><div class="fcols">${FCOL.map(c=>`<button data-fc="${c}" class="${o.color===c?'on':''}" style="background:${c}" aria-label="${T('Renk')}"></button>`).join('')}</div>
+ <button class="srow red" data-catdel>${I('trash')}${EN?'Delete '+nm.toLowerCase():nm+'i sil'}<span class="chk">${EN?pl(used,'note','notes'):used+' not'}</span></button><div class="hint">${EN?`Deleting it does not delete its notes, they just stay ${k==='f'?'without a folder':'untagged'}.`:`Silince içindeki notlar silinmez, sadece ${k==='f'?'klasörsüz':'etiketsiz'} kalır.`}</div>`,
  b=>{if(b.dataset.fc){o.color=b.dataset.fc;save();renderAll();document.querySelectorAll('.fcols button').forEach(x=>x.classList.toggle('on',x===b));return}
-  if('catdel'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent=`Emin misin? ${nm} silinsin`;return}
+  if('catdel'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent=`${T('Emin misin?')} ${nm} ${T('silinsin')}`;return}
    if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
-   V.f='all';save();closeSheet();renderAll();toast(nm+' silindi')}});
- $('#catf').onsubmit=e=>{e.preventDefault();const v=$('#catn').value.trim();if(!v)return;o.name=v;save();closeSheet();renderAll();toast('Kaydedildi')}}
-function spaceRename(sid){const sp=space(sid);if(!sp)return;if(sp.owner!==me?.uid)return sheet(`<h4>${esc(sp.name)}</h4><div class="hint">Adı değiştirmek ve alanı silmek sadece kuran kişide (${esc(sp.ownerName||'sahibi')}).</div><button class="srow" data-mem>${I('users')}Üyeler</button><button class="srow red" data-leave>${I('out')}Alandan ayrıl</button>`,async b=>{if('mem'in b.dataset)return membersSheet(sid);
-  if('leave'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent='Emin misin? Alandan ayrıl';return}
-   await fs.doc('spaces/'+sid).update({members:sp.members.filter(x=>x!==me.email)}).catch(x=>toast('Olmadı: '+x.code));closeSheet();V.f='all';renderAll();toast('Alandan ayrıldın')}});
- sheet(`<h4>Alanın adı</h4><form class="shf" id="srf"><input id="srn" value="${esc(sp.name)}" maxlength="40" required><button class="pbtn">Kaydet</button></form><button class="srow" data-mem>${I('users')}Üyeler ve davet</button><button class="srow red" data-sdel>${I('trash')}Ortak alanı sil</button><div class="hint">Silince alandaki tüm notlar herkes için silinir.</div>`,b=>{if('mem'in b.dataset)return membersSheet(sid);
-  if('sdel'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent='Emin misin? Alan ve notları silinsin';return}
-   closeSheet();V.f='all';const bt=fs.batch();(SH.notes[sid]||[]).forEach(n=>bt.delete(fs.doc(`spaces/${sid}/notes/${n.id}`)));bt.delete(fs.doc('spaces/'+sid));bt.commit().then(()=>toast('Ortak alan silindi')).catch(x=>toast('Silinemedi: '+(x.code||'')));renderAll()}});
- $('#srf').onsubmit=e=>{e.preventDefault();const v=$('#srn').value.trim();if(!v)return;closeSheet();fs.doc('spaces/'+sid).update({name:v}).then(()=>toast('Alan adı kaydedildi')).catch(x=>toast('Kaydedilemedi: '+(x.code||'')))};setTimeout(()=>{const i=$('#srn');i?.focus();i?.select()},150)}
+   V.f='all';save();closeSheet();renderAll();toast(nm+T(' silindi'))}});
+ $('#catf').onsubmit=e=>{e.preventDefault();const v=$('#catn').value.trim();if(!v)return;o.name=v;save();closeSheet();renderAll();toast(T('Kaydedildi'))}}
+function spaceRename(sid){const sp=space(sid);if(!sp)return;if(sp.owner!==me?.uid)return sheet(`<h4>${esc(sp.name)}</h4><div class="hint">${EN?'Only the creator can rename or delete the space':'Adı değiştirmek ve alanı silmek sadece kuran kişide'} (${esc(sp.ownerName||(EN?'owner':'sahibi'))}).</div><button class="srow" data-mem>${I('users')}${T('Üyeler')}</button><button class="srow red" data-leave>${I('out')}${T('Alandan ayrıl')}</button>`,async b=>{if('mem'in b.dataset)return membersSheet(sid);
+  if('leave'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent=T('Emin misin? Alandan ayrıl');return}
+   await fs.doc('spaces/'+sid).update({members:sp.members.filter(x=>x!==me.email)}).catch(x=>toast(T('Olmadı: ')+x.code));closeSheet();V.f='all';renderAll();toast(T('Alandan ayrıldın'))}});
+ sheet(`<h4>${T('Alanın adı')}</h4><form class="shf" id="srf"><input id="srn" value="${esc(sp.name)}" maxlength="40" required><button class="pbtn">${T('Kaydet')}</button></form><button class="srow" data-mem>${I('users')}${T('Üyeler ve davet')}</button><button class="srow red" data-sdel>${I('trash')}${T('Ortak alanı sil')}</button><div class="hint">${T('Silince alandaki tüm notlar herkes için silinir.')}</div>`,b=>{if('mem'in b.dataset)return membersSheet(sid);
+  if('sdel'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent=T('Emin misin? Alan ve notları silinsin');return}
+   closeSheet();V.f='all';const bt=fs.batch();(SH.notes[sid]||[]).forEach(n=>bt.delete(fs.doc(`spaces/${sid}/notes/${n.id}`)));bt.delete(fs.doc('spaces/'+sid));bt.commit().then(()=>toast(T('Ortak alan silindi'))).catch(x=>toast(T('Silinemedi: ')+(x.code||'')));renderAll()}});
+ $('#srf').onsubmit=e=>{e.preventDefault();const v=$('#srn').value.trim();if(!v)return;closeSheet();fs.doc('spaces/'+sid).update({name:v}).then(()=>toast(T('Alan adı kaydedildi'))).catch(x=>toast(T('Kaydedilemedi: ')+(x.code||'')))};setTimeout(()=>{const i=$('#srn');i?.focus();i?.select()},150)}
 function spaceNewSheet(){if(!me){closeSheet();return signIn()}
- sheet(`<h4>Yeni ortak alan</h4><div class="hint">Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.</div>
- <form class="shf" id="spf"><input id="spn" placeholder="Alan adı (ör. Ev, Tatil planı)" maxlength="40" autocomplete="off" required><button class="pbtn">Oluştur</button></form>
- <div class="repc">${['Ev','Aile','Arkadaşlar','Tatil planı','İş'].map(x=>`<button data-spn="${x}">${x}</button>`).join('')}</div>`,
+ sheet(`<h4>${T('Yeni ortak alan')}</h4><div class="hint">${T('Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.')}</div>
+ <form class="shf" id="spf"><input id="spn" placeholder="${T('Alan adı (ör. Ev, Tatil planı)')}" maxlength="40" autocomplete="off" required><button class="pbtn">${T('Oluştur')}</button></form>
+ <div class="repc">${[T('Ev'),T('Aile'),T('Arkadaşlar'),T('Tatil planı'),T('İş')].map(x=>`<button data-spn="${x}">${x}</button>`).join('')}</div>`,
  b=>{if(b.dataset.spn){$('#spn').value=b.dataset.spn;$('#spn').focus()}});
  $('#spf').onsubmit=e=>{e.preventDefault();const v=$('#spn').value.trim();if(!v)return;closeSheet();createSpace(v)};setTimeout(()=>$('#spn')?.focus(),150)}
 async function createSpace(name){
  if(!me)return signIn();
  const ref=fs.collection('spaces').doc();
  try{await ref.set({name,color:FCOL[SH.spaces.length%FCOL.length],owner:me.uid,ownerName:me.name,members:[me.email],roles:{[me.email]:'owner'},names:{[me.email]:me.name},created:Date.now()})}
- catch(e){return toast('Alan oluşturulamadı: '+(e.code||''))}
+ catch(e){return toast(T('Alan oluşturulamadı: ')+(e.code||''))}
  V.f='s:'+ref.id;renderAll();setTimeout(()=>membersSheet(ref.id),150);
 }
-function inviteText(sp,email){return`${me.name} seni Notova'daki "${sp.name}" ortak alanına ekledi. Uygulamayı aç ve ${email?email+' ':''}Google hesabınla giriş yap: ${APP_URL}`}
+function inviteText(sp,email){if(EN)return`${me.name} added you to the "${sp.name}" shared space on Noteberry. Open the app and sign in with your Google account${email?' '+email:''}: ${APP_URL}`;return`${me.name} seni Noteberry'deki "${sp.name}" ortak alanına ekledi. Uygulamayı aç ve ${email?email+' ':''}Google hesabınla giriş yap: ${APP_URL}`}
 async function shareInvite(sp,email){
  const text=inviteText(sp,email);
- if(navigator.share){try{await navigator.share({title:'Notova',text});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text);toast('Davet mesajı kopyalandı. WhatsApp’a yapıştırıp gönder.')}
+ if(navigator.share){try{await navigator.share({title:'Noteberry',text});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast(T('Davet mesajı kopyalandı. WhatsApp’a yapıştırıp gönder.'))}
  catch(e){const t=$('#invtext');if(t){t.hidden=false;t.value=text;t.select()}}
 }
 function membersSheet(sid){
- const sp=space(sid);if(!sp||!me)return;const own=sp.owner===me.uid,rl={owner:'Sahip',edit:'Düzenler',view:'Görür'},roles=sp.roles||{};
- const sh=sheet(`${own?`<div class="hint">${I('pen')} Alanın adı (değiştirmek için dokun)</div><input class="spname" id="spname" value="${esc(sp.name)}" maxlength="40" aria-label="Alan adı">`:`<h4>${esc(sp.name)}</h4>`}
-  <div class="hint">Üyeler (${sp.members.length})</div>
-  ${sp.members.map(e=>`<div class="mrow">${av(e)}<span class="em">${esc(memberName(e))}${memberName(e).replace(' (sen)','')!==e?`<small>${esc(e)}</small>`:''}</span>${own&&roles[e]!=='owner'
-   ?`<select data-role="${esc(e)}" aria-label="Yetki"><option value="edit" ${roles[e]!=='view'?'selected':''}>Düzenler</option><option value="view" ${roles[e]==='view'?'selected':''}>Görür</option></select><button class="ib" data-rm="${esc(e)}" aria-label="Çıkar">${I('clear')}</button>`
+ const sp=space(sid);if(!sp||!me)return;const own=sp.owner===me.uid,rl={owner:T('Sahip'),edit:T('Düzenler'),view:T('Görür')},roles=sp.roles||{};
+ const sh=sheet(`${own?`<div class="hint">${I('pen')} ${T('Alanın adı (değiştirmek için dokun)')}</div><input class="spname" id="spname" value="${esc(sp.name)}" maxlength="40" aria-label="${T('Alan adı')}">`:`<h4>${esc(sp.name)}</h4>`}
+  <div class="hint">${T('Üyeler')} (${sp.members.length})</div>
+  ${sp.members.map(e=>`<div class="mrow">${av(e)}<span class="em">${esc(memberName(e))}${memberName(e).replace(T(' (sen)'),'')!==e?`<small>${esc(e)}</small>`:''}</span>${own&&roles[e]!=='owner'
+   ?`<select data-role="${esc(e)}" aria-label="${T('Yetki')}"><option value="edit" ${roles[e]!=='view'?'selected':''}>${T('Düzenler')}</option><option value="view" ${roles[e]==='view'?'selected':''}>${T('Görür')}</option></select><button class="ib" data-rm="${esc(e)}" aria-label="${T('Çıkar')}">${I('clear')}</button>`
    :`<span class="chip">${rl[roles[e]||'edit']}</span>`}</div>`).join('')}
-  ${own?`<div class="hint">E-posta ile davet et</div><form class="addm" id="addm"><input type="email" id="inv" placeholder="ornek@gmail.com" autocomplete="off" inputmode="email" required><select id="invr" aria-label="Yetki"><option value="edit">Düzenler</option><option value="view">Görür</option></select><button class="pbtn">Ekle</button></form>
-  <div class="hint">Kişi bu e-postayla Google hesabına giriş yapınca alan onda da görünür. Sonra davet mesajını WhatsApp’tan gönder.</div>`:''}
-  <button class="srow" data-share>${I('share')}Davet mesajını paylaş</button><textarea id="invtext" class="invtext" hidden readonly></textarea>
-  ${own?`<button class="srow red" data-delsp>${I('trash')}Ortak alanı sil</button>`:`<button class="srow red" data-leave>${I('out')}Alandan ayrıl</button>`}`,
+  ${own?`<div class="hint">${T('E-posta ile davet et')}</div><form class="addm" id="addm"><input type="email" id="inv" placeholder="${T('ornek@gmail.com')}" autocomplete="off" inputmode="email" required><select id="invr" aria-label="${T('Yetki')}"><option value="edit">${T('Düzenler')}</option><option value="view">${T('Görür')}</option></select><button class="pbtn">${T('Ekle')}</button></form>
+  <div class="hint">${T('Kişi bu e-postayla Google hesabına giriş yapınca alan onda da görünür. Sonra davet mesajını WhatsApp’tan gönder.')}</div>`:''}
+  <button class="srow" data-share>${I('share')}${T('Davet mesajını paylaş')}</button><textarea id="invtext" class="invtext" hidden readonly></textarea>
+  ${own?`<button class="srow red" data-delsp>${I('trash')}${T('Ortak alanı sil')}</button>`:`<button class="srow red" data-leave>${I('out')}${T('Alandan ayrıl')}</button>`}`,
  async b=>{
   const ref=fs.doc('spaces/'+sid);
   if('share'in b.dataset)return shareInvite(sp);
-  if(b.dataset.rm){const e=b.dataset.rm;if(!b.dataset.sure){b.dataset.sure=1;b.style.color='var(--danger)';toast(memberName(e)+' çıkarılsın mı? Tekrar bas.');return}
-   const r={...roles};delete r[e];ref.update({members:sp.members.filter(x=>x!==e),roles:r}).catch(x=>toast('Olmadı: '+x.code))}
-  else if('leave'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent='Emin misin? Alandan ayrıl';return}
-   await ref.update({members:sp.members.filter(x=>x!==me.email)}).catch(x=>toast('Olmadı: '+x.code));closeSheet();V.f='all';renderAll()}
-  else if('delsp'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent='Emin misin? Alan ve içindeki tüm notlar silinir';return}
+  if(b.dataset.rm){const e=b.dataset.rm;if(!b.dataset.sure){b.dataset.sure=1;b.style.color='var(--danger)';toast(EN?'Remove '+memberName(e)+'? Tap again.':memberName(e)+' çıkarılsın mı? Tekrar bas.');return}
+   const r={...roles};delete r[e];ref.update({members:sp.members.filter(x=>x!==e),roles:r}).catch(x=>toast(T('Olmadı: ')+x.code))}
+  else if('leave'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent=T('Emin misin? Alandan ayrıl');return}
+   await ref.update({members:sp.members.filter(x=>x!==me.email)}).catch(x=>toast(T('Olmadı: ')+x.code));closeSheet();V.f='all';renderAll()}
+  else if('delsp'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent=T('Emin misin? Alan ve içindeki tüm notlar silinir');return}
    closeSheet();V.f='all';const bt=fs.batch();(SH.notes[sid]||[]).forEach(n=>bt.delete(fs.doc(`spaces/${sid}/notes/${n.id}`)));bt.delete(ref);
-   bt.commit().then(()=>toast('Ortak alan silindi')).catch(x=>toast('Silinemedi: '+x.code));renderAll()}
+   bt.commit().then(()=>toast(T('Ortak alan silindi'))).catch(x=>toast(T('Silinemedi: ')+x.code));renderAll()}
  });
  $('#sheetbg').dataset.members=sid;
- sh.querySelectorAll('[data-role]').forEach(s=>s.onchange=()=>fs.doc('spaces/'+sid).update({roles:{...roles,[s.dataset.role]:s.value}}).catch(x=>toast('Olmadı: '+x.code)));
- const nm=$('#spname');if(nm){let t=null;const put=()=>{clearTimeout(t);const v=nm.value.trim();if(v&&v!==space(sid)?.name)fs.doc('spaces/'+sid).update({name:v}).then(()=>toast('Alan adı kaydedildi')).catch(x=>toast('Kaydedilemedi: '+(x.code||'')))};nm.oninput=()=>{clearTimeout(t);t=setTimeout(put,900)};nm.onchange=put;nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}};$('#sheetbg')._close=put}
+ sh.querySelectorAll('[data-role]').forEach(s=>s.onchange=()=>fs.doc('spaces/'+sid).update({roles:{...roles,[s.dataset.role]:s.value}}).catch(x=>toast(T('Olmadı: ')+x.code)));
+ const nm=$('#spname');if(nm){let t=null;const put=()=>{clearTimeout(t);const v=nm.value.trim();if(v&&v!==space(sid)?.name)fs.doc('spaces/'+sid).update({name:v}).then(()=>toast(T('Alan adı kaydedildi'))).catch(x=>toast(T('Kaydedilemedi: ')+(x.code||'')))};nm.oninput=()=>{clearTimeout(t);t=setTimeout(put,900)};nm.onchange=put;nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nm.blur()}};$('#sheetbg')._close=put}
  const f=$('#addm');if(f)f.onsubmit=async e=>{e.preventDefault();const em=$('#inv').value.trim().toLowerCase(),role=$('#invr').value;
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast('Geçerli bir e-posta yaz');
-  if(sp.members.includes(em))return toast('Bu kişi zaten üye');if(sp.members.length>=20)return toast('Bir alana en fazla 20 kişi eklenebilir');
-  try{await fs.doc('spaces/'+sid).update({members:[...sp.members,em],roles:{...roles,[em]:role}});toast(em+' eklendi');shareInvite(sp,em)}catch(x){toast('Eklenemedi: '+(x.code||''))}};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast(T('Geçerli bir e-posta yaz'));
+  if(sp.members.includes(em))return toast(T('Bu kişi zaten üye'));if(sp.members.length>=20)return toast(T('Bir alana en fazla 20 kişi eklenebilir'));
+  try{await fs.doc('spaces/'+sid).update({members:[...sp.members,em],roles:{...roles,[em]:role}});toast(em+T(' eklendi'));shareInvite(sp,em)}catch(x){toast(T('Eklenemedi: ')+(x.code||''))}};
 }
 async function copyToSpace(n,sid){
  const blocks=JSON.parse(JSON.stringify(n.blocks.filter(b=>b.type!=='audio')));
- for(const b of blocks.filter(x=>x.type==='file')){let blob=await blobGet(b.fid);if(!blob){b.name+=' (kopyalanamadı)';continue}
+ for(const b of blocks.filter(x=>x.type==='file')){let blob=await blobGet(b.fid);if(!blob){b.name+=T(' (kopyalanamadı)');continue}
   if(blob.size>700*1024&&b.mime==='image')blob=await shrink(blob,600*1024)||blob;
-  if(blob.size>700*1024){toast(b.name+' ortak alan için çok büyük, eklenmedi');b.skip=1;continue}
+  if(blob.size>700*1024){toast(b.name+(EN?' is too large for a shared space, skipped':' ortak alan için çok büyük, eklenmedi'));b.skip=1;continue}
   try{b.fid=await putFile({spaceId:sid},blob,{mime:b.mime==='image'?(blob.type||'image/jpeg'):'application/pdf',name:b.name});b.size=blob.size}catch(e){b.skip=1}}
  const c=normNote({id:uid()+uid(),spaceId:sid,title:n.title,blocks:blocks.filter(b=>!b.skip),created:Date.now(),updated:Date.now(),createdBy:meRef(),updatedBy:meRef()});
- (SH.notes[sid]=SH.notes[sid]||[]).push(c);shWrite(c,true);toast('“'+space(sid).name+'” alanına paylaşıldı');
+ (SH.notes[sid]=SH.notes[sid]||[]).push(c);shWrite(c,true);toast(EN?'Shared to “'+space(sid).name+'”':'“'+space(sid).name+'” alanına paylaşıldı');
 }
 function shareNoteSheet(n){
- if(!me){sheet(`<h4>Notu paylaş</h4><div class="hint">Paylaşmak için önce giriş yapmalısın.</div>${sharedHint().replace('class="nav"','class="srow"')}`,b=>{if('signin'in b.dataset){closeSheet();signIn()}});return}
+ if(!me){sheet(`<h4>${T('Notu paylaş')}</h4><div class="hint">${T('Paylaşmak için önce giriş yapmalısın.')}</div>${sharedHint().replace('class="nav"','class="srow"')}`,b=>{if('signin'in b.dataset){closeSheet();signIn()}});return}
  const sps=SH.spaces.filter(canEdit);
- const sh=sheet(`<h4>Notu paylaş</h4>
-  ${sps.length?`<div class="hint">Bir ortak alana gönder</div>${sps.map(x=>`<button class="srow" data-cp="${x.id}">${I('users')}${esc(x.name)}<span class="chk">${x.members.length} kişi</span></button>`).join('')}`:''}
-  <div class="hint">${sps.length?'Ya da yeni biriyle paylaş':'Kiminle paylaşmak istiyorsun?'}</div>
-  <form class="shf" id="shf"><input id="shname" placeholder="Alan adı (ör. Ev, KPSS grubu)" required><input type="email" id="shmail" placeholder="Kişinin Gmail adresi" inputmode="email" autocomplete="off" required><button class="pbtn">Paylaş</button></form>
-  <div class="hint">Yeni bir ortak alan açılır, not oraya kopyalanır ve kişi eklenir. Sonra davet mesajını WhatsApp’tan gönderirsin.</div>`,
+ const sh=sheet(`<h4>${T('Notu paylaş')}</h4>
+  ${sps.length?`<div class="hint">${T('Bir ortak alana gönder')}</div>${sps.map(x=>`<button class="srow" data-cp="${x.id}">${I('users')}${esc(x.name)}<span class="chk">${EN?pl(x.members.length,'person','people'):x.members.length+' kişi'}</span></button>`).join('')}`:''}
+  <div class="hint">${sps.length?T('Ya da yeni biriyle paylaş'):T('Kiminle paylaşmak istiyorsun?')}</div>
+  <form class="shf" id="shf"><input id="shname" placeholder="${T('Alan adı (ör. Ev, KPSS grubu)')}" required><input type="email" id="shmail" placeholder="${T('Kişinin Gmail adresi')}" inputmode="email" autocomplete="off" required><button class="pbtn">${T('Paylaş')}</button></form>
+  <div class="hint">${T('Yeni bir ortak alan açılır, not oraya kopyalanır ve kişi eklenir. Sonra davet mesajını WhatsApp’tan gönderirsin.')}</div>`,
  b=>{if(b.dataset.cp){copyToSpace(n,b.dataset.cp);closeSheet();V.f='s:'+b.dataset.cp;closeNote()}});
  $('#shf').onsubmit=async e=>{e.preventDefault();const name=$('#shname').value.trim(),em=$('#shmail').value.trim().toLowerCase();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast('Geçerli bir e-posta yaz');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return toast(T('Geçerli bir e-posta yaz'));
   const ref=fs.collection('spaces').doc(),sp={name,color:FCOL[SH.spaces.length%FCOL.length],owner:me.uid,ownerName:me.name,members:[me.email,em],roles:{[me.email]:'owner',[em]:'edit'},names:{[me.email]:me.name},created:Date.now()};
-  try{await ref.set(sp)}catch(x){return toast('Paylaşılamadı: '+(x.code||''))}
+  try{await ref.set(sp)}catch(x){return toast(T('Paylaşılamadı: ')+(x.code||''))}
   SH.spaces.push({id:ref.id,...sp});copyToSpace(n,ref.id);closeSheet();V.f='s:'+ref.id;closeNote();shareInvite({id:ref.id,...sp},em)};
 }
 function renderByline(){
  const el=$('#byline');if(!el||!cur?.spaceId)return;const n=cur,c=n.createdBy||{},u=n.updatedBy||{};
- el.innerHTML=`${av(c.email,c.name)}<span><b>${esc(c.name||'?')}</b> ekledi · ${ago(n.created)}${u.uid&&u.uid!==c.uid?` · son düzenleyen <b>${esc(u.name)}</b> ${ago(n.updated)}`:''}</span>`;
+ el.innerHTML=`${av(c.email,c.name)}<span><b>${esc(c.name||'?')}</b> ${EN?'added':'ekledi'} · ${ago(n.created)}${u.uid&&u.uid!==c.uid?` · ${EN?'last edited by':'son düzenleyen'} <b>${esc(u.name)}</b> ${ago(n.updated)}`:''}</span>`;
 }
 
 /* ---------- çöp kutusu ---------- */
@@ -1467,17 +1488,17 @@ const DAY=864e5;
 const live=()=>S.notes.filter(n=>!n.deletedAt);
 const liveSp=sid=>(SH.notes[sid]||[]).filter(n=>!n.deletedAt);
 const trashed=()=>[...S.notes.filter(n=>n.deletedAt),...SH.spaces.filter(canEdit).flatMap(sp=>(SH.notes[sp.id]||[]).filter(n=>n.deletedAt))];
-function trashNote(n){n.deletedAt=Date.now();if(n.spaceId)shWrite(n,true);else save();toast('Çöp kutusuna taşındı. 30 gün içinde geri getirebilirsin.')}
-function restoreNote(n){delete n.deletedAt;n.updated=Date.now();if(n.spaceId){n.deletedAt=null;shWrite(n,true)}else save();toast('Not geri getirildi')}
+function trashNote(n){n.deletedAt=Date.now();if(n.spaceId)shWrite(n,true);else save();toast(T('Çöp kutusuna taşındı. 30 gün içinde geri getirebilirsin.'))}
+function restoreNote(n){delete n.deletedAt;n.updated=Date.now();if(n.spaceId){n.deletedAt=null;shWrite(n,true)}else save();toast(T('Not geri getirildi'))}
 function purgeNote(n){if(n.spaceId){(n.blocks||[]).filter(b=>b.type==='file').forEach(b=>fs.doc(`spaces/${n.spaceId}/files/${b.fid}`).delete().catch(()=>{}));delShared(n)}
  else{n.blocks.filter(x=>x.type==='audio'||x.type==='file').forEach(x=>blobDel(x.blobId||x.fid));S.notes=S.notes.filter(x=>x!==n);save()}}
 function purgeOld(){const lim=Date.now()-30*DAY;S.notes.filter(n=>n.deletedAt&&n.deletedAt<lim).forEach(purgeNote)}
 function trashSheet(n){
  const left=Math.max(0,30-Math.floor((Date.now()-n.deletedAt)/DAY));
- sheet(`<h4>${esc(n.title||'Başlıksız not')}</h4><div class="hint">${n.spaceId?esc(space(n.spaceId)?.name||'')+' · ':''}${left} gün sonra kalıcı olarak silinecek.</div>
-  <button class="srow" data-t="restore">${I('undo')}Geri getir</button><button class="srow red" data-t="purge">${I('trash')}Kalıcı olarak sil</button>`,
+ sheet(`<h4>${esc(n.title||T('Başlıksız not'))}</h4><div class="hint">${n.spaceId?esc(space(n.spaceId)?.name||'')+' · ':''}${EN?`Will be deleted permanently in ${pl(left,'day','days')}.`:`${left} gün sonra kalıcı olarak silinecek.`}</div>
+  <button class="srow" data-t="restore">${I('undo')}${T('Geri getir')}</button><button class="srow red" data-t="purge">${I('trash')}${T('Kalıcı olarak sil')}</button>`,
  b=>{if(b.dataset.t==='restore'){restoreNote(n);closeSheet();renderAll()}
-  else if(b.dataset.t==='purge'){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent='Emin misin? Geri alınamaz';return}purgeNote(n);closeSheet();renderAll()}});
+  else if(b.dataset.t==='purge'){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent=T('Emin misin? Geri alınamaz');return}purgeNote(n);closeSheet();renderAll()}});
 }
 
 /* ---------- bildirim ---------- */
@@ -1485,12 +1506,12 @@ async function askNotify(){if(!('Notification'in window))return false;if(Notific
 /* anlık bildirim (uygulama kapalıyken): cihaz anahtarını kaydeder */
 const NTOK=(()=>{const q=new URLSearchParams(location.search),t=q.get('ntok');if(t){ls.set('ntok',t);ls.set('nperm',q.get('nperm')||'1');q.delete('ntok');q.delete('nperm');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''))}return ls.get('ntok')})();
 const VAPID='BCRFAXsXXO3zydgL29VgeB7MXAwnP7IPnbWnDUUQWwhedPlb_Vg2n9CM5WUuBlgQ-B9R730rwOivElB-qELLafg';const PUSH_URL=window.NOTOVA_PUSH||'https://notova.enessen071198.workers.dev';
-async function pushSetup(force){if(!me||!fs)return 'Giriş yapılmamış';
- if(NTOK){try{if(force||ls.get('ptok')!==NTOK+me.uid){await fs.doc('pushTokens/'+NTOK).set({uid:me.uid,email:me.email,at:Date.now(),kind:'android'});ls.set('ptok',NTOK+me.uid)}}catch(e){return (e.code||'')+' '+String(e.message||e).slice(0,120)}return ls.get('nperm')==='0'?'Telefonda Notova bildirim izni kapalı':'ok'}
- if(!VAPID)return 'Ayar eksik';if(!('serviceWorker'in navigator)||!('Notification'in window))return 'Bu tarayıcı desteklemiyor';if(Notification.permission!=='granted')return 'Bildirim izni yok';if(location.protocol!=='https:')return 'Güvenli bağlantı yok';
+async function pushSetup(force){if(!me||!fs)return T('Giriş yapılmamış');
+ if(NTOK){try{if(force||ls.get('ptok')!==NTOK+me.uid+LANG){await fs.doc('pushTokens/'+NTOK).set({uid:me.uid,email:me.email,at:Date.now(),kind:'android',lang:LANG,tz:TZ});ls.set('ptok',NTOK+me.uid+LANG)}}catch(e){return (e.code||'')+' '+String(e.message||e).slice(0,120)}return ls.get('nperm')==='0'?T('Telefonda Noteberry bildirim izni kapalı'):'ok'}
+ if(!VAPID)return T('Ayar eksik');if(!('serviceWorker'in navigator)||!('Notification'in window))return T('Bu tarayıcı desteklemiyor');if(Notification.permission!=='granted')return T('Bildirim izni yok');if(location.protocol!=='https:')return T('Güvenli bağlantı yok');
  try{if(!firebase.messaging)await loadScript('https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-messaging-compat.js');const reg=await navigator.serviceWorker.ready;
   const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
-  if(!tok)return 'Cihaz anahtarı alınamadı';if(force||ls.get('ptok')!==tok+me.uid){await fs.doc('pushTokens/'+tok).set({uid:me.uid,email:me.email,at:Date.now()});ls.set('ptok',tok+me.uid)}return 'ok'}catch(e){console.warn('push',e);return (e.code||'')+' '+String(e.message||e).slice(0,120)}}
+  if(!tok)return T('Cihaz anahtarı alınamadı');if(force||ls.get('ptok')!==tok+me.uid+LANG){await fs.doc('pushTokens/'+tok).set({uid:me.uid,email:me.email,at:Date.now(),lang:LANG,tz:TZ});ls.set('ptok',tok+me.uid+LANG)}return 'ok'}catch(e){console.warn('push',e);return (e.code||'')+' '+String(e.message||e).slice(0,120)}}
 async function notify(title,body,tag){
  if(document.visibilityState==='visible'||!('Notification'in window)||Notification.permission!=='granted'){toast(title+(body?': '+body:''));return}
  try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png',data:{tag}});return}}catch(e){}
@@ -1499,47 +1520,47 @@ async function notify(title,body,tag){
 
 /* ---------- hatırlatıcı (kişisel, bu cihazda) ---------- */
 const rem=id=>(S.rem||{})[id];
-const fmtWhen=t=>{const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+const fmtWhen=t=>{const d=new Date(t),now=new Date(),tm=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
  const day=new Date(d.getFullYear(),d.getMonth(),d.getDate()),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),diff=Math.round((day-td)/DAY);
- return diff===0?'Bugün '+tm:diff===1?'Yarın '+tm:diff===-1?'Dün '+tm:d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+tm};
+ return diff===0?T('Bugün ')+tm:diff===1?T('Yarın ')+tm:diff===-1?T('Dün ')+tm:d.toLocaleDateString(LOC,{day:'numeric',month:'short'})+' '+tm};
 const localInput=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
-const REPS=[['','Tekrar yok'],['d','Her gün'],['w','Her hafta'],['m','Her ay']],repL=r=>({d:'her gün',w:'her hafta',m:'her ay'})[r]||'';
+const REPS=[['',T('Tekrar yok')],['d',T('Her gün')],['w',T('Her hafta')],['m',T('Her ay')]],repL=r=>({d:T('her gün'),w:T('her hafta'),m:T('her ay')})[r]||'';
 const nextAt=(t,r)=>{const d=new Date(t);if(r==='d')d.setDate(d.getDate()+1);else if(r==='w')d.setDate(d.getDate()+7);else if(r==='m')d.setMonth(d.getMonth()+1);return d.getTime()};
 function setRem(n,t,rep){if(n.spaceId&&canEdit(space(n.spaceId))){n.due=t||null;n.dueRep=t?rep||'':'';if(!t){n.ok=false;n.log=[]}shWrite(n,true)}S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false,...(rep?{rep}:{})};else delete S.rem[n.id];save();const b=$('.edtop [data-a=remind]');if(b)b.classList.toggle('on',!!t);renderDline()}
 function renderDline(){const d=$('#dline');if(!d||!cur)return;const r=rem(cur.id),late=r&&!r.done&&r.at<Date.now();
- d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?'Tarih: '+fmtWhen(r.at)+(r.rep?' · '+repL(r.rep):''):'Tarih ya da hatırlatıcı ekle'}</button>`}
+ d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?T('Tarih: ')+fmtWhen(r.at)+(r.rep?' · '+repL(r.rep):''):T('Tarih ya da hatırlatıcı ekle')}</button>`}
 function remindSheet(n){
  const r=rem(n.id),d=new Date();let rep=r?.rep||'';const at=(h,m,plus)=>{const x=new Date();x.setDate(x.getDate()+(plus||0));x.setHours(h,m,0,0);return x.getTime()};
- const opts=[['1 saat sonra',Date.now()+36e5],...(d.getHours()<19?[['Bu akşam 20:00',at(20,0)]]:[]),['Yarın 09:00',at(9,0,1)],['Hafta sonu 10:00',at(10,0,(6-d.getDay()+7)%7||7)]];
- const sh=sheet(`<h4>Hatırlatıcı</h4>${r?`<div class="hint">Şu an: <b>${fmtWhen(r.at)}</b></div>`:''}
+ const opts=[[T('1 saat sonra'),Date.now()+36e5],...(d.getHours()<19?[[T('Bu akşam 20:00'),at(20,0)]]:[]),[T('Yarın 09:00'),at(9,0,1)],[T('Hafta sonu 10:00'),at(10,0,(6-d.getDay()+7)%7||7)]];
+ const sh=sheet(`<h4>${T('Hatırlatıcı')}</h4>${r?`<div class="hint">${T('Şu an:')} <b>${fmtWhen(r.at)}</b></div>`:''}
   ${opts.map(([l,t])=>`<button class="srow" data-rt="${t}">${I('bell')}${l}<span class="chk">${fmtWhen(t)}</span></button>`).join('')}
-  <div class="hint">Tekrar</div><div class="repc">${REPS.map(([k,l])=>`<button data-rp="${k}" class="${(r?.rep||'')===k?'on':''}">${l}</button>`).join('')}</div>
-  <div class="hint">Ya da tarih ve saat seç</div><form class="shf" id="remf"><input type="datetime-local" id="remin" value="${localInput(r?.at||at(9,0,1))}" required><button class="pbtn">Kur</button></form>
-  ${ls.get('gcal')==='1'?`<div class="hint">${I('cal')} Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).</div>`:`<button class="srow" data-gcal>${I('cal')}Kur ve Google Takvime de ekle</button>`}
-  ${r?`<button class="srow red" data-rt="0">${I('clear')}Hatırlatıcıyı kaldır</button>`:''}
-  <div class="hint">Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.</div>`,
+  <div class="hint">${T('Tekrar')}</div><div class="repc">${REPS.map(([k,l])=>`<button data-rp="${k}" class="${(r?.rep||'')===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="hint">${T('Ya da tarih ve saat seç')}</div><form class="shf" id="remf"><input type="datetime-local" id="remin" value="${localInput(r?.at||at(9,0,1))}" required><button class="pbtn">${T('Kur')}</button></form>
+  ${ls.get('gcal')==='1'?`<div class="hint">${I('cal')} ${T('Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).')}</div>`:`<button class="srow" data-gcal>${I('cal')}${T('Kur ve Google Takvime de ekle')}</button>`}
+  ${r?`<button class="srow red" data-rt="0">${I('clear')}${T('Hatırlatıcıyı kaldır')}</button>`:''}
+  <div class="hint">${T('Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.')}</div>`,
  async b=>{if(b.dataset.rp!==undefined){rep=b.dataset.rp;document.querySelectorAll('.repc button').forEach(x=>x.classList.toggle('on',x===b));return}
   if('gcal'in b.dataset){const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t,rep);closeSheet();openGcal(n,t,rep);return}
-  if(b.dataset.rt===undefined)return;const t=+b.dataset.rt;setRem(n,t,rep);closeSheet();if(t){if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast('Hatırlatıcı: '+fmtWhen(t)+(rep?' · '+repL(rep):''))}});
- $('#remf').onsubmit=async e=>{e.preventDefault();const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t,rep);closeSheet();if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast('Hatırlatıcı: '+fmtWhen(t)+(rep?' · '+repL(rep):''))};
+  if(b.dataset.rt===undefined)return;const t=+b.dataset.rt;setRem(n,t,rep);closeSheet();if(t){if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast(T('Hatırlatıcı: ')+fmtWhen(t)+(rep?' · '+repL(rep):''))}});
+ $('#remf').onsubmit=async e=>{e.preventDefault();const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t,rep);closeSheet();if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast(T('Hatırlatıcı: ')+fmtWhen(t)+(rep?' · '+repL(rep):''))};
 }
 function gcalURL(n,t,rep){const f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
- const u=new URLSearchParams({action:'TEMPLATE',text:n.title||'Not',dates:f(t)+'/'+f(t+30*60e3),details:plain(n).slice(0,900)});if(rep)u.set('recur','RRULE:FREQ='+({d:'DAILY',w:'WEEKLY',m:'MONTHLY'})[rep]);if(me?.email)u.set('authuser',me.email);
+ const u=new URLSearchParams({action:'TEMPLATE',text:n.title||T('Not'),dates:f(t)+'/'+f(t+30*60e3),details:plain(n).slice(0,900)});if(rep)u.set('recur','RRULE:FREQ='+({d:'DAILY',w:'WEEKLY',m:'MONTHLY'})[rep]);if(me?.email)u.set('authuser',me.email);
  return'https://calendar.google.com/calendar/render?'+u}
 function openGcal(n,t,rep){const url=gcalURL(n,t,rep);let w=null;try{w=window.open(url,'_blank');if(w)try{w.opener=null}catch(e){}}catch(e){}
  if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
- toast('Google Takvim açıldı, Kaydet’e basman yeterli')}
+ toast(T('Google Takvim açıldı, Kaydet’e basman yeterli'))}
 function checkRem(){if(!S?.rem)return;const now=Date.now();let ch=false;
- if(me)SH.spaces.forEach(sp=>liveSp(sp.id).forEach(n=>{if(!n.due||S.rem[n.id])return;let t=n.due;if(n.dueRep)while(nextAt(t,n.dueRep)<=now)t=nextAt(t,n.dueRep);const k=n.id+':'+t;S.dn=S.dn||{};if(t<=now&&t>now-6*36e5&&!S.dn[k]&&!occOk(remOf(n),t)){S.dn[k]=1;ch=true;notify('👥 '+sp.name+': '+(n.title||'Görev'),'Zamanı geldi','due-'+k)}}));
- for(const id in S.rem){const r=S.rem[id];if(r.done||r.at>now)continue;const n=note(id);ch=true;if(r.rep){while(r.at<=now)r.at=nextAt(r.at,r.rep)}else r.done=true;if(n&&!n.deletedAt)notify('Hatırlatıcı: '+(n.title||'Not'),plain(n).slice(0,120),'rem-'+id)}
+ if(me)SH.spaces.forEach(sp=>liveSp(sp.id).forEach(n=>{if(!n.due||S.rem[n.id])return;let t=n.due;if(n.dueRep)while(nextAt(t,n.dueRep)<=now)t=nextAt(t,n.dueRep);const k=n.id+':'+t;S.dn=S.dn||{};if(t<=now&&t>now-6*36e5&&!S.dn[k]&&!occOk(remOf(n),t)){S.dn[k]=1;ch=true;notify('👥 '+sp.name+': '+(n.title||T('Görev')),T('Zamanı geldi'),'due-'+k)}}));
+ for(const id in S.rem){const r=S.rem[id];if(r.done||r.at>now)continue;const n=note(id);ch=true;if(r.rep){while(r.at<=now)r.at=nextAt(r.at,r.rep)}else r.done=true;if(n&&!n.deletedAt)notify(T('Hatırlatıcı: ')+(n.title||T('Not')),plain(n).slice(0,120),'rem-'+id)}
  if(ch){save();if(!cur)renderHome()}}
 
 /* ---------- görev atama ---------- */
 function members(n){const sp=n?.spaceId&&space(n.spaceId);return sp?sp.members:[]}
 function assignFrom(it,n){
  const m=it.t.match(/@([\p{L}\p{N}._-]+)/u);if(!m){if(!it.asP)delete it.as;return}
- const k=m[1].toLocaleLowerCase('tr');
- const hit=members(n).find(e=>memberName(e).replace(' (sen)','').toLocaleLowerCase('tr').split(/\s+/).some(w=>w.startsWith(k))||e.split('@')[0].startsWith(k));
+ const k=m[1].toLocaleLowerCase(LANG);
+ const hit=members(n).find(e=>memberName(e).replace(T(' (sen)'),'').toLocaleLowerCase(LANG).split(/\s+/).some(w=>w.startsWith(k))||e.split('@')[0].startsWith(k));
  if(hit){it.as=hit;delete it.asP}else if(!it.asP)delete it.as;
 }
 const mine=()=>me?SH.spaces.flatMap(sp=>liveSp(sp.id)).filter(n=>n.blocks.some(b=>b.type==='check'&&b.items.some(i=>i.as===me.email&&!i.d))):[];
@@ -1551,7 +1572,7 @@ function closeSocial(){if(social){social.u1&&social.u1();social.u2&&social.u2()}
 function openSocial(n){
  closeSocial();if(!n.spaceId||!fs||!me)return;const base=`spaces/${n.spaceId}/notes/${n.id}`;const s=social={n,c:[],r:[],first:true};
  s.u1=fs.collection(base+'/comments').orderBy('at').onSnapshot(q=>{
-  if(!s.first)q.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&d.by?.uid!==me.uid&&!ch.doc.metadata.hasPendingWrites)notify(d.by?.name+' yorum yaptı',d.text,'c-'+n.id)});
+  if(!s.first)q.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='added'&&d.by?.uid!==me.uid&&!ch.doc.metadata.hasPendingWrites)notify(d.by?.name+T(' yorum yaptı'),d.text,'c-'+n.id)});
   s.first=false;s.c=q.docs.map(d=>({id:d.id,...d.data()}));renderSocial()},e=>console.warn(e));
  s.u2=fs.collection(base+'/reacts').onSnapshot(q=>{s.r=q.docs.map(d=>({id:d.id,...d.data()}));renderSocial()},e=>console.warn(e));
  renderSocial();
@@ -1560,17 +1581,17 @@ function renderSocial(){
  const el=$('#social');if(!el||!social)return;const s=social,mineR=s.r.find(r=>r.id===me.uid)?.e;
  const draft=$('#cmt')?.value||'';
  el.innerHTML=`<div class="reacts">${EMO.map(e=>{const who=s.r.filter(r=>r.e===e);return`<button class="rx ${mineR===e?'on':''}" data-rx="${e}" title="${esc(who.map(r=>r.name).join(', '))}">${e}${who.length?`<b>${who.length}</b>`:''}</button>`}).join('')}</div>
-  <div class="cmts"><div class="hint" style="padding:0">Yorumlar${s.c.length?' ('+s.c.length+')':''}</div>
-  ${s.c.map(c=>`<div class="cmt">${av(c.by?.email,c.by?.name)}<div><div class="cmeta"><b>${esc(c.by?.name||'?')}</b> ${ago(c.at)}${c.by?.uid===me.uid||space(s.n.spaceId)?.owner===me.uid?` <button class="cdel" data-cdel="${c.id}">Sil</button>`:''}</div><div class="ctext">${esc(c.text)}</div></div></div>`).join('')}
-  <form class="cform" id="cform"><input id="cmt" placeholder="Yorum yaz…" maxlength="1000" autocomplete="off" value="${esc(draft)}"><button class="pbtn">Gönder</button></form></div>`;
+  <div class="cmts"><div class="hint" style="padding:0">${T('Yorumlar')}${s.c.length?' ('+s.c.length+')':''}</div>
+  ${s.c.map(c=>`<div class="cmt">${av(c.by?.email,c.by?.name)}<div><div class="cmeta"><b>${esc(c.by?.name||'?')}</b> ${ago(c.at)}${c.by?.uid===me.uid||space(s.n.spaceId)?.owner===me.uid?` <button class="cdel" data-cdel="${c.id}">${T('Sil')}</button>`:''}</div><div class="ctext">${esc(c.text)}</div></div></div>`).join('')}
+  <form class="cform" id="cform"><input id="cmt" placeholder="${T('Yorum yaz…')}" maxlength="1000" autocomplete="off" value="${esc(draft)}"><button class="pbtn">${T('Gönder')}</button></form></div>`;
  $('#cform').onsubmit=e=>{e.preventDefault();const v=$('#cmt').value.trim();if(!v)return;$('#cmt').value='';
-  fs.collection(`spaces/${s.n.spaceId}/notes/${s.n.id}/comments`).add({text:v,by:meRef(),at:Date.now()}).catch(x=>toast('Gönderilemedi: '+(x.code||'')))};
+  fs.collection(`spaces/${s.n.spaceId}/notes/${s.n.id}/comments`).add({text:v,by:meRef(),at:Date.now()}).catch(x=>toast(T('Gönderilemedi: ')+(x.code||'')))};
 }
 function socialClick(b){
  if(!social)return false;const base=`spaces/${social.n.spaceId}/notes/${social.n.id}`;
  if(b.dataset.rx){const ref=fs.doc(base+'/reacts/'+me.uid),mineR=social.r.find(r=>r.id===me.uid)?.e;
-  (mineR===b.dataset.rx?ref.delete():ref.set({e:b.dataset.rx,name:me.name,at:Date.now()})).catch(x=>toast('Olmadı: '+(x.code||'')));return true}
- if(b.dataset.cdel){fs.doc(base+'/comments/'+b.dataset.cdel).delete().catch(x=>toast('Silinemedi: '+(x.code||'')));return true}
+  (mineR===b.dataset.rx?ref.delete():ref.set({e:b.dataset.rx,name:me.name,at:Date.now()})).catch(x=>toast(T('Olmadı: ')+(x.code||'')));return true}
+ if(b.dataset.cdel){fs.doc(base+'/comments/'+b.dataset.cdel).delete().catch(x=>toast(T('Silinemedi: ')+(x.code||'')));return true}
  return false;
 }
 
@@ -1606,21 +1627,21 @@ async function addFiles(list){
  const n=cur;if(!n)return;const shared=!!n.spaceId,LIM=shared?700*1024:20*1048576;
  for(const f of list){
   const isImg=f.type.startsWith('image/'),isPdf=f.type==='application/pdf';
-  if(!isImg&&!isPdf){toast(f.name+': sadece resim ve PDF eklenebilir');continue}
+  if(!isImg&&!isPdf){toast(f.name+(EN?': only images and PDFs can be added':': sadece resim ve PDF eklenebilir'));continue}
   let blob=f;
-  if(isImg&&(shared||f.size>1.5*1048576)){blob=await shrink(f,shared?600*1024:1.5*1048576);if(!blob){toast(f.name+' çok büyük');continue}}
-  if(blob.size>LIM){toast(`${f.name} çok büyük (${kb(blob.size)}). Ortak alanlarda dosya sınırı ${kb(LIM)}.`);continue}
-  toast(f.name+' ekleniyor…');
+  if(isImg&&(shared||f.size>1.5*1048576)){blob=await shrink(f,shared?600*1024:1.5*1048576);if(!blob){toast(f.name+(EN?' is too large':' çok büyük'));continue}}
+  if(blob.size>LIM){toast(EN?`${f.name} is too large (${kb(blob.size)}). The file limit in shared spaces is ${kb(LIM)}.`:`${f.name} çok büyük (${kb(blob.size)}). Ortak alanlarda dosya sınırı ${kb(LIM)}.`);continue}
+  toast(f.name+T(' ekleniyor…'));
   try{const fid=await putFile(n,blob,{mime:isImg?(blob.type||f.type):'application/pdf',name:f.name});
    if(cur!==n)return;n.blocks.push({id:uid(),type:'file',fid,name:f.name,mime:isImg?'image':'pdf',size:blob.size});touch();renderBlocks();
    $(`[data-bid="${n.blocks[n.blocks.length-1].id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}
-  catch(e){toast('Eklenemedi: '+(e.code||e.message||''))}
+  catch(e){toast(T('Eklenemedi: ')+(e.code||e.message||''))}
  }
 }
 function fileHTML(b){return b.mime==='image'
  ?`<div class="att"><img alt="${esc(b.name)}" data-fid="${b.fid}"><span class="attcap">${esc(b.name)} · ${kb(b.size||0)}</span></div>`
- :`<a class="pdf" data-fid="${b.fid}" target="_blank" rel="noopener">${I('doc')}<span><b>${esc(b.name)}</b><small>PDF · ${kb(b.size||0)} · açmak için dokun</small></span></a>`}
-function wireFile(b,el,n){fileURL(n,b.fid).then(u=>{if(!u){const c=el.querySelector('.attcap,small');if(c)c.textContent+=' · dosya bulunamadı';return}
+ :`<a class="pdf" data-fid="${b.fid}" target="_blank" rel="noopener">${I('doc')}<span><b>${esc(b.name)}</b><small>${T('PDF ·')} ${kb(b.size||0)} ${T('· açmak için dokun')}</small></span></a>`}
+function wireFile(b,el,n){fileURL(n,b.fid).then(u=>{if(!u){const c=el.querySelector('.attcap,small');if(c)c.textContent+=T(' · dosya bulunamadı');return}
  const img=el.querySelector('img');if(img){img.src=u;img.onclick=()=>window.open(u,'_blank')}const a=el.querySelector('a.pdf');if(a)a.href=u})}
 
 /* ---------- misc ---------- */
@@ -1638,6 +1659,8 @@ document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.targ
 (async()=>{
  if(ls.get('themeV')!=='3'){ls.set('themeV','3');ls.set('theme','auto')}
  applyTheme(ls.get('theme')||'auto');applyPal(ls.get('pal')||'kum');
+ if(!ls.get('lang')){await langGate();return}
+ document.querySelectorAll('#tabbar button').forEach(b=>{const t=[...b.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(t)t.textContent=T(t.textContent.trim());const al=b.getAttribute('aria-label');if(al)b.setAttribute('aria-label',T(al))});
  db=await idb();
  if(!FB_OK){await loadState('state');startApp()}else{gate('loading');initFB()}
 }
@@ -1652,7 +1675,7 @@ async function loadState(key){
  if(S.seedV===2){const def=f=>(f.id==='g1'&&f.name==='Ev')||(f.id==='g2'&&f.name==='Okul');const gone=S.folders.filter(def).map(f=>f.id);
   S.folders=S.folders.filter(f=>!def(f));S.notes.forEach(n=>{if(gone.includes(n.folderId))n.folderId='';if(n.id==='w2'&&!n.color)n.color='g';if(n.id==='w3'&&!n.color)n.color='v'});
   if(V.f.startsWith('f:')&&gone.includes(V.f.slice(2)))V.f='all';S.seedV=3;save()}
- if(S.seedV===3||S.seedV===4){S.notes.forEach(n=>{if(n.id==='w1'&&/^(Defter’e|Notla’ya|Notiko’ya) hoş geldin$/.test(n.title))n.title='Notova’ya hoş geldin'});S.seedV=5;save()}
+ if(S.seedV>=3&&S.seedV<6){S.notes.forEach(n=>{if(n.id==='w1'&&/^((Defter’e|Notla’ya|Notiko’ya|Notova’ya) hoş geldin|Welcome to Notova)$/.test(n.title))n.title=T('Noteberry’ye hoş geldin')});S.seedV=6;save()}
  S.rem=S.rem||{};purgeOld();
 }
 function startApp(){
@@ -1660,7 +1683,7 @@ function startApp(){
  setInterval(checkRem,20000);setTimeout(checkRem,1500);const chkVer=()=>{if(!FB_OK||location.protocol!=='https:')return;fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v)return;const o=ls.get('ver');ls.set('ver',v);if(o&&o!==v&&!cur&&!$('#sheetbg'))location.reload()}).catch(()=>{})};setTimeout(chkVer,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
  renderMainShell();renderAll();route();
 
- if(document.referrer.startsWith('android-app://com.enessen.defter'))ls.set('twa','1');
+ {const m=document.referrer.match(/^android-app:\/\/(com\.enessen\.(?:defter|noteberry))/);if(m){ls.set('twa','1');ls.set('pkg',m[1])}}
  const qo=new URLSearchParams(location.search).get('note');if(qo){ls.set('twa','1');history.replaceState(null,'',location.pathname);const tryO=k=>{if(note(qo))openNote(qo);else if(k<6)setTimeout(()=>tryO(k+1),800)};tryO(0)}
  const qn=new URLSearchParams(location.search).get('new');
  const qv=new URLSearchParams(location.search).get('view');

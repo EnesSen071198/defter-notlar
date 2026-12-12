@@ -66,7 +66,7 @@ public class NoteWidget extends AppWidgetProvider {
         String url = BASE;
         if (note != null) {
             String t = p.getString("t_" + note, ""), b = p.getString("b_" + note, ""), col = p.getString("c_" + note, "#ffffff");
-            v.setTextViewText(R.id.nw_title, t.isEmpty() ? "Başlıksız not" : t);
+            v.setTextViewText(R.id.nw_title, t.isEmpty() ? c.getString(R.string.untitled) : t);
             v.setTextViewText(R.id.nw_body, b);
             try { v.setInt(R.id.nw_bg, "setColorFilter", Color.parseColor(col)); } catch (Exception ignored) { }
             url = BASE + "?note=" + Uri.encode(note);
