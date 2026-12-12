@@ -37,7 +37,7 @@ public class PushService extends FirebaseMessagingService {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CH) == null) {
             NotificationChannel ch = new NotificationChannel(CH, "Notova", NotificationManager.IMPORTANCE_HIGH);
-            ch.setDescription("Görevler, ortak notlar ve hatırlatıcılar");
+            ch.setDescription(getString(R.string.ch_desc));
             nm.createNotificationChannel(ch);
         }
 

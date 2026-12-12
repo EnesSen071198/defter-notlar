@@ -3,29 +3,29 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
         <LinearLayout android:id="@+id/t_text" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/wt_text">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/sc_text" android:importantForAccessibility="no" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Yazı" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/t_text" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
         </LinearLayout>
         <LinearLayout android:id="@+id/t_check" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/wt_check">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/sc_list" android:importantForAccessibility="no" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Liste" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/t_list" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
         </LinearLayout>
         <LinearLayout android:id="@+id/t_draw" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/wt_draw">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/sc_pen" android:importantForAccessibility="no" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Çizim" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/t_draw" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
         </LinearLayout>
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
         <LinearLayout android:id="@+id/t_dict" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/wt_dict">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/sc_mic" android:importantForAccessibility="no" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Sesle yaz" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/t_dict" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
         </LinearLayout>
         <LinearLayout android:id="@+id/t_ocr" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/wt_ocr">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/sc_scan" android:importantForAccessibility="no" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Fotoğraf" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/t_photo" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
         </LinearLayout>
         <LinearLayout android:id="@+id/t_tpl" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/wt_tpl">
             <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/sc_tpl" android:importantForAccessibility="no" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Şablon" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/t_tpl" android:textColor="#FF2B2D38" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

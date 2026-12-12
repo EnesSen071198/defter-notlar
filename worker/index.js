@@ -3,7 +3,9 @@
 // 2) Her 5 dakikada (cron): zamanı gelen hatırlatıcılar ve ortak görevler.
 const PROJECT = 'defter-notlar';
 const clean = t => String(t || '').replace(/@\S+/g, '').trim();
-const when = t => new Date(t).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (t, L = 'tr', tz) => { const o = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }; try { return new Date(t).toLocaleString(L === 'en' ? 'en-GB' : 'tr-TR', { ...o, timeZone: tz || 'Europe/Istanbul' }); } catch (e) { return new Date(t).toLocaleString('tr-TR', { ...o, timeZone: 'Europe/Istanbul' }); } };
+// Bildirim metni alıcının diline göre: msg ya sabit nesne ya da (dil, saat dilimi) => nesne
+const tx = (L, tr, en) => L === 'en' ? en : tr;
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 
 // ---- Google erişim anahtarı (servis hesabıyla imzalı JWT) ----
@@ -52,11 +54,13 @@ async function push(env, db, targets, msg) {
     docs.push(...await db.query('', { from: [{ collectionId: 'pushTokens' }], where: { fieldFilter: { field: { fieldPath: field }, op: 'IN', value: { arrayValue: { values: list.slice(i, i + 10).map(ev) } } } } }));
   // Notova uygulaması kayıtlı olan kişiye Chrome üzerinden ikinci bildirim gitmesin
   const nat = new Set(docs.filter(d => d.data.kind === 'android').map(d => d.data.uid));
-  const tokens = [...new Set(docs.filter(d => d.data.kind === 'android' || !nat.has(d.data.uid)).map(d => d.path.split('/')[1]))];
+  const tokMap = new Map(docs.filter(d => d.data.kind === 'android' || !nat.has(d.data.uid)).map(d => [d.path.split('/')[1], d.data]));
+  const tokens = [...tokMap.keys()];
   const sent = [];
   await Promise.all(tokens.map(async token => {
+    const td = tokMap.get(token) || {}, m = typeof msg === 'function' ? msg(td.lang === 'en' ? 'en' : 'tr', td.tz) : msg;
     const r = await fetch((env.FCM_BASE || 'https://fcm.googleapis.com') + `/v1/projects/${PROJECT}/messages:send`, { method: 'POST', headers: { Authorization: 'Bearer ' + await accessToken(env), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: { token, data: { title: msg.title, body: msg.body || '', tag: msg.tag || '', url: msg.url || './' }, android: { priority: 'HIGH', ttl: '86400s' }, webpush: { headers: { Urgency: 'high', TTL: '86400' } } } }) });
+      body: JSON.stringify({ message: { token, data: { title: m.title, body: m.body || '', tag: m.tag || '', url: m.url || './' }, android: { priority: 'HIGH', ttl: '86400s' }, webpush: { headers: { Urgency: 'high', TTL: '86400' } } } }) });
     if (r.ok) { sent.push(token); return; }
     const tx = await r.text(); lastErr = r.status + ' ' + tx.slice(0, 200);
     if (r.status === 404 || /UNREGISTERED|INVALID_ARGUMENT/.test(tx)) await db.del('pushTokens/' + token).catch(() => {});
@@ -73,12 +77,13 @@ async function onPing(env, { sid, nid, prev }) {
   // yalnızca son 2 dakikada değişmiş notlar (eski bir notu tekrar tekrar tetiklemeyi engeller)
   if (!(after.updated > Date.now() - 120000)) return { n: 0, old: true };
   const before = prev && typeof prev === 'object' ? prev : null;
-  const actor = after.updatedBy || {}, who = actor.name || 'Biri', spn = sp.name || 'Ortak alan';
+  const actor = after.updatedBy || {}, who = actor.name || '', spn = sp.name || '';
+  const W = L => who || tx(L, 'Biri', 'Someone'), SP = L => spn || tx(L, 'Ortak alan', 'Shared space');
   const others = (sp.members || []).filter(e => e !== actor.email);
   const url = './?note=' + nid, jobs = [];
   const P = (t, m) => jobs.push(push(env, db, t, m));
   if (!before) {
-    if (after.created > Date.now() - 600000) P({ emails: others }, { title: `${spn}: ${who} not ekledi`, body: after.title || '', tag: 'n-' + nid, url });
+    if (after.created > Date.now() - 600000) P({ emails: others }, L => ({ title: `${SP(L)}: ${W(L)} ${tx(L, 'not ekledi', 'added a note')}`, body: after.title || '', tag: 'n-' + nid, url }));
   } else {
     (after.blocks || []).forEach((b, bi) => {
       if (!b || b.type !== 'check') return;
@@ -88,16 +93,16 @@ async function onPing(env, { sid, nid, prev }) {
         if (it.d && oi && !oi.d) {
           // görevi atayan, notu oluşturan ve görev atanan kişi (tamamlayan hariç) haberdar olur
           const to = [it.asBy, after.createdBy?.email, it.as].filter(e => e && e !== actor.email);
-          if (to.length) P({ emails: to }, { title: `✅ ${it.dBy || who} görevi tamamladı`, body: `${clean(it.t)} · ${spn}`, tag: 'done-' + nid + it.t, url });
+          if (to.length) P({ emails: to }, L => ({ title: `✅ ${it.dBy || W(L)} ${tx(L, 'görevi tamamladı', 'completed a task')}`, body: `${clean(it.t)} · ${SP(L)}`, tag: 'done-' + nid + it.t, url }));
         }
         if (it.as && it.as !== actor.email && !it.d && (!oi || oi.as !== it.as))
-          P({ emails: [it.as] }, { title: `📌 ${who} sana görev atadı`, body: `${clean(it.t)} · ${spn}`, tag: 'as-' + nid + it.t, url });
+          P({ emails: [it.as] }, L => ({ title: `📌 ${W(L)} ${tx(L, 'sana görev atadı', 'assigned you a task')}`, body: `${clean(it.t)} · ${SP(L)}`, tag: 'as-' + nid + it.t, url }));
       });
     });
     if (after.ok && !before.ok && after.createdBy?.email && after.createdBy.email !== actor.email)
-      P({ emails: [after.createdBy.email] }, { title: `✅ ${after.okBy || who} tamamladı`, body: `${after.title || 'Görev'} · ${spn}`, tag: 'ok-' + nid, url });
+      P({ emails: [after.createdBy.email] }, L => ({ title: `✅ ${after.okBy || W(L)} ${tx(L, 'tamamladı', 'completed')}`, body: `${after.title || tx(L, 'Görev', 'Task')} · ${SP(L)}`, tag: 'ok-' + nid, url }));
     if (after.due && after.due !== before.due)
-      P({ emails: others }, { title: `📅 ${who} takvime ekledi`, body: `${after.title || 'Görev'} · ${when(after.due)} · ${spn}`, tag: 'due-' + nid, url });
+      P({ emails: others }, (L, tz) => ({ title: `📅 ${W(L)} ${tx(L, 'takvime ekledi', 'added to the calendar')}`, body: `${after.title || tx(L, 'Görev', 'Task')} · ${when(after.due, L, tz)} · ${SP(L)}`, tag: 'due-' + nid, url }));
   }
   lastErr = '';
   const r = await Promise.all(jobs);
@@ -120,7 +125,7 @@ async function reminders(env, now = Date.now()) {
       const r = rem[id]; if (!r || !r.at || (!r.rep && r.ok) || !due(r.at, r.rep)) continue;
       const n = await db.get(`users/${uid}/notes/${id}`);
       if (n && (n.deletedAt || n.gone)) continue;
-      jobs.push(push(env, db, { uids: [uid] }, { title: '⏰ ' + (n?.title || 'Hatırlatıcı'), body: 'Zamanı geldi', tag: 'rem-' + id, url: './?note=' + id }));
+      jobs.push(push(env, db, { uids: [uid] }, L => ({ title: '⏰ ' + (n?.title || tx(L, 'Hatırlatıcı', 'Reminder')), body: tx(L, 'Zamanı geldi', 'It’s time'), tag: 'rem-' + id, url: './?note=' + id })));
     }
   }
   for (const s of await db.query('', { from: [{ collectionId: 'spaces' }] })) {
@@ -128,7 +133,7 @@ async function reminders(env, now = Date.now()) {
     for (const n of await db.query('spaces/' + sid, { from: [{ collectionId: 'notes' }], where: { fieldFilter: { field: { fieldPath: 'due' }, op: 'GREATER_THAN', value: { integerValue: '0' } } } })) {
       const d = n.data, nid = n.path.split('/')[3];
       if (d.deletedAt || (!d.dueRep && d.ok) || !due(d.due, d.dueRep)) continue;
-      jobs.push(push(env, db, { emails: s.data.members || [] }, { title: '⏰ ' + (s.data.name || 'Ortak alan') + ': ' + (d.title || 'Görev'), body: 'Zamanı geldi', tag: 'due-' + nid, url: './?note=' + nid }));
+      jobs.push(push(env, db, { emails: s.data.members || [] }, L => ({ title: '⏰ ' + (s.data.name || tx(L, 'Ortak alan', 'Shared space')) + ': ' + (d.title || tx(L, 'Görev', 'Task')), body: tx(L, 'Zamanı geldi', 'It’s time'), tag: 'due-' + nid, url: './?note=' + nid })));
     }
   }
   const r = await Promise.all(jobs);
