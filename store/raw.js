@@ -5,7 +5,7 @@ const PROFILES={tab:{w:834,h:1180},phone:{w:390,h:844}};
 const V=(p,sel)=>p.locator(sel.split('|').map(x=>x+':visible').join(',')).first().click();
 (async()=>{const b=await chromium.launch();const errs=[];const T=Date.now();
 async function dev(sub,name,prof){const ctx=await b.newContext({viewport:{width:prof.w,height:prof.h},deviceScaleFactor:3,hasTouch:true,isMobile:prof.w<600,locale:'tr-TR',timezoneId:'Europe/Istanbul'});
- await ctx.addInitScript(()=>{window.FB_EMU=1;window.NOTOVA_PUSH='';localStorage.setItem('tour-home','1');localStorage.setItem('tour-editor','1');localStorage.setItem('theme','light')});
+ await ctx.addInitScript(()=>{window.FB_EMU=1;window.NOTOVA_PUSH='';localStorage.setItem('tour-home','1');localStorage.setItem('tour-editor','1');localStorage.setItem('theme','light');localStorage.setItem('lang','tr')});
  await ctx.route(/cdn\.jsdelivr\.net\/npm\/(.*)/,r=>{const u=r.request().url();let m;if(m=u.match(/firebase@[^/]+\/(.*)$/))return r.fulfill({path:'/home/claude/fb/node_modules/firebase/'+m[1],contentType:'application/javascript'});r.abort()});
  await ctx.route(/fonts\.(googleapis|gstatic)|accounts\.google|workers\.dev/,r=>r.fulfill({body:''}));
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(sub+e.message));

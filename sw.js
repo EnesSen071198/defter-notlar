@@ -1,5 +1,5 @@
 // Noteberry service worker: uygulama dosyalarını önbelleğe alır, çevrimdışı açılır.
-const CACHE = 'noteberry-v25';
+const CACHE = 'noteberry-v26';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
