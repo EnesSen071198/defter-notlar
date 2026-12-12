@@ -948,7 +948,7 @@ function widgetBody(n){return n.blocks.map(b=>b.type==='text'?b.text:b.type==='c
 function sendWidget(n,a){
  const q=new URLSearchParams({a,id:n.id,t:n.title||T('Başlıksız not'),b:widgetBody(n),c:pastelHex(n.color)});
  if(a==='pin'){const w=wList();if(!w.includes(n.id)){w.push(n.id);ls.set('wnotes',JSON.stringify(w))}toast(T('Ana ekrana ekleniyor…'))}
- location.href=`intent://widget?${q}#Intent;scheme=notla;package=com.enessen.defter;end`}
+ location.href=`intent://widget?${q}#Intent;scheme=notla;package=${ls.get('pkg')||'com.enessen.noteberry'};end`}
 /* ---------- ilk açılış ipuçları ---------- */
 const vis=el=>!!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
 const pick=sel=>[].concat(sel).map(x=>$(x)).find(vis);
@@ -1683,7 +1683,7 @@ function startApp(){
  setInterval(checkRem,20000);setTimeout(checkRem,1500);const chkVer=()=>{if(!FB_OK||location.protocol!=='https:')return;fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v)return;const o=ls.get('ver');ls.set('ver',v);if(o&&o!==v&&!cur&&!$('#sheetbg'))location.reload()}).catch(()=>{})};setTimeout(chkVer,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
  renderMainShell();renderAll();route();
 
- if(document.referrer.startsWith('android-app://com.enessen.defter'))ls.set('twa','1');
+ {const m=document.referrer.match(/^android-app:\/\/(com\.enessen\.(?:defter|noteberry))/);if(m){ls.set('twa','1');ls.set('pkg',m[1])}}
  const qo=new URLSearchParams(location.search).get('note');if(qo){ls.set('twa','1');history.replaceState(null,'',location.pathname);const tryO=k=>{if(note(qo))openNote(qo);else if(k<6)setTimeout(()=>tryO(k+1),800)};tryO(0)}
  const qn=new URLSearchParams(location.search).get('new');
  const qv=new URLSearchParams(location.search).get('view');
