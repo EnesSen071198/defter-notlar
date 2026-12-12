@@ -1,7 +1,7 @@
 name: APK
 on:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-5ygnk0]
     paths: ['android/**', '.github/workflows/apk.yml']
   workflow_dispatch: {}
 permissions:
@@ -30,20 +30,26 @@ jobs:
           printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.enessen.defter","sha256_cert_fingerprints":["%s"]}}]\n' "$FP" > assetlinks.json
       - uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
       - name: APK derle
         working-directory: android
-        run: gradle assembleRelease --no-daemon --stacktrace
-      - run: cp android/app/build/outputs/apk/release/app-release.apk Noteberry.apk && cp Noteberry.apk Notova.apk
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace
+      - run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Noteberry.apk && cp Noteberry.apk Notova.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab Noteberry.aab
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
           name: Noteberry APK ${{ github.run_number }}
-          make_latest: true
+          make_latest: ${{ github.ref == 'refs/heads/main' }}
+          prerelease: ${{ github.ref != 'refs/heads/main' }}
+          target_commitish: ${{ github.sha }}
           files: |
             Noteberry.apk
+            Noteberry.aab
             Notova.apk
             assetlinks.json
           body: |
             Telefona indirip kur. Kurulumda "bilinmeyen kaynaklara izin ver" demen gerekebilir.
             Her zaman en son sürüm: https://github.com/${{ github.repository }}/releases/latest/download/Noteberry.apk
+            Play Store için: Noteberry.aab (Play Console > Sürüm > Yeni sürüm oluştur)
