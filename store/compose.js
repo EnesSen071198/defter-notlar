@@ -43,7 +43,7 @@ function page(set,i){const [t,s]=CAP[i],[c1,c2]=BG[i],dark=i===7,W=set.w,H=set.h
  .l{position:absolute;left:64px;top:120px;width:430px}.l img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgba(80,60,160,.25)}
  h1{margin-top:22px;font-size:64px;font-weight:800;letter-spacing:-.02em;color:#262338}p{margin-top:10px;font-size:25px;color:#5b5870;line-height:1.35}
  .ph{position:absolute;width:190px;border-radius:26px;padding:7px;background:#1d1b26;box-shadow:0 20px 50px rgba(40,30,80,.3)}.ph img{width:100%;display:block;border-radius:20px}
- </style></head><body><div class="l"><img src="${b64('/home/claude/defter-notlar/icons/icon-512.png')}"><h1>Notova</h1><p>Notlar, listeler, takvim ve ortak görevler. Hepsi tek yerde.</p></div>
+ </style></head><body><div class="l"><img src="${b64('/home/claude/defter-notlar/icons/icon-512.png')}"><h1>Noteberry</h1><p>Notlar, listeler, takvim ve ortak görevler. Hepsi tek yerde.</p></div>
  <div class="ph" style="left:540px;top:70px;transform:rotate(-6deg)"><img src="${b64(RAW+'phone-1.png')}"></div>
  <div class="ph" style="left:690px;top:40px;z-index:2"><img src="${b64(RAW+'phone-4.png')}"></div>
  <div class="ph" style="left:840px;top:80px;transform:rotate(6deg)"><img src="${b64(RAW+'phone-5.png')}"></div></body></html>`);
