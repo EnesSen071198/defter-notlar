@@ -1,4 +1,4 @@
-// Notova bildirim sunucusu (Cloudflare Worker, ücretsiz plan).
+// Noteberry bildirim sunucusu (Cloudflare Worker, ücretsiz plan).
 // 1) POST /ping {sid,nid,prev}: ortak nottaki değişikliği sunucudaki gerçek veriyle karşılaştırır, ilgililere push gönderir.
 // 2) Her 5 dakikada (cron): zamanı gelen hatırlatıcılar ve ortak görevler.
 const PROJECT = 'defter-notlar';
@@ -52,7 +52,7 @@ async function push(env, db, targets, msg) {
   const docs = [];
   for (const [field, list] of [['email', emails], ['uid', uids]]) for (let i = 0; i < list.length; i += 10)
     docs.push(...await db.query('', { from: [{ collectionId: 'pushTokens' }], where: { fieldFilter: { field: { fieldPath: field }, op: 'IN', value: { arrayValue: { values: list.slice(i, i + 10).map(ev) } } } } }));
-  // Notova uygulaması kayıtlı olan kişiye Chrome üzerinden ikinci bildirim gitmesin
+  // Noteberry uygulaması kayıtlı olan kişiye Chrome üzerinden ikinci bildirim gitmesin
   const nat = new Set(docs.filter(d => d.data.kind === 'android').map(d => d.data.uid));
   const tokMap = new Map(docs.filter(d => d.data.kind === 'android' || !nat.has(d.data.uid)).map(d => [d.path.split('/')[1], d.data]));
   const tokens = [...tokMap.keys()];
@@ -151,12 +151,12 @@ export default {
     }
     if (url.pathname === '/health') {
       try { const db = fsApi(env); const st = await db.get('pushState/cron'); const lp = await db.get('pushState/lastPing'); const toks = await db.query('', { from: [{ collectionId: 'pushTokens' }] });
-        return new Response('Notova bildirim sunucusu çalışıyor ✅\nFirebase bağlantısı: tamam\nSon zamanlayıcı: ' + (st?.last ? when(st.last) : 'henüz çalışmadı')
+        return new Response('Noteberry bildirim sunucusu çalışıyor ✅\nFirebase bağlantısı: tamam\nSon zamanlayıcı: ' + (st?.last ? when(st.last) : 'henüz çalışmadı')
           + '\nKayıtlı cihaz sayısı: ' + toks.length + (toks.length ? ' (' + [...new Set(toks.map(t => String(t.data.email || '').replace(/(.{3}).*@/, '$1…@')))].join(', ') + ')' : '')
           + '\nSon değişiklik bildirimi: ' + (lp ? when(lp.at) + ' · ' + lp.jobs + ' bildirim, ' + lp.sent + ' gönderildi · hata: ' + lp.err : 'henüz yok'), { headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } }); }
       catch (e) { return new Response('Firebase bağlantısı HATALI ❌\n' + String(e.message || e).slice(0, 300), { status: 500, headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } }); }
     }
-    return new Response('Notova push OK', { headers: cors });
+    return new Response('Noteberry push OK', { headers: cors });
   },
   async scheduled(evt, env, ctx) { ctx.waitUntil(reminders(env)); },
 };

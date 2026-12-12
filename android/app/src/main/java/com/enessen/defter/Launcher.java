@@ -14,10 +14,10 @@ import com.google.androidbrowserhelper.trusted.TwaLauncher;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 /**
- * Notova'yı mümkünse Chrome içinde açar (Samsung Internet sayfanın renklerini zorla
+ * Noteberry'yi mümkünse Chrome içinde açar (Samsung Internet sayfanın renklerini zorla
  * koyulaştırıyordu). Açmadan önce bildirim izni ister ve uygulamanın kendi bildirim
  * anahtarını (FCM token) adrese ekler; böylece bildirimler Chrome'dan değil doğrudan
- * Notova'dan gelir.
+ * Noteberry'den gelir.
  */
 public class Launcher extends LauncherActivity {
     private static final String[] CHROME = {

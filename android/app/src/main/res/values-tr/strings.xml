@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Notova</string>
+    <string name="app_name">Noteberry</string>
     <string name="sc_dict">Sesle yaz</string>
     <string name="sc_list">Yeni liste</string>
     <string name="sc_note">Yeni not</string>
     <string name="w_dict">Sesle not al</string>
     <string name="widget_desc">Tek dokunuşla sesle not, liste ya da yeni not</string>
     <string name="nw_desc">Seçtiğin bir notu ya da listeyi ana ekranda gösterir</string>
-    <string name="nw_label">Notova notu</string>
+    <string name="nw_label">Noteberry notu</string>
     <string name="nw_empty_t">Not seç</string>
-    <string name="nw_empty_b">Notova’da bir nota basılı tut ve “Ana ekrana widget olarak ekle”yi seç.</string>
-    <string name="nw_hint">Ana ekranda boş yere basılı tut, Widget’lar, Notova notu</string>
-    <string name="tw_label">Notova araçları</string>
+    <string name="nw_empty_b">Noteberry’de bir nota basılı tut ve “Ana ekrana widget olarak ekle”yi seç.</string>
+    <string name="nw_hint">Ana ekranda boş yere basılı tut, Widget’lar, Noteberry notu</string>
+    <string name="tw_label">Noteberry araçları</string>
     <string name="tw_desc">Yazı, liste, çizim, sesle yaz, fotoğraftan yazı ve şablon</string>
-    <string name="cw_label">Notova takvim</string>
+    <string name="cw_label">Noteberry takvim</string>
     <string name="cw_desc">Bugünün tarihi ve tek dokunuşla görev ekleme</string>
     <string name="mw_label">Sesle not</string>
     <string name="mw_desc">Tek dokunuşla sesle not al</string>

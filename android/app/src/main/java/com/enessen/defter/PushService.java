@@ -15,7 +15,7 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
 
-/** Sunucudan gelen bildirimleri Notova adıyla gösterir (uygulama kapalıyken de). */
+/** Sunucudan gelen bildirimleri Noteberry adıyla gösterir (uygulama kapalıyken de). */
 public class PushService extends FirebaseMessagingService {
     static final String CH = "notova";
 
@@ -36,7 +36,7 @@ public class PushService extends FirebaseMessagingService {
 
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CH) == null) {
-            NotificationChannel ch = new NotificationChannel(CH, "Notova", NotificationManager.IMPORTANCE_HIGH);
+            NotificationChannel ch = new NotificationChannel(CH, "Noteberry", NotificationManager.IMPORTANCE_HIGH);
             ch.setDescription(getString(R.string.ch_desc));
             nm.createNotificationChannel(ch);
         }

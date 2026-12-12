@@ -34,15 +34,16 @@ jobs:
       - name: APK derle
         working-directory: android
         run: gradle assembleRelease --no-daemon --stacktrace
-      - run: cp android/app/build/outputs/apk/release/app-release.apk Notova.apk
+      - run: cp android/app/build/outputs/apk/release/app-release.apk Noteberry.apk && cp Noteberry.apk Notova.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
-          name: Notova APK ${{ github.run_number }}
+          name: Noteberry APK ${{ github.run_number }}
           make_latest: true
           files: |
+            Noteberry.apk
             Notova.apk
             assetlinks.json
           body: |
             Telefona indirip kur. Kurulumda "bilinmeyen kaynaklara izin ver" demen gerekebilir.
-            Her zaman en son sürüm: https://github.com/${{ github.repository }}/releases/latest/download/Notova.apk
+            Her zaman en son sürüm: https://github.com/${{ github.repository }}/releases/latest/download/Noteberry.apk

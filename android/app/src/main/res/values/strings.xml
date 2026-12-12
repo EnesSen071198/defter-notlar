@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Notova</string>
+    <string name="app_name">Noteberry</string>
     <string name="launch_url" translatable="false">https://enessen071198.github.io/defter-notlar/</string>
     <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://enessen071198.github.io\" } }]</string>
     <string name="sc_dict">Dictate</string>
@@ -9,13 +9,13 @@
     <string name="w_dict">Voice note</string>
     <string name="widget_desc">Voice note, list or new note in one tap</string>
     <string name="nw_desc">Shows a note or list you pick on the home screen</string>
-    <string name="nw_label">Notova note</string>
+    <string name="nw_label">Noteberry note</string>
     <string name="nw_empty_t">Pick a note</string>
-    <string name="nw_empty_b">In Notova, press and hold a note and choose “Add to home screen as a widget”.</string>
-    <string name="nw_hint">Press and hold an empty spot on the home screen, Widgets, Notova note</string>
-    <string name="tw_label">Notova tools</string>
+    <string name="nw_empty_b">In Noteberry, press and hold a note and choose “Add to home screen as a widget”.</string>
+    <string name="nw_hint">Press and hold an empty spot on the home screen, Widgets, Noteberry note</string>
+    <string name="tw_label">Noteberry tools</string>
     <string name="tw_desc">Text, list, drawing, dictation, text from photo and templates</string>
-    <string name="cw_label">Notova calendar</string>
+    <string name="cw_label">Noteberry calendar</string>
     <string name="cw_desc">Today’s date and add a task in one tap</string>
     <string name="mw_label">Voice note</string>
     <string name="mw_desc">Take a voice note in one tap</string>
