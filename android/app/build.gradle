@@ -9,7 +9,7 @@ android {
     namespace 'com.enessen.defter'
     compileSdk 36
     defaultConfig {
-        applicationId 'com.enessen.defter'
+        applicationId 'com.enessen.noteberry'
         minSdk 21
         targetSdk 36
         versionCode run
